@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 530" role="img" aria-labelledby="title">
+<title id="title">Naive Script vs. As-Of Diff</title>
+<rect width="1000" height="530" fill="#FBF6EE"/>
+<g font-family="Georgia, serif" fill="#171614">
+<text x="40" y="60" font-size="32">Naive Script vs. As-Of Diff</text>
+<text x="40" y="94" font-size="17">Five synthetic inputs, evaluated against the same queries</text>
+<text x="640" y="138" text-anchor="end" fill="#9B2C2C" font-size="17">Naive Script</text>
+<text x="960" y="138" text-anchor="end" fill="#234E70" font-size="17">TailRegime Spec / As-Of</text>
+<path d="M40 158H960" stroke="#171614" stroke-opacity=".2"/>
+<text x="40" y="182" font-size="19">Millions vs. billions</text>
+<text x="40" y="204" font-size="15">H.4.1 USD millions require division by 1,000</text>
+<text x="640" y="182" text-anchor="end" font-family="monospace" fill="#9B2C2C" font-size="19">5,699,950 USD bn</text>
+<text x="960" y="182" text-anchor="end" font-family="monospace" fill="#234E70" font-size="19">5,650 USD bn</text>
+<path d="M40 226H960" stroke="#171614" stroke-opacity=".2"/>
+<text x="40" y="250" font-size="19">Liquidity drain</text>
+<text x="40" y="272" font-size="15">TGA and ON RRP both drain liquidity</text>
+<text x="640" y="250" text-anchor="end" font-family="monospace" fill="#9B2C2C" font-size="19">7,350 USD bn</text>
+<text x="960" y="250" text-anchor="end" font-family="monospace" fill="#234E70" font-size="19">5,650 USD bn</text>
+<path d="M40 294H960" stroke="#171614" stroke-opacity=".2"/>
+<text x="40" y="318" font-size="19">Rate spread and date join</text>
+<text x="40" y="340" font-size="15">Convert percentage points to bp and join equal dates</text>
+<text x="640" y="318" text-anchor="end" font-family="monospace" fill="#9B2C2C" font-size="19">0.05 pp</text>
+<text x="960" y="318" text-anchor="end" font-family="monospace" fill="#234E70" font-size="19">No observation</text>
+<path d="M40 362H960" stroke="#171614" stroke-opacity=".2"/>
+<text x="40" y="386" font-size="19">Release-time cutoff</text>
+<text x="40" y="408" font-size="15">Wednesday data becomes visible Thursday at 16:30 ET</text>
+<text x="640" y="386" text-anchor="end" font-family="monospace" fill="#9B2C2C" font-size="19">6,550 USD bn</text>
+<text x="960" y="386" text-anchor="end" font-family="monospace" fill="#234E70" font-size="19">6,500 USD bn</text>
+<path d="M40 430H960" stroke="#171614" stroke-opacity=".2"/>
+<text x="40" y="454" font-size="19">Holiday missing value</text>
+<text x="40" y="476" font-size="15">A dot is missing data, never a new zero balance</text>
+<text x="640" y="454" text-anchor="end" font-family="monospace" fill="#9B2C2C" font-size="19">0 USD bn</text>
+<text x="960" y="454" text-anchor="end" font-family="monospace" fill="#234E70" font-size="19">No observation</text>
+</g>
+</svg>

@@ -1,0 +1,113 @@
+[
+  {
+    "id": "units",
+    "label": "Millions vs. billions",
+    "reason": "H.4.1 USD millions require division by 1,000",
+    "indicator": "net_liquidity",
+    "date": "2026-12-16",
+    "series": [
+      {
+        "2026-12-16": "6500000"
+      },
+      {
+        "2026-12-16": "800000"
+      },
+      {
+        "2026-12-16": "50000000000"
+      }
+    ],
+    "unit": "USD bn",
+    "expected": 5650,
+    "naive_expected": 5699950
+  },
+  {
+    "id": "signs",
+    "label": "Liquidity drain",
+    "reason": "TGA and ON RRP both drain liquidity",
+    "indicator": "net_liquidity",
+    "date": "2026-12-16",
+    "series": [
+      {
+        "2026-12-16": "6500000"
+      },
+      {
+        "2026-12-16": "800000"
+      },
+      {
+        "2026-12-16": "50000000000"
+      }
+    ],
+    "unit": "USD bn",
+    "expected": 5650,
+    "naive_expected": 7350
+  },
+  {
+    "id": "spread",
+    "label": "Rate spread and date join",
+    "reason": "Convert percentage points to bp and join equal dates",
+    "indicator": "sofr_iorb",
+    "date": "2026-12-17",
+    "series": [
+      {
+        "2026-12-16": "4.17",
+        "2026-12-17": "4.20"
+      },
+      {
+        "2026-12-16": "4.15",
+        "2026-12-18": "4.10"
+      }
+    ],
+    "unit": "bp",
+    "expected": null,
+    "naive_expected": 0.05,
+    "control": {
+      "date": "2026-12-16",
+      "expected": 2
+    }
+  },
+  {
+    "id": "release",
+    "label": "Release-time cutoff",
+    "reason": "Wednesday data becomes visible Thursday at 16:30 ET",
+    "indicator": "fed_assets",
+    "date": "2026-12-17",
+    "as_of": "2026-12-17T16:29:59-05:00",
+    "series": [
+      {
+        "2026-12-09": "6500000",
+        "2026-12-16": "6550000"
+      }
+    ],
+    "released_at": {
+      "2026-12-09": "2026-12-10T16:30:00-05:00",
+      "2026-12-16": "2026-12-17T16:30:00-05:00"
+    },
+    "unit": "USD bn",
+    "expected": 6500,
+    "naive_expected": 6550,
+    "control": {
+      "as_of": "2026-12-17T21:30:00Z",
+      "expected": 6550
+    }
+  },
+  {
+    "id": "missing",
+    "label": "Holiday missing value",
+    "reason": "A dot is missing data, never a new zero balance",
+    "indicator": "standing_repo",
+    "date": "2026-12-25",
+    "series": [
+      {
+        "2026-12-24": "1002000000",
+        "2026-12-25": "."
+      }
+    ],
+    "unit": "USD bn",
+    "expected": null,
+    "naive_expected": 0,
+    "control": {
+      "date": "2026-12-24",
+      "expected": 1.002
+    }
+  }
+]

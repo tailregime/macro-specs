@@ -1,0 +1,57 @@
+{
+  "schema_version": 2,
+  "id": "standing_repo",
+  "name": "Standing repo usage",
+  "definition": "Daily total accepted across NY Fed overnight standing repo sessions and eligible collateral.",
+  "frequency": "business_daily",
+  "release_timing": "After each operation, currently after 08:30 and 13:45 ET; snapshots exclude the current ET date.",
+  "unit": "usd_billion",
+  "unit_conversion": "USD millions ÷ 1,000; USD ÷ 1,000,000,000; USD billions unchanged, per input.",
+  "formula": "SRF / 1000000000",
+  "alignment": "exact_date",
+  "components": [
+    {
+      "sign": 1,
+      "source": {
+        "unit": "usd",
+        "frequency": "business_daily",
+        "release_timing": "After each operation, currently after 08:30 and 13:45 ET; snapshots exclude the current ET date.",
+        "primary": {
+          "provider": "nyfed_repo",
+          "series_id": "SRF",
+          "endpoint": "https://markets.newyorkfed.org/api/rp/results/search.json",
+          "reference": "https://www.newyorkfed.org/markets/repo-agreement-ops-faq.html",
+          "rights": {
+            "holder": "Federal Reserve Bank of New York",
+            "label": "New York Fed website and Markets Data API terms",
+            "commercial_use": "conditional",
+            "conditions": "Credit the New York Fed and apply its data reuse terms; reference rates have additional benchmark terms.",
+            "terms": [
+              "https://www.newyorkfed.org/privacy/termsofuse.html"
+            ]
+          }
+        },
+        "crosscheck": null
+      }
+    }
+  ],
+  "caveats": "Covers the full-allotment regime from 2025-12-11. Uses same-day full-allotment overnight Repo results. Missing operation days are omitted; reported zero remains zero.",
+  "revision": "Publisher corrections may revise historical values. Uses the latest available vintage.",
+  "display_hint": {
+    "chart_type": "bar",
+    "unit_display": {
+      "symbol": "$B",
+      "decimals": 2
+    },
+    "suggested_y_axis": {
+      "scale": "linear",
+      "zero_baseline": true,
+      "axis_group": "facility_usd_b"
+    },
+    "overlay_compatible_with": [],
+    "allow_dual_axis": false,
+    "reference_lines": [],
+    "polarity": "neutral",
+    "compare_hint": "Inspect daily take-up spikes vs zero-usage days in $B (full-allotment regime from 2025-12-11)."
+  }
+}

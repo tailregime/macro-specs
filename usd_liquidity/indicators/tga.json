@@ -1,0 +1,148 @@
+{
+  "schema_version": 2,
+  "id": "tga",
+  "name": "Treasury General Account",
+  "definition": "Weekly average Treasury General Account balance at the Federal Reserve.",
+  "frequency": "weekly",
+  "release_timing": "Normally Thursday at 16:30 ET following the Wednesday observation; holidays may shift release.",
+  "unit": "usd_billion",
+  "unit_conversion": "USD millions ÷ 1,000; USD ÷ 1,000,000,000; USD billions unchanged, per input.",
+  "formula": "RESPPLLDT_XAW_N.WW / 1000",
+  "alignment": "exact_date",
+  "components": [
+    {
+      "sign": 1,
+      "source": {
+        "unit": "usd_million",
+        "frequency": "weekly",
+        "release_timing": "Normally Thursday at 16:30 ET following the Wednesday observation; holidays may shift release.",
+        "primary": {
+          "provider": "board_ddp",
+          "series_id": "RESPPLLDT_XAW_N.WW",
+          "endpoint": "https://www.federalreserve.gov/releases/h41/data/FRB_h41_xml.zip",
+          "reference": "https://www.federalreserve.gov/releases/h41/",
+          "rights": {
+            "holder": "Board of Governors of the Federal Reserve System",
+            "label": "U.S. federal agency data",
+            "commercial_use": "conditional",
+            "conditions": "Credit the Board as publisher and respect any series-specific source notices.",
+            "terms": [
+              "https://www.federalreserve.gov/disclaimer.htm"
+            ]
+          }
+        },
+        "crosscheck": {
+          "provider": "fred",
+          "series_id": "WTREGEN",
+          "endpoint": "https://api.stlouisfed.org/fred/series/observations",
+          "reference": "https://fred.stlouisfed.org/series/WTREGEN",
+          "rights": {
+            "holder": "Board of Governors of the Federal Reserve System",
+            "label": "Public Domain: Citation Requested",
+            "commercial_use": "conditional",
+            "conditions": "FRED allows attributed internal commercial use and specified displays for this label. Verify rights for redistribution and product use.",
+            "terms": [
+              "https://fred.stlouisfed.org/legal/terms/"
+            ]
+          },
+          "unit": "usd_million"
+        }
+      }
+    }
+  ],
+  "caveats": "Default: H.4.1 weekly average ending Wednesday (WTREGEN equivalent), used by net liquidity. DTS daily_close is the Treasury's end-of-day closing balance. FRED WDTGAL is a Wednesday-level comparison for dates that overlap the daily series.",
+  "revision": "H.4.1 estimates and corrections can revise historical observations. Uses the latest available vintage.",
+  "display_hint": {
+    "chart_type": "area",
+    "unit_display": {
+      "symbol": "$B",
+      "decimals": 1
+    },
+    "suggested_y_axis": {
+      "scale": "linear",
+      "zero_baseline": true,
+      "axis_group": "balance_sheet_usd_b"
+    },
+    "overlay_compatible_with": [
+      "on_rrp"
+    ],
+    "allow_dual_axis": false,
+    "reference_lines": [],
+    "polarity": "higher_tighter",
+    "compare_hint": "Track weekly-average level and WoW/4W change in $B; use daily_close variant for daily cash swings."
+  },
+  "variants": {
+    "daily_close": {
+      "name": "Treasury General Account daily close",
+      "definition": "Closing TGA balance for the statement date from DTS Table I, in billions of USD.",
+      "frequency": "business_daily",
+      "release_timing": "Treasury DTS normally posts by 16:00 ET on the following business day.",
+      "unit": "usd_billion",
+      "unit_conversion": "USD millions ÷ 1,000; USD ÷ 1,000,000,000; USD billions unchanged, per input.",
+      "formula": "operating_cash_balance:TGA:closing / 1000",
+      "alignment": "exact_date",
+      "components": [
+        {
+          "sign": 1,
+          "source": {
+            "unit": "usd_million",
+            "frequency": "business_daily",
+            "release_timing": "Treasury DTS normally posts by 16:00 ET on the following business day.",
+            "primary": {
+              "provider": "treasury_dts",
+              "series_id": "operating_cash_balance:TGA:closing",
+              "endpoint": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/dts/operating_cash_balance",
+              "reference": "https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/operating-cash-balance/",
+              "rights": {
+                "holder": "U.S. Department of the Treasury, Bureau of the Fiscal Service",
+                "label": "U.S. federal agency data",
+                "commercial_use": "conditional",
+                "conditions": "Credit U.S. Treasury Fiscal Data and follow its data use policies.",
+                "terms": [
+                  "https://fiscaldata.treasury.gov/api-documentation/"
+                ]
+              }
+            },
+            "crosscheck": {
+              "provider": "fred",
+              "series_id": "WDTGAL",
+              "endpoint": "https://api.stlouisfed.org/fred/series/observations",
+              "reference": "https://fred.stlouisfed.org/series/WDTGAL",
+              "rights": {
+                "holder": "Board of Governors of the Federal Reserve System",
+                "label": "Public Domain: Citation Requested",
+                "commercial_use": "conditional",
+                "conditions": "FRED allows attributed internal commercial use and specified displays for this label. Verify rights for redistribution and product use.",
+                "terms": [
+                  "https://fred.stlouisfed.org/legal/terms/"
+                ]
+              },
+              "unit": "usd_million"
+            }
+          }
+        }
+      ],
+      "caveats": "Before 2022-04-18 read close_today_bal from the TGA account row. Starting 2022-04-18 read open_today_bal from the distinct TGA Closing Balance row. H.4.1 week average is the default weekly indicator; WDTGAL can cross-check only Wednesday levels.",
+      "revision": "Treasury may correct its published statements. The snapshot uses the current publication.",
+      "display_hint": {
+        "chart_type": "area",
+        "unit_display": {
+          "symbol": "$B",
+          "decimals": 1
+        },
+        "suggested_y_axis": {
+          "scale": "linear",
+          "zero_baseline": true,
+          "axis_group": "balance_sheet_usd_b"
+        },
+        "overlay_compatible_with": [
+          "on_rrp"
+        ],
+        "allow_dual_axis": false,
+        "reference_lines": [],
+        "polarity": "higher_tighter",
+        "compare_hint": "Track business-daily closing level and DoD/WoW change in $B; not directly interchangeable with H.4.1 weekly average."
+      }
+    }
+  }
+}

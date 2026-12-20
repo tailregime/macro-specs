@@ -1,0 +1,519 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TailRegime USD liquidity indicator v2",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "name",
+    "definition",
+    "frequency",
+    "release_timing",
+    "unit",
+    "unit_conversion",
+    "formula",
+    "alignment",
+    "components",
+    "caveats",
+    "revision"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 2
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "definition": {
+      "type": "string",
+      "minLength": 1
+    },
+    "frequency": {
+      "enum": [
+        "weekly",
+        "business_daily",
+        "calendar_daily"
+      ]
+    },
+    "release_timing": {
+      "type": "string",
+      "minLength": 1
+    },
+    "unit": {
+      "enum": [
+        "usd",
+        "usd_million",
+        "usd_billion",
+        "percent",
+        "basis_points"
+      ]
+    },
+    "unit_conversion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "formula": {
+      "type": "string",
+      "minLength": 1
+    },
+    "alignment": {
+      "enum": [
+        "exact_date",
+        "same_wednesday"
+      ]
+    },
+    "components": {
+      "$ref": "#/$defs/components"
+    },
+    "caveats": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "display_hint": {
+      "$ref": "#/$defs/display_hint"
+    },
+    "variants": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/variant"
+      }
+    }
+  },
+  "$defs": {
+    "display_hint": {
+      "type": "object",
+      "required": [
+        "chart_type",
+        "unit_display",
+        "suggested_y_axis",
+        "overlay_compatible_with",
+        "allow_dual_axis",
+        "polarity",
+        "compare_hint"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "chart_type": {
+          "enum": [
+            "line",
+            "area",
+            "step",
+            "bar"
+          ]
+        },
+        "unit_display": {
+          "type": "object",
+          "required": [
+            "symbol",
+            "decimals"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "symbol": {
+              "enum": [
+                "$",
+                "$M",
+                "$B",
+                "%",
+                "bps"
+              ]
+            },
+            "decimals": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4
+            }
+          }
+        },
+        "suggested_y_axis": {
+          "type": "object",
+          "required": [
+            "scale",
+            "zero_baseline",
+            "axis_group"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "scale": {
+              "enum": [
+                "linear",
+                "log"
+              ]
+            },
+            "zero_baseline": {
+              "type": "boolean"
+            },
+            "axis_group": {
+              "enum": [
+                "balance_sheet_usd_b",
+                "facility_usd_b",
+                "rate_pct",
+                "spread_bps"
+              ]
+            }
+          }
+        },
+        "overlay_compatible_with": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "uniqueItems": true
+        },
+        "allow_dual_axis": {
+          "type": "boolean"
+        },
+        "reference_lines": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "required": [
+              "value",
+              "label"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "value": {
+                "type": "number"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "polarity": {
+          "enum": [
+            "higher_more_liquid",
+            "higher_tighter",
+            "neutral"
+          ]
+        },
+        "compare_hint": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "variant": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "definition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "frequency": {
+          "enum": [
+            "weekly",
+            "business_daily",
+            "calendar_daily"
+          ]
+        },
+        "release_timing": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unit": {
+          "enum": [
+            "usd",
+            "usd_million",
+            "usd_billion",
+            "percent",
+            "basis_points"
+          ]
+        },
+        "unit_conversion": {
+          "type": "string",
+          "minLength": 1
+        },
+        "formula": {
+          "type": "string",
+          "minLength": 1
+        },
+        "alignment": {
+          "enum": [
+            "exact_date",
+            "same_wednesday"
+          ]
+        },
+        "components": {
+          "$ref": "#/$defs/components"
+        },
+        "caveats": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "display_hint": {
+          "$ref": "#/$defs/display_hint"
+        }
+      },
+      "required": [
+        "name",
+        "definition",
+        "frequency",
+        "release_timing",
+        "unit",
+        "unit_conversion",
+        "formula",
+        "alignment",
+        "components",
+        "caveats",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": [
+          "sign",
+          "source"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "sign": {
+            "enum": [
+              1,
+              -1
+            ]
+          },
+          "source": {
+            "type": "object",
+            "properties": {
+              "unit": {
+                "enum": [
+                  "usd",
+                  "usd_million",
+                  "usd_billion",
+                  "percent",
+                  "basis_points"
+                ]
+              },
+              "frequency": {
+                "enum": [
+                  "weekly",
+                  "business_daily",
+                  "calendar_daily"
+                ]
+              },
+              "release_timing": {
+                "type": "string",
+                "minLength": 1
+              },
+              "primary": {
+                "type": "object",
+                "properties": {
+                  "provider": {
+                    "enum": [
+                      "board_ddp",
+                      "nyfed_rate",
+                      "nyfed_repo",
+                      "treasury_dts"
+                    ]
+                  },
+                  "series_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_.:-]+$"
+                  },
+                  "endpoint": {
+                    "type": "string",
+                    "format": "uri",
+                    "pattern": "^https://"
+                  },
+                  "reference": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "rights": {
+                    "type": "object",
+                    "required": [
+                      "holder",
+                      "label",
+                      "commercial_use",
+                      "conditions",
+                      "terms"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "holder": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "label": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "commercial_use": {
+                        "enum": [
+                          "conditional",
+                          "permission_required",
+                          "prohibited"
+                        ]
+                      },
+                      "conditions": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "terms": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        "minItems": 1,
+                        "uniqueItems": true
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "provider",
+                  "series_id",
+                  "endpoint",
+                  "reference",
+                  "rights"
+                ],
+                "additionalProperties": false
+              },
+              "crosscheck": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "provider": {
+                        "enum": [
+                          "fred"
+                        ]
+                      },
+                      "series_id": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_.:-]+$"
+                      },
+                      "endpoint": {
+                        "type": "string",
+                        "format": "uri",
+                        "pattern": "^https://"
+                      },
+                      "reference": {
+                        "type": "string",
+                        "format": "uri"
+                      },
+                      "rights": {
+                        "type": "object",
+                        "required": [
+                          "holder",
+                          "label",
+                          "commercial_use",
+                          "conditions",
+                          "terms"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "holder": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "label": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "commercial_use": {
+                            "enum": [
+                              "conditional",
+                              "permission_required",
+                              "prohibited"
+                            ]
+                          },
+                          "conditions": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "terms": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "format": "uri"
+                            },
+                            "minItems": 1,
+                            "uniqueItems": true
+                          }
+                        }
+                      },
+                      "unit": {
+                        "enum": [
+                          "usd",
+                          "usd_million",
+                          "usd_billion",
+                          "percent",
+                          "basis_points"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "provider",
+                      "series_id",
+                      "endpoint",
+                      "reference",
+                      "rights",
+                      "unit"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            },
+            "required": [
+              "unit",
+              "frequency",
+              "release_timing",
+              "primary",
+              "crosscheck"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/components/items",
+          "properties": {
+            "sign": {
+              "const": 1
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "schema_version": 2,
+  "id": "on_rrp",
+  "name": "Overnight reverse repo",
+  "definition": "Daily value of Treasury overnight reverse repo operations.",
+  "frequency": "business_daily",
+  "release_timing": "Following operation close, currently 13:15 ET for the regular ON RRP window.",
+  "unit": "usd_billion",
+  "unit_conversion": "USD millions ÷ 1,000; USD ÷ 1,000,000,000; USD billions unchanged, per input.",
+  "formula": "RRPONTSYD / 1000000000",
+  "alignment": "exact_date",
+  "components": [
+    {
+      "sign": 1,
+      "source": {
+        "unit": "usd",
+        "frequency": "business_daily",
+        "release_timing": "Following operation close, currently 13:15 ET for the regular ON RRP window.",
+        "primary": {
+          "provider": "nyfed_repo",
+          "series_id": "RRPONTSYD",
+          "endpoint": "https://markets.newyorkfed.org/api/rp/results/search.json",
+          "reference": "https://www.newyorkfed.org/markets/desk-operations/reverse-repo",
+          "rights": {
+            "holder": "Federal Reserve Bank of New York",
+            "label": "New York Fed website and Markets Data API terms",
+            "commercial_use": "conditional",
+            "conditions": "Credit the New York Fed and apply its data reuse terms; reference rates have additional benchmark terms.",
+            "terms": [
+              "https://www.newyorkfed.org/privacy/termsofuse.html"
+            ]
+          }
+        },
+        "crosscheck": {
+          "provider": "fred",
+          "series_id": "RRPONTSYD",
+          "endpoint": "https://api.stlouisfed.org/fred/series/observations",
+          "reference": "https://fred.stlouisfed.org/series/RRPONTSYD",
+          "rights": {
+            "holder": "Federal Reserve Bank of New York",
+            "label": "Copyrighted: Citation Required",
+            "commercial_use": "conditional",
+            "conditions": "FRED allows attributed internal commercial use and specified displays for this label. Verify rights for redistribution and product use. New York Fed terms also apply.",
+            "terms": [
+              "https://fred.stlouisfed.org/legal/terms/",
+              "https://www.newyorkfed.org/privacy/termsofuse.html"
+            ]
+          },
+          "unit": "usd_billion"
+        }
+      }
+    }
+  ],
+  "caveats": "Excludes the broader H.4.1 reverse repo liability measure.",
+  "revision": "Publisher corrections may revise historical values. Uses the latest available vintage.",
+  "display_hint": {
+    "chart_type": "area",
+    "unit_display": {
+      "symbol": "$B",
+      "decimals": 1
+    },
+    "suggested_y_axis": {
+      "scale": "linear",
+      "zero_baseline": true,
+      "axis_group": "balance_sheet_usd_b"
+    },
+    "overlay_compatible_with": [
+      "tga"
+    ],
+    "allow_dual_axis": false,
+    "reference_lines": [],
+    "polarity": "higher_tighter",
+    "compare_hint": "Track daily level and WoW/MoM drain or build in $B."
+  }
+}

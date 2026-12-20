@@ -1,0 +1,78 @@
+{
+  "schema_version": 2,
+  "id": "sofr",
+  "name": "SOFR",
+  "definition": "Volume-weighted median rate of eligible overnight Treasury repo transactions.",
+  "frequency": "business_daily",
+  "release_timing": "About 08:00 ET on the following business day.",
+  "unit": "percent",
+  "unit_conversion": "Percent as published.",
+  "formula": "SOFR",
+  "alignment": "exact_date",
+  "components": [
+    {
+      "sign": 1,
+      "source": {
+        "unit": "percent",
+        "frequency": "business_daily",
+        "release_timing": "About 08:00 ET on the following business day.",
+        "primary": {
+          "provider": "nyfed_rate",
+          "series_id": "SOFR",
+          "endpoint": "https://markets.newyorkfed.org/api/rates/secured/sofr/search.json",
+          "reference": "https://www.newyorkfed.org/markets/reference-rates/sofr",
+          "rights": {
+            "holder": "Federal Reserve Bank of New York",
+            "label": "New York Fed website and Markets Data API terms",
+            "commercial_use": "conditional",
+            "conditions": "Credit the New York Fed and apply its data reuse terms; reference rates have additional benchmark terms.",
+            "terms": [
+              "https://www.newyorkfed.org/privacy/termsofuse.html"
+            ]
+          }
+        },
+        "crosscheck": {
+          "provider": "fred",
+          "series_id": "SOFR",
+          "endpoint": "https://api.stlouisfed.org/fred/series/observations",
+          "reference": "https://fred.stlouisfed.org/series/SOFR",
+          "rights": {
+            "holder": "Federal Reserve Bank of New York",
+            "label": "Copyrighted: Citation Required",
+            "commercial_use": "conditional",
+            "conditions": "FRED allows attributed internal commercial use and specified displays for this label. Verify rights for redistribution and product use. New York Fed terms also apply.",
+            "terms": [
+              "https://fred.stlouisfed.org/legal/terms/",
+              "https://www.newyorkfed.org/privacy/termsofuse.html"
+            ]
+          },
+          "unit": "percent"
+        }
+      }
+    }
+  ],
+  "caveats": "Observation is dated by trade date. NY Fed SOFR and DTCC terms apply.",
+  "revision": "NY Fed may revise the morning rate the same afternoon. Uses the latest available vintage.",
+  "display_hint": {
+    "chart_type": "line",
+    "unit_display": {
+      "symbol": "%",
+      "decimals": 2
+    },
+    "suggested_y_axis": {
+      "scale": "linear",
+      "zero_baseline": false,
+      "axis_group": "rate_pct"
+    },
+    "overlay_compatible_with": [
+      "iorb",
+      "effr",
+      "treasury_bill_3m",
+      "commercial_paper_90d"
+    ],
+    "allow_dual_axis": false,
+    "reference_lines": [],
+    "polarity": "neutral",
+    "compare_hint": "Compare level against IORB and EFFR on the same trade date; inspect month-end and quarter-end spikes."
+  }
+}

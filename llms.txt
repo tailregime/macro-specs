@@ -1,0 +1,14 @@
+# TailRegime USD liquidity
+
+Agent-native USD funding and balance-sheet indicator specifications, primary-feed refresh scripts, and a local stdio MCP server.
+
+- [Specifications](usd_liquidity/indicators/) cover definitions, formulas, release times, units and data reuse. [JSON Schema](usd_liquidity/indicator.schema.json) describes the specification format.
+- Run `python usd_liquidity/refresh.py --validate` to validate every spec.
+- Run `python usd_liquidity/refresh.py` to build `usd_liquidity/local/snapshot.json`.
+- Start the local stdio MCP server with `python usd_liquidity/mcp_server.py` using the same interpreter as the refresh.
+- MCP tools are `list_indicators`, `get_spec(indicator_id)`, `get_latest(indicator_id)`, and `get_history(indicator_id, start?, end?, variant?)`. `get_latest` also accepts `variant`. Dates are inclusive ISO observation dates.
+- Specs and MCP responses include an optional `display_hint` block (`chart_type`, `unit_display`, `suggested_y_axis`, `overlay_compatible_with`, `allow_dual_axis`, `reference_lines`, `polarity`, `compare_hint`) for presentation without altering numeric values. `reference_lines` are populated only for canonical boundaries (e.g., `0` bps on spreads) and are never fabricated.
+- `tga` defaults to the Board's Wednesday-ending week average. Use `variant="daily_close"` for Treasury DTS end-of-day balances. Net liquidity uses the Board week average.
+- Primary sources are Board release XML, NY Fed Markets API and Treasury Fiscal Data. FRED comparisons are enabled only when `FRED_API_KEY` is set.
+- Read the specification before interpreting a series. Check both the returned observation date and the snapshot timestamp when judging freshness. History is a current vintage with publication lags and possible revisions.
+- Use source attribution and respect the rights fields in each component. See the [README](README.md) for setup and refresh behavior.

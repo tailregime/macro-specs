@@ -1,0 +1,77 @@
+{
+  "schema_version": 2,
+  "id": "iorb",
+  "name": "IORB",
+  "definition": "Administered interest rate on eligible reserve balances.",
+  "frequency": "calendar_daily",
+  "release_timing": "The Board normally posts the next business day's effective rate at 16:30 ET.",
+  "unit": "percent",
+  "unit_conversion": "Percent as published.",
+  "formula": "RESBM_N.D",
+  "alignment": "exact_date",
+  "components": [
+    {
+      "sign": 1,
+      "source": {
+        "unit": "percent",
+        "frequency": "calendar_daily",
+        "release_timing": "The Board normally posts the next business day's effective rate at 16:30 ET.",
+        "primary": {
+          "provider": "board_ddp",
+          "series_id": "RESBM_N.D",
+          "endpoint": "https://www.federalreserve.gov/releases/prates/data/FRB_PRATES_xml.zip",
+          "reference": "https://www.federalreserve.gov/monetarypolicy/reserve-balances.htm",
+          "rights": {
+            "holder": "Board of Governors of the Federal Reserve System",
+            "label": "U.S. federal agency data",
+            "commercial_use": "conditional",
+            "conditions": "Credit the Board as publisher and respect any series-specific source notices.",
+            "terms": [
+              "https://www.federalreserve.gov/disclaimer.htm"
+            ]
+          }
+        },
+        "crosscheck": {
+          "provider": "fred",
+          "series_id": "IORB",
+          "endpoint": "https://api.stlouisfed.org/fred/series/observations",
+          "reference": "https://fred.stlouisfed.org/series/IORB",
+          "rights": {
+            "holder": "Board of Governors of the Federal Reserve System",
+            "label": "Public Domain: Citation Requested",
+            "commercial_use": "conditional",
+            "conditions": "FRED allows attributed internal commercial use and specified displays for this label. Verify rights for redistribution and product use.",
+            "terms": [
+              "https://fred.stlouisfed.org/legal/terms/"
+            ]
+          },
+          "unit": "percent"
+        }
+      }
+    }
+  ],
+  "caveats": "Observation is dated by effective date. Weekends may be present. Future effective dates and predecessor rates are excluded.",
+  "revision": "Publisher corrections may revise historical values. Uses the latest available vintage.",
+  "display_hint": {
+    "chart_type": "step",
+    "unit_display": {
+      "symbol": "%",
+      "decimals": 2
+    },
+    "suggested_y_axis": {
+      "scale": "linear",
+      "zero_baseline": false,
+      "axis_group": "rate_pct"
+    },
+    "overlay_compatible_with": [
+      "sofr",
+      "effr",
+      "treasury_bill_3m",
+      "commercial_paper_90d"
+    ],
+    "allow_dual_axis": false,
+    "reference_lines": [],
+    "polarity": "neutral",
+    "compare_hint": "Use as an administered policy step benchmark against SOFR and EFFR on matching effective dates."
+  }
+}

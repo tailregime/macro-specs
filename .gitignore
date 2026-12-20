@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+.env
+*.sqlite3
+.ruff_cache/
+/usd_liquidity/local/
