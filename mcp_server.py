@@ -150,9 +150,13 @@ def build_server(modules=MODULES):
     return server
 
 
-if __name__ == "__main__":
+def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--modules", nargs="+", default=MODULES, help="Space or comma separated module names")
     args = parser.parse_args()
     selected = list(dict.fromkeys(m for group in args.modules for m in group.split(",")))
     build_server(selected).run(transport="stdio")
+
+
+if __name__ == "__main__":
+    main()

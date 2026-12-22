@@ -1,5 +1,7 @@
 # TailRegime macro specifications
 
+<!-- mcp-name: io.github.tailregime/macro-specs -->
+
 Explore 36 indicators across five domains and a transparent monthly rule for
 U.S. Treasury duration. Each specification records units, sources and timing.
 Read [DATA_GOTCHAS.md](DATA_GOTCHAS.md) before comparing release dates.
@@ -17,6 +19,22 @@ maps valuation and timing scores to five maturity buckets. Its frozen inputs
 are selected federal observations from H.15 and BLS releases, retrieved via
 FRED and ALFRED graph downloads. Raw downloads stay local.
 
+## Flagship Weekly Pulse: TailRegime Dollar Liquidity Pulse (TR-DLP)
+
+The weekly release targets Thursday at 17:00 ET, 30 minutes after the Fed's
+usual H.4.1 release at 16:30 ET. Holiday changes follow the source release.
+The existing [net liquidity specification](usd_liquidity/indicators/net_liquidity.json)
+defines a single same-Wednesday reading in USD billions: Fed total assets minus
+the Wednesday-ending Treasury General Account (TGA) weekly average minus
+Wednesday's New York Fed Treasury ON RRP awards.
+
+After refreshing the source snapshot, call `get_latest_snapshot` with
+`indicator_id="net_liquidity"`. The `change_drivers` field breaks the weekly
+change into signed contributions from Fed assets, the TGA weekly average,
+and ON RRP when both weekly readings reconcile. The spec's `pit_profile`
+flags high revision risk and a typical one-day publication lag. The reading
+uses the latest published vintage, which may revise earlier observations.
+
 ## Unified MCP server
 
 Install with `python -m pip install -r requirements.txt` in a Python 3.12+
@@ -27,7 +45,8 @@ The [Treasury duration compass](regime_rules/ust_duration_compass/README.md) shi
 
 Run `python mcp_server.py` for all six modules or
 `python mcp_server.py --modules usd_liquidity private_credit` for a subset.
-Install the dependencies in `requirements.txt` first.
+To install from the checkout instead, run `python -m pip install .` and
+launch `tailregime-mcp`.
 The [offline skill](skills/tailregime-macro/SKILL.md) needs no runtime.
 Edit the prose above its marker and run `python render_skill.py` after changing
 native JSON specs. Run `python -m pytest` from the root with module test

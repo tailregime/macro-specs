@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tailregime-macro-specs"
+version = "0.1.0"
+description = "Read-only macro indicator specifications and Treasury duration research"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+authors = [{ name = "TailRegime", email = "tailregime@proton.me" }]
+dependencies = [
+    "jsonschema>=4.26,<5",
+    "mcp>=1.30,<2",
+    "tzdata>=2025.2",
+    "matplotlib>=3.8,<4",
+    "Pillow>=9.1",
+    "xlrd>=2,<3",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.urls]
+Repository = "https://github.com/tailregime/macro-specs"
+
+[project.scripts]
+tailregime-mcp = "mcp_server:main"
+tailregime-macro-specs = "mcp_server:main"
+
+[tool.setuptools]
+include-package-data = false
+py-modules = ["mcp_server", "render_skill", "snapshots"]
+packages = [
+    "ai_capex_credit",
+    "bank_cre_stress",
+    "contracts",
+    "dealer_plumbing",
+    "private_credit",
+    "regime_rules.ust_duration_compass",
+    "usd_liquidity",
+]
+
+[tool.setuptools.package-data]
+"*" = ["indicator.schema.json", "indicators/*.json"]
+private_credit = ["tag_dictionary.json", "data/frozen_snapshot.json", "data/tag_coverage.json"]
+"regime_rules.ust_duration_compass" = ["snapshot.json", "rates.csv", "vintages.csv"]
