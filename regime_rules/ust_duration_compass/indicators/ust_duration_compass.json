@@ -1,0 +1,71 @@
+{
+  "id": "ust_duration_compass",
+  "name": "Treasury duration compass",
+  "frequency": "monthly",
+  "unit": "gear (1-5)",
+  "formula": "Clip each factor to [0,100]. V = mean(20*y10, 25*(real10+1), 50+25*(y10-y2)). T = mean(25+100*Sahm, 50-50*three_month_change_in_core_CPI_YoY, 50-100*three_month_change_in_y10). Inputs in percentage points. Round axes to hundredths. For S=V+T, gear 1 below 70, 2 below 100, 3 otherwise. Only if T>=50 and S>=130 use gear 4, rising to 5 at S>=155.",
+  "gears": [
+    "<1Y Cash/T-Bills",
+    "1-3Y Short",
+    "3-5Y Belly",
+    "7-10Y Intermediate",
+    "10Y+ Long"
+  ],
+  "release_timing": "Final calendar day ALFRED vintage, prior observation months only. Visible at next UTC midnight, applied after next market close.",
+  "pit_profile": {
+    "revision_risk": "low",
+    "typical_lag_days": 1,
+    "revision_note": "Historical ALFRED BLS vintages. Daily H.15 observations use current history and may include corrections."
+  },
+  "sources": [
+    {
+      "endpoint": "https://www.federalreserve.gov/releases/h15/"
+    },
+    {
+      "reference": "https://alfred.stlouisfed.org/series?seid=UNRATE"
+    },
+    {
+      "reference": "https://alfred.stlouisfed.org/series?seid=CPILFESL"
+    },
+    {
+      "reference": "https://fred.stlouisfed.org/series/DGS3MO"
+    },
+    {
+      "reference": "https://fred.stlouisfed.org/series/DGS6MO"
+    },
+    {
+      "reference": "https://fred.stlouisfed.org/series/DGS1"
+    },
+    {
+      "reference": "https://fred.stlouisfed.org/series/DGS2"
+    },
+    {
+      "reference": "https://fred.stlouisfed.org/series/DGS3"
+    },
+    {
+      "reference": "https://fred.stlouisfed.org/series/DGS5"
+    },
+    {
+      "reference": "https://fred.stlouisfed.org/series/DGS7"
+    },
+    {
+      "reference": "https://fred.stlouisfed.org/series/DGS10"
+    },
+    {
+      "reference": "https://fred.stlouisfed.org/series/DGS20"
+    },
+    {
+      "reference": "https://fred.stlouisfed.org/series/DFII10"
+    }
+  ],
+  "inputs": {
+    "nominal": "DGS10",
+    "real": "DFII10",
+    "spread": "DGS10 minus DGS2",
+    "sahm": "UNRATE trailing three-month mean minus minimum of preceding twelve three-month means. Require eight complete baseline windows.",
+    "core_cpi_change": "CPILFESL 12-month percent change minus the same rate three months earlier.",
+    "yield_change": "DGS10 minus its level three months earlier."
+  },
+  "missing_data": "Use the latest complete calculation in the month-end vintage with at most four months of observation lag. Reject stale or nonfinite inputs.",
+  "benchmark": "Monthly signal, next trading close execution. Daily par carry, local curve roll, modified duration and convexity. Subtract 10 bp per gear change."
+}

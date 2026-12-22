@@ -1,0 +1,5667 @@
+{
+  "ust_duration_compass": [
+    {
+      "inputs": {
+        "nominal": 2.27,
+        "real": 0.73,
+        "spread": 1.21,
+        "sahm": -0.033333333333333215,
+        "core_cpi_change": 0.1923886240531747,
+        "yield_change": 0.20999999999999996
+      },
+      "contributions": {
+        "nominal": 15.13,
+        "real": 14.42,
+        "spread": 26.75,
+        "sahm": 7.22,
+        "core_cpi_change": 13.46,
+        "yield_change": 9.67
+      },
+      "valuation": 56.3,
+      "timing": 30.35,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2015-12-31",
+      "available_at": "2016-01-01",
+      "curve_date": "2015-12-31",
+      "change_drivers": null,
+      "vintage": "2015-12-31",
+      "unemployment_period": "2015-11",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2015-11"
+    },
+    {
+      "inputs": {
+        "nominal": 1.94,
+        "real": 0.53,
+        "spread": 1.18,
+        "sahm": -0.0333333333333341,
+        "core_cpi_change": 0.19487849266723867,
+        "yield_change": -0.2200000000000002
+      },
+      "contributions": {
+        "nominal": 12.93,
+        "real": 12.75,
+        "spread": 26.5,
+        "sahm": 7.22,
+        "core_cpi_change": 13.42,
+        "yield_change": 24.0
+      },
+      "valuation": 52.18,
+      "timing": 44.64,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2016-01-31",
+      "available_at": "2016-02-01",
+      "curve_date": "2016-01-29",
+      "change_drivers": {
+        "from": "2015-12-31",
+        "to": "2016-01-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -2.2,
+          "real": -1.67,
+          "spread": -0.25,
+          "sahm": 0.0,
+          "core_cpi_change": -0.04,
+          "yield_change": 14.33
+        },
+        "total_change": 10.17
+      },
+      "vintage": "2016-01-31",
+      "unemployment_period": "2015-12",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2015-12"
+    },
+    {
+      "inputs": {
+        "nominal": 1.74,
+        "real": 0.32,
+        "spread": 0.96,
+        "sahm": -0.0333333333333341,
+        "core_cpi_change": 0.3046890050033779,
+        "yield_change": -0.47
+      },
+      "contributions": {
+        "nominal": 11.6,
+        "real": 11.0,
+        "spread": 24.67,
+        "sahm": 7.22,
+        "core_cpi_change": 11.59,
+        "yield_change": 32.33
+      },
+      "valuation": 47.27,
+      "timing": 51.14,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2016-02-29",
+      "available_at": "2016-03-01",
+      "curve_date": "2016-02-29",
+      "change_drivers": {
+        "from": "2016-01-31",
+        "to": "2016-02-29",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -1.33,
+          "real": -1.75,
+          "spread": -1.83,
+          "sahm": 0.0,
+          "core_cpi_change": -1.83,
+          "yield_change": 8.33
+        },
+        "total_change": 1.59
+      },
+      "vintage": "2016-02-29",
+      "unemployment_period": "2016-01",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2016-01"
+    },
+    {
+      "inputs": {
+        "nominal": 1.78,
+        "real": 0.16,
+        "spread": 1.05,
+        "sahm": -0.033333333333333215,
+        "core_cpi_change": 0.3208093935238576,
+        "yield_change": -0.49
+      },
+      "contributions": {
+        "nominal": 11.87,
+        "real": 9.67,
+        "spread": 25.41,
+        "sahm": 7.22,
+        "core_cpi_change": 11.32,
+        "yield_change": 33.0
+      },
+      "valuation": 46.95,
+      "timing": 51.54,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2016-03-31",
+      "available_at": "2016-04-01",
+      "curve_date": "2016-03-31",
+      "change_drivers": {
+        "from": "2016-02-29",
+        "to": "2016-03-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 0.27,
+          "real": -1.33,
+          "spread": 0.74,
+          "sahm": 0.0,
+          "core_cpi_change": -0.27,
+          "yield_change": 0.67
+        },
+        "total_change": 0.08
+      },
+      "vintage": "2016-03-31",
+      "unemployment_period": "2016-02",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2016-02"
+    },
+    {
+      "inputs": {
+        "nominal": 1.83,
+        "real": 0.12,
+        "spread": 1.06,
+        "sahm": 0.0,
+        "core_cpi_change": 0.10668282263368578,
+        "yield_change": -0.10999999999999988
+      },
+      "contributions": {
+        "nominal": 12.2,
+        "real": 9.33,
+        "spread": 25.5,
+        "sahm": 8.33,
+        "core_cpi_change": 14.89,
+        "yield_change": 20.34
+      },
+      "valuation": 47.03,
+      "timing": 43.56,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2016-04-30",
+      "available_at": "2016-05-01",
+      "curve_date": "2016-04-29",
+      "change_drivers": {
+        "from": "2016-03-31",
+        "to": "2016-04-30",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 0.33,
+          "real": -0.34,
+          "spread": 0.09,
+          "sahm": 1.11,
+          "core_cpi_change": 3.57,
+          "yield_change": -12.66
+        },
+        "total_change": -7.9
+      },
+      "vintage": "2016-04-30",
+      "unemployment_period": "2016-03",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2016-03"
+    },
+    {
+      "inputs": {
+        "nominal": 1.84,
+        "real": 0.3,
+        "spread": 0.9700000000000001,
+        "sahm": 0.033333333333333215,
+        "core_cpi_change": -0.0694858558731859,
+        "yield_change": 0.10000000000000009
+      },
+      "contributions": {
+        "nominal": 12.27,
+        "real": 10.83,
+        "spread": 24.75,
+        "sahm": 9.44,
+        "core_cpi_change": 17.83,
+        "yield_change": 13.33
+      },
+      "valuation": 47.85,
+      "timing": 40.6,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2016-05-31",
+      "available_at": "2016-06-01",
+      "curve_date": "2016-05-31",
+      "change_drivers": {
+        "from": "2016-04-30",
+        "to": "2016-05-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 0.07,
+          "real": 1.5,
+          "spread": -0.75,
+          "sahm": 1.11,
+          "core_cpi_change": 2.94,
+          "yield_change": -7.01
+        },
+        "total_change": -2.14
+      },
+      "vintage": "2016-05-31",
+      "unemployment_period": "2016-04",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2016-04"
+    },
+    {
+      "inputs": {
+        "nominal": 1.49,
+        "real": 0.09,
+        "spread": 0.91,
+        "sahm": -0.0333333333333341,
+        "core_cpi_change": -0.1038594325039277,
+        "yield_change": -0.29000000000000004
+      },
+      "contributions": {
+        "nominal": 9.93,
+        "real": 9.08,
+        "spread": 24.26,
+        "sahm": 7.22,
+        "core_cpi_change": 18.4,
+        "yield_change": 26.33
+      },
+      "valuation": 43.27,
+      "timing": 51.95,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2016-06-30",
+      "available_at": "2016-07-01",
+      "curve_date": "2016-06-30",
+      "change_drivers": {
+        "from": "2016-05-31",
+        "to": "2016-06-30",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -2.34,
+          "real": -1.75,
+          "spread": -0.49,
+          "sahm": -2.22,
+          "core_cpi_change": 0.57,
+          "yield_change": 13.0
+        },
+        "total_change": 6.77
+      },
+      "vintage": "2016-06-30",
+      "unemployment_period": "2016-05",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2016-05"
+    },
+    {
+      "inputs": {
+        "nominal": 1.46,
+        "real": -0.03,
+        "spread": 0.7899999999999999,
+        "sahm": -0.033333333333333215,
+        "core_cpi_change": 0.03286952305552315,
+        "yield_change": -0.3700000000000001
+      },
+      "contributions": {
+        "nominal": 9.73,
+        "real": 8.08,
+        "spread": 23.26,
+        "sahm": 7.22,
+        "core_cpi_change": 16.12,
+        "yield_change": 29.0
+      },
+      "valuation": 41.07,
+      "timing": 52.34,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2016-07-31",
+      "available_at": "2016-08-01",
+      "curve_date": "2016-07-29",
+      "change_drivers": {
+        "from": "2016-06-30",
+        "to": "2016-07-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -0.2,
+          "real": -1.0,
+          "spread": -1.0,
+          "sahm": 0.0,
+          "core_cpi_change": -2.28,
+          "yield_change": 2.67
+        },
+        "total_change": -1.81
+      },
+      "vintage": "2016-07-31",
+      "unemployment_period": "2016-06",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2016-06"
+    },
+    {
+      "inputs": {
+        "nominal": 1.58,
+        "real": 0.11,
+        "spread": 0.78,
+        "sahm": -0.0333333333333341,
+        "core_cpi_change": 0.018141747859323765,
+        "yield_change": -0.26
+      },
+      "contributions": {
+        "nominal": 10.53,
+        "real": 9.25,
+        "spread": 23.17,
+        "sahm": 7.22,
+        "core_cpi_change": 16.36,
+        "yield_change": 25.34
+      },
+      "valuation": 42.95,
+      "timing": 48.92,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2016-08-31",
+      "available_at": "2016-09-01",
+      "curve_date": "2016-08-31",
+      "change_drivers": {
+        "from": "2016-07-31",
+        "to": "2016-08-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 0.8,
+          "real": 1.17,
+          "spread": -0.09,
+          "sahm": 0.0,
+          "core_cpi_change": 0.24,
+          "yield_change": -3.66
+        },
+        "total_change": -1.54
+      },
+      "vintage": "2016-08-31",
+      "unemployment_period": "2016-07",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2016-07"
+    },
+    {
+      "inputs": {
+        "nominal": 1.6,
+        "real": 0.0,
+        "spread": 0.8300000000000001,
+        "sahm": 0.06666666666666643,
+        "core_cpi_change": 0.06543145849016163,
+        "yield_change": 0.1100000000000001
+      },
+      "contributions": {
+        "nominal": 10.67,
+        "real": 8.33,
+        "spread": 23.58,
+        "sahm": 10.56,
+        "core_cpi_change": 15.57,
+        "yield_change": 13.0
+      },
+      "valuation": 42.58,
+      "timing": 39.13,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2016-09-30",
+      "available_at": "2016-10-01",
+      "curve_date": "2016-09-30",
+      "change_drivers": {
+        "from": "2016-08-31",
+        "to": "2016-09-30",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 0.14,
+          "real": -0.92,
+          "spread": 0.41,
+          "sahm": 3.34,
+          "core_cpi_change": -0.79,
+          "yield_change": -12.34
+        },
+        "total_change": -10.16
+      },
+      "vintage": "2016-09-30",
+      "unemployment_period": "2016-08",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2016-08"
+    },
+    {
+      "inputs": {
+        "nominal": 1.84,
+        "real": 0.11,
+        "spread": 0.9800000000000001,
+        "sahm": 0.09999999999999964,
+        "core_cpi_change": -0.007079350683714125,
+        "yield_change": 0.3800000000000001
+      },
+      "contributions": {
+        "nominal": 12.27,
+        "real": 9.25,
+        "spread": 24.83,
+        "sahm": 11.67,
+        "core_cpi_change": 16.78,
+        "yield_change": 4.0
+      },
+      "valuation": 46.35,
+      "timing": 32.45,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2016-10-31",
+      "available_at": "2016-11-01",
+      "curve_date": "2016-10-31",
+      "change_drivers": {
+        "from": "2016-09-30",
+        "to": "2016-10-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 1.6,
+          "real": 0.92,
+          "spread": 1.25,
+          "sahm": 1.11,
+          "core_cpi_change": 1.21,
+          "yield_change": -9.0
+        },
+        "total_change": -2.91
+      },
+      "vintage": "2016-10-31",
+      "unemployment_period": "2016-09",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2016-09"
+    },
+    {
+      "inputs": {
+        "nominal": 2.37,
+        "real": 0.43,
+        "spread": 1.26,
+        "sahm": 0.10000000000000053,
+        "core_cpi_change": 0.01163029946427141,
+        "yield_change": 0.79
+      },
+      "contributions": {
+        "nominal": 15.8,
+        "real": 11.92,
+        "spread": 27.16,
+        "sahm": 11.67,
+        "core_cpi_change": 16.47,
+        "yield_change": 0.0
+      },
+      "valuation": 54.88,
+      "timing": 28.14,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2016-11-30",
+      "available_at": "2016-12-01",
+      "curve_date": "2016-11-30",
+      "change_drivers": {
+        "from": "2016-10-31",
+        "to": "2016-11-30",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 3.53,
+          "real": 2.67,
+          "spread": 2.33,
+          "sahm": 0.0,
+          "core_cpi_change": -0.31,
+          "yield_change": -4.0
+        },
+        "total_change": 4.22
+      },
+      "vintage": "2016-11-30",
+      "unemployment_period": "2016-10",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2016-10"
+    },
+    {
+      "inputs": {
+        "nominal": 2.45,
+        "real": 0.5,
+        "spread": 1.2500000000000002,
+        "sahm": -8.881784197001252e-16,
+        "core_cpi_change": -0.16091379936775674,
+        "yield_change": 0.8500000000000001
+      },
+      "contributions": {
+        "nominal": 16.33,
+        "real": 12.5,
+        "spread": 27.09,
+        "sahm": 8.33,
+        "core_cpi_change": 19.35,
+        "yield_change": 0.0
+      },
+      "valuation": 55.92,
+      "timing": 27.68,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2016-12-31",
+      "available_at": "2017-01-01",
+      "curve_date": "2016-12-30",
+      "change_drivers": {
+        "from": "2016-11-30",
+        "to": "2016-12-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 0.53,
+          "real": 0.58,
+          "spread": -0.07,
+          "sahm": -3.34,
+          "core_cpi_change": 2.88,
+          "yield_change": 0.0
+        },
+        "total_change": 0.58
+      },
+      "vintage": "2016-12-31",
+      "unemployment_period": "2016-11",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2016-11"
+    },
+    {
+      "inputs": {
+        "nominal": 2.45,
+        "real": 0.4,
+        "spread": 1.2600000000000002,
+        "sahm": -0.06666666666666643,
+        "core_cpi_change": -0.0006607394161362024,
+        "yield_change": 0.6100000000000001
+      },
+      "contributions": {
+        "nominal": 16.33,
+        "real": 11.67,
+        "spread": 27.17,
+        "sahm": 6.11,
+        "core_cpi_change": 16.68,
+        "yield_change": 0.0
+      },
+      "valuation": 55.17,
+      "timing": 22.79,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2017-01-31",
+      "available_at": "2017-02-01",
+      "curve_date": "2017-01-31",
+      "change_drivers": {
+        "from": "2016-12-31",
+        "to": "2017-01-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 0.0,
+          "real": -0.83,
+          "spread": 0.08,
+          "sahm": -2.22,
+          "core_cpi_change": -2.67,
+          "yield_change": 0.0
+        },
+        "total_change": -5.64
+      },
+      "vintage": "2017-01-31",
+      "unemployment_period": "2016-12",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2016-12"
+    },
+    {
+      "inputs": {
+        "nominal": 2.36,
+        "real": 0.34,
+        "spread": 1.14,
+        "sahm": 8.881784197001252e-16,
+        "core_cpi_change": 0.09221774808367833,
+        "yield_change": -0.010000000000000231
+      },
+      "contributions": {
+        "nominal": 15.73,
+        "real": 11.17,
+        "spread": 26.17,
+        "sahm": 8.33,
+        "core_cpi_change": 15.13,
+        "yield_change": 17.0
+      },
+      "valuation": 53.07,
+      "timing": 40.46,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2017-02-28",
+      "available_at": "2017-03-01",
+      "curve_date": "2017-02-28",
+      "change_drivers": {
+        "from": "2017-01-31",
+        "to": "2017-02-28",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -0.6,
+          "real": -0.5,
+          "spread": -1.0,
+          "sahm": 2.22,
+          "core_cpi_change": -1.55,
+          "yield_change": 17.0
+        },
+        "total_change": 15.57
+      },
+      "vintage": "2017-02-28",
+      "unemployment_period": "2017-01",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2017-01"
+    },
+    {
+      "inputs": {
+        "nominal": 2.4,
+        "real": 0.43,
+        "spread": 1.13,
+        "sahm": 0.0333333333333341,
+        "core_cpi_change": 0.07164495729599096,
+        "yield_change": -0.050000000000000266
+      },
+      "contributions": {
+        "nominal": 16.0,
+        "real": 11.92,
+        "spread": 26.08,
+        "sahm": 9.44,
+        "core_cpi_change": 15.47,
+        "yield_change": 18.34
+      },
+      "valuation": 54.0,
+      "timing": 43.25,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2017-03-31",
+      "available_at": "2017-04-01",
+      "curve_date": "2017-03-31",
+      "change_drivers": {
+        "from": "2017-02-28",
+        "to": "2017-03-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 0.27,
+          "real": 0.75,
+          "spread": -0.09,
+          "sahm": 1.11,
+          "core_cpi_change": 0.34,
+          "yield_change": 1.34
+        },
+        "total_change": 3.72
+      },
+      "vintage": "2017-03-31",
+      "unemployment_period": "2017-02",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2017-02"
+    },
+    {
+      "inputs": {
+        "nominal": 2.29,
+        "real": 0.37,
+        "spread": 1.01,
+        "sahm": -0.03333333333333233,
+        "core_cpi_change": -0.216974639718015,
+        "yield_change": -0.16000000000000014
+      },
+      "contributions": {
+        "nominal": 15.27,
+        "real": 11.42,
+        "spread": 25.08,
+        "sahm": 7.22,
+        "core_cpi_change": 20.28,
+        "yield_change": 22.01
+      },
+      "valuation": 51.77,
+      "timing": 49.51,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2017-04-30",
+      "available_at": "2017-05-01",
+      "curve_date": "2017-04-28",
+      "change_drivers": {
+        "from": "2017-03-31",
+        "to": "2017-04-30",
+        "gear_change": 1,
+        "contributions": {
+          "nominal": -0.73,
+          "real": -0.5,
+          "spread": -1.0,
+          "sahm": -2.22,
+          "core_cpi_change": 4.81,
+          "yield_change": 3.67
+        },
+        "total_change": 4.03
+      },
+      "vintage": "2017-04-30",
+      "unemployment_period": "2017-03",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2017-03"
+    },
+    {
+      "inputs": {
+        "nominal": 2.21,
+        "real": 0.4,
+        "spread": 0.9299999999999999,
+        "sahm": -0.13333333333333286,
+        "core_cpi_change": -0.37526291698830594,
+        "yield_change": -0.1499999999999999
+      },
+      "contributions": {
+        "nominal": 14.73,
+        "real": 11.67,
+        "spread": 24.42,
+        "sahm": 3.89,
+        "core_cpi_change": 22.92,
+        "yield_change": 21.67
+      },
+      "valuation": 50.82,
+      "timing": 48.48,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2017-05-31",
+      "available_at": "2017-06-01",
+      "curve_date": "2017-05-31",
+      "change_drivers": {
+        "from": "2017-04-30",
+        "to": "2017-05-31",
+        "gear_change": -1,
+        "contributions": {
+          "nominal": -0.54,
+          "real": 0.25,
+          "spread": -0.66,
+          "sahm": -3.33,
+          "core_cpi_change": 2.64,
+          "yield_change": -0.34
+        },
+        "total_change": -1.98
+      },
+      "vintage": "2017-05-31",
+      "unemployment_period": "2017-04",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2017-04"
+    },
+    {
+      "inputs": {
+        "nominal": 2.31,
+        "real": 0.58,
+        "spread": 0.9300000000000002,
+        "sahm": -0.13333333333333375,
+        "core_cpi_change": -0.4765490848599452,
+        "yield_change": -0.08999999999999986
+      },
+      "contributions": {
+        "nominal": 15.4,
+        "real": 13.17,
+        "spread": 24.41,
+        "sahm": 3.89,
+        "core_cpi_change": 24.6,
+        "yield_change": 19.67
+      },
+      "valuation": 52.98,
+      "timing": 48.16,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2017-06-30",
+      "available_at": "2017-07-01",
+      "curve_date": "2017-06-30",
+      "change_drivers": {
+        "from": "2017-05-31",
+        "to": "2017-06-30",
+        "gear_change": 1,
+        "contributions": {
+          "nominal": 0.67,
+          "real": 1.5,
+          "spread": -0.01,
+          "sahm": 0.0,
+          "core_cpi_change": 1.68,
+          "yield_change": -2.0
+        },
+        "total_change": 1.84
+      },
+      "vintage": "2017-06-30",
+      "unemployment_period": "2017-05",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2017-05"
+    },
+    {
+      "inputs": {
+        "nominal": 2.3,
+        "real": 0.48,
+        "spread": 0.9599999999999997,
+        "sahm": -0.03333333333333233,
+        "core_cpi_change": -0.2908749520752707,
+        "yield_change": 0.009999999999999787
+      },
+      "contributions": {
+        "nominal": 15.33,
+        "real": 12.33,
+        "spread": 24.67,
+        "sahm": 7.22,
+        "core_cpi_change": 21.52,
+        "yield_change": 16.33
+      },
+      "valuation": 52.33,
+      "timing": 45.07,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2017-07-31",
+      "available_at": "2017-08-01",
+      "curve_date": "2017-07-31",
+      "change_drivers": {
+        "from": "2017-06-30",
+        "to": "2017-07-31",
+        "gear_change": -1,
+        "contributions": {
+          "nominal": -0.07,
+          "real": -0.84,
+          "spread": 0.26,
+          "sahm": 3.33,
+          "core_cpi_change": -3.08,
+          "yield_change": -3.34
+        },
+        "total_change": -3.74
+      },
+      "vintage": "2017-07-31",
+      "unemployment_period": "2017-06",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2017-06"
+    },
+    {
+      "inputs": {
+        "nominal": 2.12,
+        "real": 0.36,
+        "spread": 0.79,
+        "sahm": -0.033333333333333215,
+        "core_cpi_change": -0.18910926219506408,
+        "yield_change": -0.08999999999999986
+      },
+      "contributions": {
+        "nominal": 14.13,
+        "real": 11.33,
+        "spread": 23.26,
+        "sahm": 7.22,
+        "core_cpi_change": 19.82,
+        "yield_change": 19.67
+      },
+      "valuation": 48.72,
+      "timing": 46.71,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2017-08-31",
+      "available_at": "2017-09-01",
+      "curve_date": "2017-08-31",
+      "change_drivers": {
+        "from": "2017-07-31",
+        "to": "2017-08-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -1.2,
+          "real": -1.0,
+          "spread": -1.41,
+          "sahm": 0.0,
+          "core_cpi_change": -1.7,
+          "yield_change": 3.34
+        },
+        "total_change": -1.97
+      },
+      "vintage": "2017-08-31",
+      "unemployment_period": "2017-07",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2017-07"
+    },
+    {
+      "inputs": {
+        "nominal": 2.33,
+        "real": 0.49,
+        "spread": 0.8600000000000001,
+        "sahm": 0.0333333333333341,
+        "core_cpi_change": -0.0551962606207379,
+        "yield_change": 0.020000000000000018
+      },
+      "contributions": {
+        "nominal": 15.53,
+        "real": 12.42,
+        "spread": 23.83,
+        "sahm": 9.44,
+        "core_cpi_change": 17.59,
+        "yield_change": 16.0
+      },
+      "valuation": 51.78,
+      "timing": 43.03,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2017-09-30",
+      "available_at": "2017-10-01",
+      "curve_date": "2017-09-29",
+      "change_drivers": {
+        "from": "2017-08-31",
+        "to": "2017-09-30",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 1.4,
+          "real": 1.09,
+          "spread": 0.57,
+          "sahm": 2.22,
+          "core_cpi_change": -2.23,
+          "yield_change": -3.67
+        },
+        "total_change": -0.62
+      },
+      "vintage": "2017-09-30",
+      "unemployment_period": "2017-08",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2017-08"
+    },
+    {
+      "inputs": {
+        "nominal": 2.38,
+        "real": 0.5,
+        "spread": 0.7799999999999998,
+        "sahm": -0.033333333333333215,
+        "core_cpi_change": -0.0183126052725191,
+        "yield_change": 0.08000000000000007
+      },
+      "contributions": {
+        "nominal": 15.87,
+        "real": 12.5,
+        "spread": 23.16,
+        "sahm": 7.22,
+        "core_cpi_change": 16.97,
+        "yield_change": 14.0
+      },
+      "valuation": 51.53,
+      "timing": 38.19,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2017-10-31",
+      "available_at": "2017-11-01",
+      "curve_date": "2017-10-31",
+      "change_drivers": {
+        "from": "2017-09-30",
+        "to": "2017-10-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 0.34,
+          "real": 0.08,
+          "spread": -0.67,
+          "sahm": -2.22,
+          "core_cpi_change": -0.62,
+          "yield_change": -2.0
+        },
+        "total_change": -5.09
+      },
+      "vintage": "2017-10-31",
+      "unemployment_period": "2017-09",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2017-09"
+    },
+    {
+      "inputs": {
+        "nominal": 2.42,
+        "real": 0.56,
+        "spread": 0.6399999999999999,
+        "sahm": -0.06666666666666643,
+        "core_cpi_change": 0.07461857737822708,
+        "yield_change": 0.2999999999999998
+      },
+      "contributions": {
+        "nominal": 16.13,
+        "real": 13.0,
+        "spread": 22.0,
+        "sahm": 6.11,
+        "core_cpi_change": 15.42,
+        "yield_change": 6.67
+      },
+      "valuation": 51.13,
+      "timing": 28.2,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2017-11-30",
+      "available_at": "2017-12-01",
+      "curve_date": "2017-11-30",
+      "change_drivers": {
+        "from": "2017-10-31",
+        "to": "2017-11-30",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 0.26,
+          "real": 0.5,
+          "spread": -1.16,
+          "sahm": -1.11,
+          "core_cpi_change": -1.55,
+          "yield_change": -7.33
+        },
+        "total_change": -10.39
+      },
+      "vintage": "2017-11-30",
+      "unemployment_period": "2017-10",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2017-10"
+    },
+    {
+      "inputs": {
+        "nominal": 2.4,
+        "real": 0.44,
+        "spread": 0.51,
+        "sahm": -0.09999999999999964,
+        "core_cpi_change": 0.02093558333098322,
+        "yield_change": 0.06999999999999984
+      },
+      "contributions": {
+        "nominal": 16.0,
+        "real": 12.0,
+        "spread": 20.92,
+        "sahm": 5.0,
+        "core_cpi_change": 16.32,
+        "yield_change": 14.33
+      },
+      "valuation": 48.92,
+      "timing": 35.65,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2017-12-31",
+      "available_at": "2018-01-01",
+      "curve_date": "2017-12-29",
+      "change_drivers": {
+        "from": "2017-11-30",
+        "to": "2017-12-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -0.13,
+          "real": -1.0,
+          "spread": -1.08,
+          "sahm": -1.11,
+          "core_cpi_change": 0.9,
+          "yield_change": 7.66
+        },
+        "total_change": 5.24
+      },
+      "vintage": "2017-12-31",
+      "unemployment_period": "2017-11",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2017-11"
+    },
+    {
+      "inputs": {
+        "nominal": 2.72,
+        "real": 0.61,
+        "spread": 0.5800000000000001,
+        "sahm": -0.0333333333333341,
+        "core_cpi_change": 0.07032929172778868,
+        "yield_change": 0.3400000000000003
+      },
+      "contributions": {
+        "nominal": 18.13,
+        "real": 13.42,
+        "spread": 21.5,
+        "sahm": 7.22,
+        "core_cpi_change": 15.5,
+        "yield_change": 5.33
+      },
+      "valuation": 53.05,
+      "timing": 28.05,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2018-01-31",
+      "available_at": "2018-02-01",
+      "curve_date": "2018-01-31",
+      "change_drivers": {
+        "from": "2017-12-31",
+        "to": "2018-01-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 2.13,
+          "real": 1.42,
+          "spread": 0.58,
+          "sahm": 2.22,
+          "core_cpi_change": -0.82,
+          "yield_change": -9.0
+        },
+        "total_change": -3.47
+      },
+      "vintage": "2018-01-31",
+      "unemployment_period": "2017-12",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2017-12"
+    },
+    {
+      "inputs": {
+        "nominal": 2.87,
+        "real": 0.75,
+        "spread": 0.6200000000000001,
+        "sahm": 0.0,
+        "core_cpi_change": 0.07087617580630035,
+        "yield_change": 0.4500000000000002
+      },
+      "contributions": {
+        "nominal": 19.13,
+        "real": 14.58,
+        "spread": 21.84,
+        "sahm": 8.33,
+        "core_cpi_change": 15.49,
+        "yield_change": 1.67
+      },
+      "valuation": 55.55,
+      "timing": 25.49,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2018-02-28",
+      "available_at": "2018-03-01",
+      "curve_date": "2018-02-28",
+      "change_drivers": {
+        "from": "2018-01-31",
+        "to": "2018-02-28",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 1.0,
+          "real": 1.16,
+          "spread": 0.34,
+          "sahm": 1.11,
+          "core_cpi_change": -0.01,
+          "yield_change": -3.66
+        },
+        "total_change": -0.06
+      },
+      "vintage": "2018-02-28",
+      "unemployment_period": "2018-01",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2018-01"
+    },
+    {
+      "inputs": {
+        "nominal": 2.74,
+        "real": 0.69,
+        "spread": 0.4700000000000002,
+        "sahm": 0.0,
+        "core_cpi_change": 0.14502375424456648,
+        "yield_change": 0.3400000000000003
+      },
+      "contributions": {
+        "nominal": 18.27,
+        "real": 14.08,
+        "spread": 20.58,
+        "sahm": 8.33,
+        "core_cpi_change": 14.26,
+        "yield_change": 5.33
+      },
+      "valuation": 52.93,
+      "timing": 27.92,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2018-03-31",
+      "available_at": "2018-04-01",
+      "curve_date": "2018-03-29",
+      "change_drivers": {
+        "from": "2018-02-28",
+        "to": "2018-03-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -0.86,
+          "real": -0.5,
+          "spread": -1.26,
+          "sahm": 0.0,
+          "core_cpi_change": -1.23,
+          "yield_change": 3.66
+        },
+        "total_change": -0.19
+      },
+      "vintage": "2018-03-31",
+      "unemployment_period": "2018-02",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2018-02"
+    },
+    {
+      "inputs": {
+        "nominal": 2.95,
+        "real": 0.78,
+        "spread": 0.45999999999999996,
+        "sahm": 0.0,
+        "core_cpi_change": 0.3499392915963462,
+        "yield_change": 0.22999999999999998
+      },
+      "contributions": {
+        "nominal": 19.67,
+        "real": 14.83,
+        "spread": 20.5,
+        "sahm": 8.33,
+        "core_cpi_change": 10.84,
+        "yield_change": 9.0
+      },
+      "valuation": 55.0,
+      "timing": 28.17,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2018-04-30",
+      "available_at": "2018-05-01",
+      "curve_date": "2018-04-30",
+      "change_drivers": {
+        "from": "2018-03-31",
+        "to": "2018-04-30",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 1.4,
+          "real": 0.75,
+          "spread": -0.08,
+          "sahm": 0.0,
+          "core_cpi_change": -3.42,
+          "yield_change": 3.67
+        },
+        "total_change": 2.32
+      },
+      "vintage": "2018-04-30",
+      "unemployment_period": "2018-03",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2018-03"
+    },
+    {
+      "inputs": {
+        "nominal": 2.83,
+        "real": 0.76,
+        "spread": 0.43000000000000016,
+        "sahm": -0.06666666666666643,
+        "core_cpi_change": 0.27493749532705447,
+        "yield_change": -0.040000000000000036
+      },
+      "contributions": {
+        "nominal": 18.87,
+        "real": 14.67,
+        "spread": 20.24,
+        "sahm": 6.11,
+        "core_cpi_change": 12.08,
+        "yield_change": 18.01
+      },
+      "valuation": 53.78,
+      "timing": 36.2,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2018-05-31",
+      "available_at": "2018-06-01",
+      "curve_date": "2018-05-31",
+      "change_drivers": {
+        "from": "2018-04-30",
+        "to": "2018-05-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -0.8,
+          "real": -0.16,
+          "spread": -0.26,
+          "sahm": -2.22,
+          "core_cpi_change": 1.24,
+          "yield_change": 9.01
+        },
+        "total_change": 6.81
+      },
+      "vintage": "2018-05-31",
+      "unemployment_period": "2018-04",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2018-04"
+    },
+    {
+      "inputs": {
+        "nominal": 2.85,
+        "real": 0.74,
+        "spread": 0.33000000000000007,
+        "sahm": -0.10000000000000009,
+        "core_cpi_change": 0.3543085427939685,
+        "yield_change": 0.10999999999999988
+      },
+      "contributions": {
+        "nominal": 19.0,
+        "real": 14.5,
+        "spread": 19.42,
+        "sahm": 5.0,
+        "core_cpi_change": 10.76,
+        "yield_change": 13.0
+      },
+      "valuation": 52.92,
+      "timing": 28.76,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2018-06-30",
+      "available_at": "2018-07-01",
+      "curve_date": "2018-06-29",
+      "change_drivers": {
+        "from": "2018-05-31",
+        "to": "2018-06-30",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 0.13,
+          "real": -0.17,
+          "spread": -0.82,
+          "sahm": -1.11,
+          "core_cpi_change": -1.32,
+          "yield_change": -5.01
+        },
+        "total_change": -8.3
+      },
+      "vintage": "2018-06-30",
+      "unemployment_period": "2018-05",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2018-05"
+    },
+    {
+      "inputs": {
+        "nominal": 2.96,
+        "real": 0.84,
+        "spread": 0.29000000000000004,
+        "sahm": -0.033333333333333215,
+        "core_cpi_change": 0.12015152279643004,
+        "yield_change": 0.009999999999999787
+      },
+      "contributions": {
+        "nominal": 19.74,
+        "real": 15.33,
+        "spread": 19.08,
+        "sahm": 7.22,
+        "core_cpi_change": 14.66,
+        "yield_change": 16.34
+      },
+      "valuation": 54.15,
+      "timing": 38.22,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2018-07-31",
+      "available_at": "2018-08-01",
+      "curve_date": "2018-07-31",
+      "change_drivers": {
+        "from": "2018-06-30",
+        "to": "2018-07-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 0.74,
+          "real": 0.83,
+          "spread": -0.34,
+          "sahm": 2.22,
+          "core_cpi_change": 3.9,
+          "yield_change": 3.34
+        },
+        "total_change": 10.69
+      },
+      "vintage": "2018-07-31",
+      "unemployment_period": "2018-06",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2018-06"
+    },
+    {
+      "inputs": {
+        "nominal": 2.86,
+        "real": 0.78,
+        "spread": 0.23999999999999977,
+        "sahm": 0.0,
+        "core_cpi_change": 0.2124125229366003,
+        "yield_change": 0.029999999999999805
+      },
+      "contributions": {
+        "nominal": 19.07,
+        "real": 14.83,
+        "spread": 18.67,
+        "sahm": 8.33,
+        "core_cpi_change": 13.13,
+        "yield_change": 15.67
+      },
+      "valuation": 52.57,
+      "timing": 37.13,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2018-08-31",
+      "available_at": "2018-09-01",
+      "curve_date": "2018-08-31",
+      "change_drivers": {
+        "from": "2018-07-31",
+        "to": "2018-08-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -0.67,
+          "real": -0.5,
+          "spread": -0.41,
+          "sahm": 1.11,
+          "core_cpi_change": -1.53,
+          "yield_change": -0.67
+        },
+        "total_change": -2.67
+      },
+      "vintage": "2018-08-31",
+      "unemployment_period": "2018-07",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2018-07"
+    },
+    {
+      "inputs": {
+        "nominal": 3.05,
+        "real": 0.91,
+        "spread": 0.23999999999999977,
+        "sahm": 0.03333333333333366,
+        "core_cpi_change": -0.021885176050617794,
+        "yield_change": 0.19999999999999973
+      },
+      "contributions": {
+        "nominal": 20.33,
+        "real": 15.92,
+        "spread": 18.67,
+        "sahm": 9.44,
+        "core_cpi_change": 17.04,
+        "yield_change": 10.0
+      },
+      "valuation": 54.92,
+      "timing": 36.48,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2018-09-30",
+      "available_at": "2018-10-01",
+      "curve_date": "2018-09-28",
+      "change_drivers": {
+        "from": "2018-08-31",
+        "to": "2018-09-30",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 1.26,
+          "real": 1.09,
+          "spread": 0.0,
+          "sahm": 1.11,
+          "core_cpi_change": 3.91,
+          "yield_change": -5.67
+        },
+        "total_change": 1.7
+      },
+      "vintage": "2018-09-30",
+      "unemployment_period": "2018-08",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2018-08"
+    },
+    {
+      "inputs": {
+        "nominal": 3.15,
+        "real": 1.1,
+        "spread": 0.2799999999999998,
+        "sahm": -0.06666666666666643,
+        "core_cpi_change": -0.05730675089457016,
+        "yield_change": 0.18999999999999995
+      },
+      "contributions": {
+        "nominal": 21.0,
+        "real": 17.5,
+        "spread": 19.0,
+        "sahm": 6.11,
+        "core_cpi_change": 17.63,
+        "yield_change": 10.33
+      },
+      "valuation": 57.5,
+      "timing": 34.07,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2018-10-31",
+      "available_at": "2018-11-01",
+      "curve_date": "2018-10-31",
+      "change_drivers": {
+        "from": "2018-09-30",
+        "to": "2018-10-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 0.67,
+          "real": 1.58,
+          "spread": 0.33,
+          "sahm": -3.33,
+          "core_cpi_change": 0.59,
+          "yield_change": 0.33
+        },
+        "total_change": 0.17
+      },
+      "vintage": "2018-10-31",
+      "unemployment_period": "2018-09",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2018-09"
+    },
+    {
+      "inputs": {
+        "nominal": 3.01,
+        "real": 1.04,
+        "spread": 0.20999999999999996,
+        "sahm": -0.06666666666666643,
+        "core_cpi_change": -0.18086086791593292,
+        "yield_change": 0.1499999999999999
+      },
+      "contributions": {
+        "nominal": 20.06,
+        "real": 17.0,
+        "spread": 18.42,
+        "sahm": 6.11,
+        "core_cpi_change": 19.68,
+        "yield_change": 11.67
+      },
+      "valuation": 55.48,
+      "timing": 37.46,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2018-11-30",
+      "available_at": "2018-12-01",
+      "curve_date": "2018-11-30",
+      "change_drivers": {
+        "from": "2018-10-31",
+        "to": "2018-11-30",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -0.94,
+          "real": -0.5,
+          "spread": -0.58,
+          "sahm": 0.0,
+          "core_cpi_change": 2.05,
+          "yield_change": 1.34
+        },
+        "total_change": 1.37
+      },
+      "vintage": "2018-11-30",
+      "unemployment_period": "2018-10",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2018-10"
+    },
+    {
+      "inputs": {
+        "nominal": 2.69,
+        "real": 0.98,
+        "spread": 0.20999999999999996,
+        "sahm": -0.06666666666666687,
+        "core_cpi_change": 0.052461087487865043,
+        "yield_change": -0.3599999999999999
+      },
+      "contributions": {
+        "nominal": 17.93,
+        "real": 16.5,
+        "spread": 18.42,
+        "sahm": 6.11,
+        "core_cpi_change": 15.79,
+        "yield_change": 28.67
+      },
+      "valuation": 52.85,
+      "timing": 50.57,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2018-12-31",
+      "available_at": "2019-01-01",
+      "curve_date": "2018-12-31",
+      "change_drivers": {
+        "from": "2018-11-30",
+        "to": "2018-12-31",
+        "gear_change": 1,
+        "contributions": {
+          "nominal": -2.13,
+          "real": -0.5,
+          "spread": 0.0,
+          "sahm": 0.0,
+          "core_cpi_change": -3.89,
+          "yield_change": 17.0
+        },
+        "total_change": 10.48
+      },
+      "vintage": "2018-12-31",
+      "unemployment_period": "2018-11",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2018-11"
+    },
+    {
+      "inputs": {
+        "nominal": 2.63,
+        "real": 0.78,
+        "spread": 0.17999999999999972,
+        "sahm": 0.06666666666666554,
+        "core_cpi_change": 0.03906239119622068,
+        "yield_change": -0.52
+      },
+      "contributions": {
+        "nominal": 17.53,
+        "real": 14.83,
+        "spread": 18.17,
+        "sahm": 10.56,
+        "core_cpi_change": 16.02,
+        "yield_change": 33.32
+      },
+      "valuation": 50.53,
+      "timing": 59.9,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2019-01-31",
+      "available_at": "2019-02-01",
+      "curve_date": "2019-01-31",
+      "change_drivers": {
+        "from": "2018-12-31",
+        "to": "2019-01-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -0.4,
+          "real": -1.67,
+          "spread": -0.25,
+          "sahm": 4.45,
+          "core_cpi_change": 0.23,
+          "yield_change": 4.65
+        },
+        "total_change": 7.01
+      },
+      "vintage": "2019-01-31",
+      "unemployment_period": "2018-12",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2018-12"
+    },
+    {
+      "inputs": {
+        "nominal": 2.73,
+        "real": 0.78,
+        "spread": 0.20999999999999996,
+        "sahm": 0.1333333333333333,
+        "core_cpi_change": -0.008353267411376208,
+        "yield_change": -0.2799999999999998
+      },
+      "contributions": {
+        "nominal": 18.2,
+        "real": 14.83,
+        "spread": 18.42,
+        "sahm": 12.78,
+        "core_cpi_change": 16.81,
+        "yield_change": 25.99
+      },
+      "valuation": 51.45,
+      "timing": 55.58,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2019-02-28",
+      "available_at": "2019-03-01",
+      "curve_date": "2019-02-28",
+      "change_drivers": {
+        "from": "2019-01-31",
+        "to": "2019-02-28",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 0.67,
+          "real": 0.0,
+          "spread": 0.25,
+          "sahm": 2.22,
+          "core_cpi_change": 0.79,
+          "yield_change": -7.33
+        },
+        "total_change": -3.4
+      },
+      "vintage": "2019-02-28",
+      "unemployment_period": "2019-01",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2019-01"
+    },
+    {
+      "inputs": {
+        "nominal": 2.41,
+        "real": 0.53,
+        "spread": 0.14000000000000012,
+        "sahm": 0.16666666666666607,
+        "core_cpi_change": -0.17054204605011503,
+        "yield_change": -0.2799999999999998
+      },
+      "contributions": {
+        "nominal": 16.07,
+        "real": 12.75,
+        "spread": 17.83,
+        "sahm": 13.89,
+        "core_cpi_change": 19.51,
+        "yield_change": 26.0
+      },
+      "valuation": 46.65,
+      "timing": 59.4,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2019-03-31",
+      "available_at": "2019-04-01",
+      "curve_date": "2019-03-29",
+      "change_drivers": {
+        "from": "2019-02-28",
+        "to": "2019-03-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -2.13,
+          "real": -2.08,
+          "spread": -0.59,
+          "sahm": 1.11,
+          "core_cpi_change": 2.7,
+          "yield_change": 0.01
+        },
+        "total_change": -0.98
+      },
+      "vintage": "2019-03-31",
+      "unemployment_period": "2019-02",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2019-02"
+    },
+    {
+      "inputs": {
+        "nominal": 2.51,
+        "real": 0.56,
+        "spread": 0.23999999999999977,
+        "sahm": 0.13333333333333286,
+        "core_cpi_change": -0.17201773492967476,
+        "yield_change": -0.1200000000000001
+      },
+      "contributions": {
+        "nominal": 16.73,
+        "real": 13.0,
+        "spread": 18.67,
+        "sahm": 12.78,
+        "core_cpi_change": 19.53,
+        "yield_change": 20.67
+      },
+      "valuation": 48.4,
+      "timing": 52.98,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2019-04-30",
+      "available_at": "2019-05-01",
+      "curve_date": "2019-04-30",
+      "change_drivers": {
+        "from": "2019-03-31",
+        "to": "2019-04-30",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 0.66,
+          "real": 0.25,
+          "spread": 0.84,
+          "sahm": -1.11,
+          "core_cpi_change": 0.02,
+          "yield_change": -5.33
+        },
+        "total_change": -4.67
+      },
+      "vintage": "2019-04-30",
+      "unemployment_period": "2019-03",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2019-03"
+    },
+    {
+      "inputs": {
+        "nominal": 2.14,
+        "real": 0.4,
+        "spread": 0.19000000000000017,
+        "sahm": -8.881784197001252e-16,
+        "core_cpi_change": -0.07558820703910119,
+        "yield_change": -0.5899999999999999
+      },
+      "contributions": {
+        "nominal": 14.27,
+        "real": 11.67,
+        "spread": 18.24,
+        "sahm": 8.33,
+        "core_cpi_change": 17.93,
+        "yield_change": 33.33
+      },
+      "valuation": 44.18,
+      "timing": 59.59,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2019-05-31",
+      "available_at": "2019-06-01",
+      "curve_date": "2019-05-31",
+      "change_drivers": {
+        "from": "2019-04-30",
+        "to": "2019-05-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -2.46,
+          "real": -1.33,
+          "spread": -0.43,
+          "sahm": -4.45,
+          "core_cpi_change": -1.6,
+          "yield_change": 12.66
+        },
+        "total_change": 2.39
+      },
+      "vintage": "2019-05-31",
+      "unemployment_period": "2019-04",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2019-04"
+    },
+    {
+      "inputs": {
+        "nominal": 2.0,
+        "real": 0.31,
+        "spread": 0.25,
+        "sahm": -0.06666666666666643,
+        "core_cpi_change": -0.08832807068521742,
+        "yield_change": -0.41000000000000014
+      },
+      "contributions": {
+        "nominal": 13.33,
+        "real": 10.92,
+        "spread": 18.75,
+        "sahm": 6.11,
+        "core_cpi_change": 18.14,
+        "yield_change": 30.33
+      },
+      "valuation": 43.0,
+      "timing": 54.58,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2019-06-30",
+      "available_at": "2019-07-01",
+      "curve_date": "2019-06-28",
+      "change_drivers": {
+        "from": "2019-05-31",
+        "to": "2019-06-30",
+        "gear_change": -1,
+        "contributions": {
+          "nominal": -0.94,
+          "real": -0.75,
+          "spread": 0.51,
+          "sahm": -2.22,
+          "core_cpi_change": 0.21,
+          "yield_change": -3.0
+        },
+        "total_change": -6.19
+      },
+      "vintage": "2019-06-30",
+      "unemployment_period": "2019-05",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2019-05"
+    },
+    {
+      "inputs": {
+        "nominal": 2.02,
+        "real": 0.26,
+        "spread": 0.13000000000000012,
+        "sahm": -0.033333333333333215,
+        "core_cpi_change": 0.0862114223245003,
+        "yield_change": -0.48999999999999977
+      },
+      "contributions": {
+        "nominal": 13.47,
+        "real": 10.5,
+        "spread": 17.75,
+        "sahm": 7.22,
+        "core_cpi_change": 15.23,
+        "yield_change": 33.0
+      },
+      "valuation": 41.72,
+      "timing": 55.45,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2019-07-31",
+      "available_at": "2019-08-01",
+      "curve_date": "2019-07-31",
+      "change_drivers": {
+        "from": "2019-06-30",
+        "to": "2019-07-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 0.14,
+          "real": -0.42,
+          "spread": -1.0,
+          "sahm": 1.11,
+          "core_cpi_change": -2.91,
+          "yield_change": 2.67
+        },
+        "total_change": -0.41
+      },
+      "vintage": "2019-07-31",
+      "unemployment_period": "2019-06",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2019-06"
+    },
+    {
+      "inputs": {
+        "nominal": 1.5,
+        "real": -0.05,
+        "spread": 0.0,
+        "sahm": 0.033333333333333215,
+        "core_cpi_change": 0.13487895376962378,
+        "yield_change": -0.6400000000000001
+      },
+      "contributions": {
+        "nominal": 10.0,
+        "real": 7.92,
+        "spread": 16.66,
+        "sahm": 9.44,
+        "core_cpi_change": 14.42,
+        "yield_change": 33.34
+      },
+      "valuation": 34.58,
+      "timing": 57.2,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2019-08-31",
+      "available_at": "2019-09-01",
+      "curve_date": "2019-08-30",
+      "change_drivers": {
+        "from": "2019-07-31",
+        "to": "2019-08-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -3.47,
+          "real": -2.58,
+          "spread": -1.09,
+          "sahm": 2.22,
+          "core_cpi_change": -0.81,
+          "yield_change": 0.34
+        },
+        "total_change": -5.39
+      },
+      "vintage": "2019-08-31",
+      "unemployment_period": "2019-07",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2019-07"
+    },
+    {
+      "inputs": {
+        "nominal": 1.68,
+        "real": 0.15,
+        "spread": 0.050000000000000044,
+        "sahm": 0.06666666666666687,
+        "core_cpi_change": 0.39073479709832437,
+        "yield_change": -0.32000000000000006
+      },
+      "contributions": {
+        "nominal": 11.2,
+        "real": 9.58,
+        "spread": 17.09,
+        "sahm": 10.56,
+        "core_cpi_change": 10.15,
+        "yield_change": 27.33
+      },
+      "valuation": 37.87,
+      "timing": 48.04,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2019-09-30",
+      "available_at": "2019-10-01",
+      "curve_date": "2019-09-30",
+      "change_drivers": {
+        "from": "2019-08-31",
+        "to": "2019-09-30",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 1.2,
+          "real": 1.66,
+          "spread": 0.43,
+          "sahm": 1.12,
+          "core_cpi_change": -4.27,
+          "yield_change": -6.01
+        },
+        "total_change": -5.87
+      },
+      "vintage": "2019-09-30",
+      "unemployment_period": "2019-08",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2019-08"
+    },
+    {
+      "inputs": {
+        "nominal": 1.69,
+        "real": 0.15,
+        "spread": 0.16999999999999993,
+        "sahm": 0.0,
+        "core_cpi_change": 0.23138590540268122,
+        "yield_change": -0.33000000000000007
+      },
+      "contributions": {
+        "nominal": 11.27,
+        "real": 9.58,
+        "spread": 18.08,
+        "sahm": 8.33,
+        "core_cpi_change": 12.81,
+        "yield_change": 27.67
+      },
+      "valuation": 38.93,
+      "timing": 48.81,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2019-10-31",
+      "available_at": "2019-11-01",
+      "curve_date": "2019-10-31",
+      "change_drivers": {
+        "from": "2019-09-30",
+        "to": "2019-10-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 0.07,
+          "real": 0.0,
+          "spread": 0.99,
+          "sahm": -2.23,
+          "core_cpi_change": 2.66,
+          "yield_change": 0.34
+        },
+        "total_change": 1.83
+      },
+      "vintage": "2019-10-31",
+      "unemployment_period": "2019-09",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2019-09"
+    },
+    {
+      "inputs": {
+        "nominal": 1.78,
+        "real": 0.17,
+        "spread": 0.16999999999999993,
+        "sahm": -0.033333333333333215,
+        "core_cpi_change": 0.11240911609866622,
+        "yield_change": 0.28
+      },
+      "contributions": {
+        "nominal": 11.87,
+        "real": 9.75,
+        "spread": 18.08,
+        "sahm": 7.22,
+        "core_cpi_change": 14.8,
+        "yield_change": 7.33
+      },
+      "valuation": 39.7,
+      "timing": 29.35,
+      "value": 1,
+      "label": "<1Y Cash/T-Bills",
+      "date": "2019-11-30",
+      "available_at": "2019-12-01",
+      "curve_date": "2019-11-29",
+      "change_drivers": {
+        "from": "2019-10-31",
+        "to": "2019-11-30",
+        "gear_change": -1,
+        "contributions": {
+          "nominal": 0.6,
+          "real": 0.17,
+          "spread": 0.0,
+          "sahm": -1.11,
+          "core_cpi_change": 1.99,
+          "yield_change": -20.34
+        },
+        "total_change": -18.69
+      },
+      "vintage": "2019-11-30",
+      "unemployment_period": "2019-10",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2019-10"
+    },
+    {
+      "inputs": {
+        "nominal": 1.92,
+        "real": 0.15,
+        "spread": 0.33999999999999986,
+        "sahm": -0.06666666666666687,
+        "core_cpi_change": -0.07100614025312701,
+        "yield_change": 0.24
+      },
+      "contributions": {
+        "nominal": 12.8,
+        "real": 9.58,
+        "spread": 19.5,
+        "sahm": 6.11,
+        "core_cpi_change": 17.85,
+        "yield_change": 8.67
+      },
+      "valuation": 41.88,
+      "timing": 32.63,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2019-12-31",
+      "available_at": "2020-01-01",
+      "curve_date": "2019-12-31",
+      "change_drivers": {
+        "from": "2019-11-30",
+        "to": "2019-12-31",
+        "gear_change": 1,
+        "contributions": {
+          "nominal": 0.93,
+          "real": -0.17,
+          "spread": 1.42,
+          "sahm": -1.11,
+          "core_cpi_change": 3.05,
+          "yield_change": 1.34
+        },
+        "total_change": 5.46
+      },
+      "vintage": "2019-12-31",
+      "unemployment_period": "2019-11",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2019-11"
+    },
+    {
+      "inputs": {
+        "nominal": 1.51,
+        "real": -0.14,
+        "spread": 0.17999999999999994,
+        "sahm": 0.0,
+        "core_cpi_change": -0.11278385165294225,
+        "yield_change": -0.17999999999999994
+      },
+      "contributions": {
+        "nominal": 10.07,
+        "real": 7.17,
+        "spread": 18.16,
+        "sahm": 8.33,
+        "core_cpi_change": 18.55,
+        "yield_change": 22.67
+      },
+      "valuation": 35.4,
+      "timing": 49.55,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2020-01-31",
+      "available_at": "2020-02-01",
+      "curve_date": "2020-01-31",
+      "change_drivers": {
+        "from": "2019-12-31",
+        "to": "2020-01-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -2.73,
+          "real": -2.41,
+          "spread": -1.34,
+          "sahm": 2.22,
+          "core_cpi_change": 0.7,
+          "yield_change": 14.0
+        },
+        "total_change": 10.44
+      },
+      "vintage": "2020-01-31",
+      "unemployment_period": "2019-12",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2019-12"
+    },
+    {
+      "inputs": {
+        "nominal": 1.13,
+        "real": -0.28,
+        "spread": 0.2699999999999999,
+        "sahm": 0.0,
+        "core_cpi_change": -0.04620890607236472,
+        "yield_change": -0.6500000000000001
+      },
+      "contributions": {
+        "nominal": 7.53,
+        "real": 6.0,
+        "spread": 18.92,
+        "sahm": 8.33,
+        "core_cpi_change": 17.44,
+        "yield_change": 33.33
+      },
+      "valuation": 32.45,
+      "timing": 59.1,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2020-02-29",
+      "available_at": "2020-03-01",
+      "curve_date": "2020-02-28",
+      "change_drivers": {
+        "from": "2020-01-31",
+        "to": "2020-02-29",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -2.54,
+          "real": -1.17,
+          "spread": 0.76,
+          "sahm": 0.0,
+          "core_cpi_change": -1.11,
+          "yield_change": 10.66
+        },
+        "total_change": 6.6
+      },
+      "vintage": "2020-02-29",
+      "unemployment_period": "2020-01",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2020-01"
+    },
+    {
+      "inputs": {
+        "nominal": 0.7,
+        "real": -0.17,
+        "spread": 0.47,
+        "sahm": 0.0,
+        "core_cpi_change": 0.048419956146972254,
+        "yield_change": -1.22
+      },
+      "contributions": {
+        "nominal": 4.67,
+        "real": 6.92,
+        "spread": 20.58,
+        "sahm": 8.33,
+        "core_cpi_change": 15.86,
+        "yield_change": 33.34
+      },
+      "valuation": 32.17,
+      "timing": 57.53,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2020-03-31",
+      "available_at": "2020-04-01",
+      "curve_date": "2020-03-31",
+      "change_drivers": {
+        "from": "2020-02-29",
+        "to": "2020-03-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -2.86,
+          "real": 0.92,
+          "spread": 1.66,
+          "sahm": 0.0,
+          "core_cpi_change": -1.58,
+          "yield_change": 0.01
+        },
+        "total_change": -1.85
+      },
+      "vintage": "2020-03-31",
+      "unemployment_period": "2020-02",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2020-02"
+    },
+    {
+      "inputs": {
+        "nominal": 0.64,
+        "real": -0.43,
+        "spread": 0.44,
+        "sahm": 0.30000000000000027,
+        "core_cpi_change": -0.15227812756872794,
+        "yield_change": -0.87
+      },
+      "contributions": {
+        "nominal": 4.27,
+        "real": 4.75,
+        "spread": 20.33,
+        "sahm": 18.33,
+        "core_cpi_change": 19.2,
+        "yield_change": 33.34
+      },
+      "valuation": 29.35,
+      "timing": 70.87,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2020-04-30",
+      "available_at": "2020-05-01",
+      "curve_date": "2020-04-30",
+      "change_drivers": {
+        "from": "2020-03-31",
+        "to": "2020-04-30",
+        "gear_change": 1,
+        "contributions": {
+          "nominal": -0.4,
+          "real": -2.17,
+          "spread": -0.25,
+          "sahm": 10.0,
+          "core_cpi_change": 3.34,
+          "yield_change": 0.0
+        },
+        "total_change": 10.52
+      },
+      "vintage": "2020-04-30",
+      "unemployment_period": "2020-03",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2020-03"
+    },
+    {
+      "inputs": {
+        "nominal": 0.65,
+        "real": -0.5,
+        "spread": 0.49,
+        "sahm": 4.000000000000001,
+        "core_cpi_change": -0.8298289718544627,
+        "yield_change": -0.47999999999999987
+      },
+      "contributions": {
+        "nominal": 4.33,
+        "real": 4.17,
+        "spread": 20.75,
+        "sahm": 33.33,
+        "core_cpi_change": 30.5,
+        "yield_change": 32.67
+      },
+      "valuation": 29.25,
+      "timing": 96.5,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2020-05-31",
+      "available_at": "2020-06-01",
+      "curve_date": "2020-05-29",
+      "change_drivers": {
+        "from": "2020-04-30",
+        "to": "2020-05-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 0.06,
+          "real": -0.58,
+          "spread": 0.42,
+          "sahm": 15.0,
+          "core_cpi_change": 11.3,
+          "yield_change": -0.67
+        },
+        "total_change": 25.53
+      },
+      "vintage": "2020-05-31",
+      "unemployment_period": "2020-04",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2020-04"
+    },
+    {
+      "inputs": {
+        "nominal": 0.66,
+        "real": -0.68,
+        "spread": 0.5,
+        "sahm": 7.266666666666666,
+        "core_cpi_change": -1.1292100419627582,
+        "yield_change": -0.039999999999999925
+      },
+      "contributions": {
+        "nominal": 4.4,
+        "real": 2.67,
+        "spread": 20.83,
+        "sahm": 33.34,
+        "core_cpi_change": 33.33,
+        "yield_change": 18.0
+      },
+      "valuation": 27.9,
+      "timing": 84.67,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2020-06-30",
+      "available_at": "2020-07-01",
+      "curve_date": "2020-06-30",
+      "change_drivers": {
+        "from": "2020-05-31",
+        "to": "2020-06-30",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 0.07,
+          "real": -1.5,
+          "spread": 0.08,
+          "sahm": 0.01,
+          "core_cpi_change": 2.83,
+          "yield_change": -14.67
+        },
+        "total_change": -13.18
+      },
+      "vintage": "2020-06-30",
+      "unemployment_period": "2020-05",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2020-05"
+    },
+    {
+      "inputs": {
+        "nominal": 0.55,
+        "real": -1.0,
+        "spread": 0.44000000000000006,
+        "sahm": 9.5,
+        "core_cpi_change": -0.902047571046416,
+        "yield_change": -0.08999999999999997
+      },
+      "contributions": {
+        "nominal": 3.67,
+        "real": 0.0,
+        "spread": 20.33,
+        "sahm": 33.33,
+        "core_cpi_change": 31.7,
+        "yield_change": 19.67
+      },
+      "valuation": 24.0,
+      "timing": 84.7,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2020-07-31",
+      "available_at": "2020-08-01",
+      "curve_date": "2020-07-31",
+      "change_drivers": {
+        "from": "2020-06-30",
+        "to": "2020-07-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -0.73,
+          "real": -2.67,
+          "spread": -0.5,
+          "sahm": -0.01,
+          "core_cpi_change": -1.63,
+          "yield_change": 1.67
+        },
+        "total_change": -3.87
+      },
+      "vintage": "2020-07-31",
+      "unemployment_period": "2020-06",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2020-06"
+    },
+    {
+      "inputs": {
+        "nominal": 0.72,
+        "real": -1.08,
+        "spread": 0.58,
+        "sahm": 7.999999999999998,
+        "core_cpi_change": 0.12777595330262237,
+        "yield_change": 0.06999999999999995
+      },
+      "contributions": {
+        "nominal": 4.8,
+        "real": 0.0,
+        "spread": 21.5,
+        "sahm": 33.33,
+        "core_cpi_change": 14.54,
+        "yield_change": 14.33
+      },
+      "valuation": 26.3,
+      "timing": 62.2,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2020-08-31",
+      "available_at": "2020-09-01",
+      "curve_date": "2020-08-31",
+      "change_drivers": {
+        "from": "2020-07-31",
+        "to": "2020-08-31",
+        "gear_change": -1,
+        "contributions": {
+          "nominal": 1.13,
+          "real": 0.0,
+          "spread": 1.17,
+          "sahm": 0.0,
+          "core_cpi_change": -17.16,
+          "yield_change": -5.34
+        },
+        "total_change": -20.2
+      },
+      "vintage": "2020-08-31",
+      "unemployment_period": "2020-07",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2020-07"
+    },
+    {
+      "inputs": {
+        "nominal": 0.69,
+        "real": -0.94,
+        "spread": 0.5599999999999999,
+        "sahm": 6.366666666666667,
+        "core_cpi_change": 0.49228011953112993,
+        "yield_change": 0.029999999999999916
+      },
+      "contributions": {
+        "nominal": 4.6,
+        "real": 0.5,
+        "spread": 21.33,
+        "sahm": 33.33,
+        "core_cpi_change": 8.46,
+        "yield_change": 15.67
+      },
+      "valuation": 26.43,
+      "timing": 57.46,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2020-09-30",
+      "available_at": "2020-10-01",
+      "curve_date": "2020-09-30",
+      "change_drivers": {
+        "from": "2020-08-31",
+        "to": "2020-09-30",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -0.2,
+          "real": 0.5,
+          "spread": -0.17,
+          "sahm": 0.0,
+          "core_cpi_change": -6.08,
+          "yield_change": 1.34
+        },
+        "total_change": -4.61
+      },
+      "vintage": "2020-09-30",
+      "unemployment_period": "2020-08",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2020-08"
+    },
+    {
+      "inputs": {
+        "nominal": 0.88,
+        "real": -0.82,
+        "spread": 0.74,
+        "sahm": 5.300000000000001,
+        "core_cpi_change": 0.5368770471591455,
+        "yield_change": 0.32999999999999996
+      },
+      "contributions": {
+        "nominal": 5.87,
+        "real": 1.5,
+        "spread": 22.83,
+        "sahm": 33.33,
+        "core_cpi_change": 7.72,
+        "yield_change": 5.67
+      },
+      "valuation": 30.2,
+      "timing": 46.72,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2020-10-31",
+      "available_at": "2020-11-01",
+      "curve_date": "2020-10-30",
+      "change_drivers": {
+        "from": "2020-09-30",
+        "to": "2020-10-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 1.27,
+          "real": 1.0,
+          "spread": 1.5,
+          "sahm": 0.0,
+          "core_cpi_change": -0.74,
+          "yield_change": -10.0
+        },
+        "total_change": -6.97
+      },
+      "vintage": "2020-10-31",
+      "unemployment_period": "2020-09",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2020-09"
+    },
+    {
+      "inputs": {
+        "nominal": 0.84,
+        "real": -0.93,
+        "spread": 0.6799999999999999,
+        "sahm": 4.200000000000001,
+        "core_cpi_change": 0.0600311680367005,
+        "yield_change": 0.12
+      },
+      "contributions": {
+        "nominal": 5.6,
+        "real": 0.58,
+        "spread": 22.34,
+        "sahm": 33.33,
+        "core_cpi_change": 15.67,
+        "yield_change": 12.67
+      },
+      "valuation": 28.52,
+      "timing": 61.67,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2020-11-30",
+      "available_at": "2020-12-01",
+      "curve_date": "2020-11-30",
+      "change_drivers": {
+        "from": "2020-10-31",
+        "to": "2020-11-30",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -0.27,
+          "real": -0.92,
+          "spread": -0.49,
+          "sahm": 0.0,
+          "core_cpi_change": 7.95,
+          "yield_change": 7.0
+        },
+        "total_change": 13.27
+      },
+      "vintage": "2020-11-30",
+      "unemployment_period": "2020-10",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2020-10"
+    },
+    {
+      "inputs": {
+        "nominal": 0.93,
+        "real": -1.06,
+        "spread": 0.8,
+        "sahm": 3.6333333333333337,
+        "core_cpi_change": -0.0767743732586812,
+        "yield_change": 0.2400000000000001
+      },
+      "contributions": {
+        "nominal": 6.2,
+        "real": 0.0,
+        "spread": 23.33,
+        "sahm": 33.33,
+        "core_cpi_change": 17.95,
+        "yield_change": 8.67
+      },
+      "valuation": 29.53,
+      "timing": 59.95,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2020-12-31",
+      "available_at": "2021-01-01",
+      "curve_date": "2020-12-31",
+      "change_drivers": {
+        "from": "2020-11-30",
+        "to": "2020-12-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 0.6,
+          "real": -0.58,
+          "spread": 0.99,
+          "sahm": 0.0,
+          "core_cpi_change": 2.28,
+          "yield_change": -4.0
+        },
+        "total_change": -0.71
+      },
+      "vintage": "2020-12-31",
+      "unemployment_period": "2020-11",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2020-11"
+    },
+    {
+      "inputs": {
+        "nominal": 1.11,
+        "real": -1.02,
+        "spread": 1.0,
+        "sahm": 3.2333333333333334,
+        "core_cpi_change": -0.11921365395892725,
+        "yield_change": 0.2300000000000001
+      },
+      "contributions": {
+        "nominal": 7.4,
+        "real": 0.0,
+        "spread": 25.0,
+        "sahm": 33.34,
+        "core_cpi_change": 18.65,
+        "yield_change": 9.0
+      },
+      "valuation": 32.4,
+      "timing": 60.99,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2021-01-31",
+      "available_at": "2021-02-01",
+      "curve_date": "2021-01-29",
+      "change_drivers": {
+        "from": "2020-12-31",
+        "to": "2021-01-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 1.2,
+          "real": 0.0,
+          "spread": 1.67,
+          "sahm": 0.01,
+          "core_cpi_change": 0.7,
+          "yield_change": 0.33
+        },
+        "total_change": 3.91
+      },
+      "vintage": "2021-01-31",
+      "unemployment_period": "2020-12",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2020-12"
+    },
+    {
+      "inputs": {
+        "nominal": 1.44,
+        "real": -0.71,
+        "spread": 1.2999999999999998,
+        "sahm": 3.033333333333334,
+        "core_cpi_change": -0.2350242528833535,
+        "yield_change": 0.6
+      },
+      "contributions": {
+        "nominal": 9.6,
+        "real": 2.42,
+        "spread": 27.5,
+        "sahm": 33.34,
+        "core_cpi_change": 20.58,
+        "yield_change": 0.0
+      },
+      "valuation": 39.52,
+      "timing": 53.92,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2021-02-28",
+      "available_at": "2021-03-01",
+      "curve_date": "2021-02-26",
+      "change_drivers": {
+        "from": "2021-01-31",
+        "to": "2021-02-28",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 2.2,
+          "real": 2.42,
+          "spread": 2.5,
+          "sahm": 0.0,
+          "core_cpi_change": 1.93,
+          "yield_change": -9.0
+        },
+        "total_change": 0.05
+      },
+      "vintage": "2021-02-28",
+      "unemployment_period": "2021-01",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2021-01"
+    },
+    {
+      "inputs": {
+        "nominal": 1.74,
+        "real": -0.63,
+        "spread": 1.58,
+        "sahm": 2.8666666666666663,
+        "core_cpi_change": -0.37207410584361167,
+        "yield_change": 0.8099999999999999
+      },
+      "contributions": {
+        "nominal": 11.6,
+        "real": 3.08,
+        "spread": 29.84,
+        "sahm": 33.33,
+        "core_cpi_change": 22.87,
+        "yield_change": 0.0
+      },
+      "valuation": 44.52,
+      "timing": 56.2,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2021-03-31",
+      "available_at": "2021-04-01",
+      "curve_date": "2021-03-31",
+      "change_drivers": {
+        "from": "2021-02-28",
+        "to": "2021-03-31",
+        "gear_change": 1,
+        "contributions": {
+          "nominal": 2.0,
+          "real": 0.66,
+          "spread": 2.34,
+          "sahm": -0.01,
+          "core_cpi_change": 2.29,
+          "yield_change": 0.0
+        },
+        "total_change": 7.28
+      },
+      "vintage": "2021-03-31",
+      "unemployment_period": "2021-02",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2021-02"
+    },
+    {
+      "inputs": {
+        "nominal": 1.65,
+        "real": -0.76,
+        "spread": 1.49,
+        "sahm": 2.3666666666666667,
+        "core_cpi_change": 0.03227876872236024,
+        "yield_change": 0.5399999999999998
+      },
+      "contributions": {
+        "nominal": 11.0,
+        "real": 2.0,
+        "spread": 29.08,
+        "sahm": 33.33,
+        "core_cpi_change": 16.13,
+        "yield_change": 0.0
+      },
+      "valuation": 42.08,
+      "timing": 49.46,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2021-04-30",
+      "available_at": "2021-05-01",
+      "curve_date": "2021-04-30",
+      "change_drivers": {
+        "from": "2021-03-31",
+        "to": "2021-04-30",
+        "gear_change": -1,
+        "contributions": {
+          "nominal": -0.6,
+          "real": -1.08,
+          "spread": -0.76,
+          "sahm": 0.0,
+          "core_cpi_change": -6.74,
+          "yield_change": 0.0
+        },
+        "total_change": -9.18
+      },
+      "vintage": "2021-04-30",
+      "unemployment_period": "2021-03",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2021-03"
+    },
+    {
+      "inputs": {
+        "nominal": 1.58,
+        "real": -0.84,
+        "spread": 1.44,
+        "sahm": -0.06666666666666643,
+        "core_cpi_change": 1.5617010543301113,
+        "yield_change": 0.14000000000000012
+      },
+      "contributions": {
+        "nominal": 10.53,
+        "real": 1.33,
+        "spread": 28.67,
+        "sahm": 6.11,
+        "core_cpi_change": 0.0,
+        "yield_change": 12.0
+      },
+      "valuation": 40.53,
+      "timing": 18.11,
+      "value": 1,
+      "label": "<1Y Cash/T-Bills",
+      "date": "2021-05-31",
+      "available_at": "2021-06-01",
+      "curve_date": "2021-05-28",
+      "change_drivers": {
+        "from": "2021-04-30",
+        "to": "2021-05-31",
+        "gear_change": -1,
+        "contributions": {
+          "nominal": -0.47,
+          "real": -0.67,
+          "spread": -0.41,
+          "sahm": -27.22,
+          "core_cpi_change": -16.13,
+          "yield_change": 12.0
+        },
+        "total_change": -32.9
+      },
+      "vintage": "2021-05-31",
+      "unemployment_period": "2021-04",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2021-04"
+    },
+    {
+      "inputs": {
+        "nominal": 1.45,
+        "real": -0.87,
+        "spread": 1.2,
+        "sahm": -0.13333333333333464,
+        "core_cpi_change": 2.5124104092477895,
+        "yield_change": -0.29000000000000004
+      },
+      "contributions": {
+        "nominal": 9.67,
+        "real": 1.08,
+        "spread": 26.67,
+        "sahm": 3.89,
+        "core_cpi_change": 0.0,
+        "yield_change": 26.33
+      },
+      "valuation": 37.42,
+      "timing": 30.22,
+      "value": 1,
+      "label": "<1Y Cash/T-Bills",
+      "date": "2021-06-30",
+      "available_at": "2021-07-01",
+      "curve_date": "2021-06-30",
+      "change_drivers": {
+        "from": "2021-05-31",
+        "to": "2021-06-30",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -0.86,
+          "real": -0.25,
+          "spread": -2.0,
+          "sahm": -2.22,
+          "core_cpi_change": 0.0,
+          "yield_change": 14.33
+        },
+        "total_change": 9.0
+      },
+      "vintage": "2021-06-30",
+      "unemployment_period": "2021-05",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2021-05"
+    },
+    {
+      "inputs": {
+        "nominal": 1.24,
+        "real": -1.16,
+        "spread": 1.05,
+        "sahm": -0.03333333333333233,
+        "core_cpi_change": 2.806370614842413,
+        "yield_change": -0.4099999999999999
+      },
+      "contributions": {
+        "nominal": 8.27,
+        "real": 0.0,
+        "spread": 25.41,
+        "sahm": 7.22,
+        "core_cpi_change": 0.0,
+        "yield_change": 30.34
+      },
+      "valuation": 33.68,
+      "timing": 37.56,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2021-07-31",
+      "available_at": "2021-08-01",
+      "curve_date": "2021-07-30",
+      "change_drivers": {
+        "from": "2021-06-30",
+        "to": "2021-07-31",
+        "gear_change": 1,
+        "contributions": {
+          "nominal": -1.4,
+          "real": -1.08,
+          "spread": -1.26,
+          "sahm": 3.33,
+          "core_cpi_change": 0.0,
+          "yield_change": 4.01
+        },
+        "total_change": 3.6
+      },
+      "vintage": "2021-07-31",
+      "unemployment_period": "2021-06",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2021-06"
+    },
+    {
+      "inputs": {
+        "nominal": 1.3,
+        "real": -1.03,
+        "spread": 1.1,
+        "sahm": -0.2333333333333334,
+        "core_cpi_change": 1.274534057018939,
+        "yield_change": -0.28
+      },
+      "contributions": {
+        "nominal": 8.67,
+        "real": 0.0,
+        "spread": 25.83,
+        "sahm": 0.56,
+        "core_cpi_change": 0.0,
+        "yield_change": 26.0
+      },
+      "valuation": 34.5,
+      "timing": 26.56,
+      "value": 1,
+      "label": "<1Y Cash/T-Bills",
+      "date": "2021-08-31",
+      "available_at": "2021-09-01",
+      "curve_date": "2021-08-31",
+      "change_drivers": {
+        "from": "2021-07-31",
+        "to": "2021-08-31",
+        "gear_change": -1,
+        "contributions": {
+          "nominal": 0.4,
+          "real": 0.0,
+          "spread": 0.42,
+          "sahm": -6.66,
+          "core_cpi_change": 0.0,
+          "yield_change": -4.34
+        },
+        "total_change": -10.18
+      },
+      "vintage": "2021-08-31",
+      "unemployment_period": "2021-07",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2021-07"
+    },
+    {
+      "inputs": {
+        "nominal": 1.52,
+        "real": -0.85,
+        "spread": 1.24,
+        "sahm": -0.20000000000000018,
+        "core_cpi_change": 0.18183387871599788,
+        "yield_change": 0.07000000000000006
+      },
+      "contributions": {
+        "nominal": 10.13,
+        "real": 1.25,
+        "spread": 27.0,
+        "sahm": 1.67,
+        "core_cpi_change": 13.64,
+        "yield_change": 14.33
+      },
+      "valuation": 38.38,
+      "timing": 29.64,
+      "value": 1,
+      "label": "<1Y Cash/T-Bills",
+      "date": "2021-09-30",
+      "available_at": "2021-10-01",
+      "curve_date": "2021-09-30",
+      "change_drivers": {
+        "from": "2021-08-31",
+        "to": "2021-09-30",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 1.46,
+          "real": 1.25,
+          "spread": 1.17,
+          "sahm": 1.11,
+          "core_cpi_change": 13.64,
+          "yield_change": -11.67
+        },
+        "total_change": 6.96
+      },
+      "vintage": "2021-09-30",
+      "unemployment_period": "2021-08",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2021-08"
+    },
+    {
+      "inputs": {
+        "nominal": 1.55,
+        "real": -0.96,
+        "spread": 1.07,
+        "sahm": -0.36666666666666625,
+        "core_cpi_change": -0.41758082907212835,
+        "yield_change": 0.31000000000000005
+      },
+      "contributions": {
+        "nominal": 10.33,
+        "real": 0.33,
+        "spread": 25.59,
+        "sahm": 0.0,
+        "core_cpi_change": 23.63,
+        "yield_change": 6.33
+      },
+      "valuation": 36.25,
+      "timing": 29.96,
+      "value": 1,
+      "label": "<1Y Cash/T-Bills",
+      "date": "2021-10-31",
+      "available_at": "2021-11-01",
+      "curve_date": "2021-10-29",
+      "change_drivers": {
+        "from": "2021-09-30",
+        "to": "2021-10-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 0.2,
+          "real": -0.92,
+          "spread": -1.41,
+          "sahm": -1.67,
+          "core_cpi_change": 9.99,
+          "yield_change": -8.0
+        },
+        "total_change": -1.81
+      },
+      "vintage": "2021-10-31",
+      "unemployment_period": "2021-09",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2021-09"
+    },
+    {
+      "inputs": {
+        "nominal": 1.43,
+        "real": -1.07,
+        "spread": 0.9099999999999999,
+        "sahm": -0.2666666666666675,
+        "core_cpi_change": 0.35050709039134986,
+        "yield_change": 0.1299999999999999
+      },
+      "contributions": {
+        "nominal": 9.53,
+        "real": 0.0,
+        "spread": 24.25,
+        "sahm": 0.0,
+        "core_cpi_change": 10.82,
+        "yield_change": 12.34
+      },
+      "valuation": 33.78,
+      "timing": 23.16,
+      "value": 1,
+      "label": "<1Y Cash/T-Bills",
+      "date": "2021-11-30",
+      "available_at": "2021-12-01",
+      "curve_date": "2021-11-30",
+      "change_drivers": {
+        "from": "2021-10-31",
+        "to": "2021-11-30",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -0.8,
+          "real": -0.33,
+          "spread": -1.34,
+          "sahm": 0.0,
+          "core_cpi_change": -12.81,
+          "yield_change": 6.01
+        },
+        "total_change": -9.27
+      },
+      "vintage": "2021-11-30",
+      "unemployment_period": "2021-10",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2021-10"
+    },
+    {
+      "inputs": {
+        "nominal": 1.52,
+        "real": -1.04,
+        "spread": 0.79,
+        "sahm": -0.3333333333333339,
+        "core_cpi_change": 0.9827586465959826,
+        "yield_change": 0.0
+      },
+      "contributions": {
+        "nominal": 10.13,
+        "real": 0.0,
+        "spread": 23.25,
+        "sahm": 0.0,
+        "core_cpi_change": 0.29,
+        "yield_change": 16.66
+      },
+      "valuation": 33.38,
+      "timing": 16.95,
+      "value": 1,
+      "label": "<1Y Cash/T-Bills",
+      "date": "2021-12-31",
+      "available_at": "2022-01-01",
+      "curve_date": "2021-12-31",
+      "change_drivers": {
+        "from": "2021-11-30",
+        "to": "2021-12-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 0.6,
+          "real": 0.0,
+          "spread": -1.0,
+          "sahm": 0.0,
+          "core_cpi_change": -10.53,
+          "yield_change": 4.32
+        },
+        "total_change": -6.61
+      },
+      "vintage": "2021-12-31",
+      "unemployment_period": "2021-11",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2021-11"
+    },
+    {
+      "inputs": {
+        "nominal": 1.79,
+        "real": -0.65,
+        "spread": 0.6100000000000001,
+        "sahm": -0.2666666666666666,
+        "core_cpi_change": 1.4541455864040653,
+        "yield_change": 0.24
+      },
+      "contributions": {
+        "nominal": 11.93,
+        "real": 2.92,
+        "spread": 21.75,
+        "sahm": 0.0,
+        "core_cpi_change": 0.0,
+        "yield_change": 8.67
+      },
+      "valuation": 36.6,
+      "timing": 8.67,
+      "value": 1,
+      "label": "<1Y Cash/T-Bills",
+      "date": "2022-01-31",
+      "available_at": "2022-02-01",
+      "curve_date": "2022-01-31",
+      "change_drivers": {
+        "from": "2021-12-31",
+        "to": "2022-01-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 1.8,
+          "real": 2.92,
+          "spread": -1.5,
+          "sahm": 0.0,
+          "core_cpi_change": -0.29,
+          "yield_change": -7.99
+        },
+        "total_change": -5.06
+      },
+      "vintage": "2022-01-31",
+      "unemployment_period": "2021-12",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2021-12"
+    },
+    {
+      "inputs": {
+        "nominal": 1.83,
+        "real": -0.79,
+        "spread": 0.3900000000000001,
+        "sahm": -0.20000000000000018,
+        "core_cpi_change": 1.4468243946711423,
+        "yield_change": 0.40000000000000013
+      },
+      "contributions": {
+        "nominal": 12.2,
+        "real": 1.75,
+        "spread": 19.92,
+        "sahm": 1.67,
+        "core_cpi_change": 0.0,
+        "yield_change": 3.33
+      },
+      "valuation": 33.87,
+      "timing": 5.0,
+      "value": 1,
+      "label": "<1Y Cash/T-Bills",
+      "date": "2022-02-28",
+      "available_at": "2022-03-01",
+      "curve_date": "2022-02-28",
+      "change_drivers": {
+        "from": "2022-01-31",
+        "to": "2022-02-28",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 0.27,
+          "real": -1.17,
+          "spread": -1.83,
+          "sahm": 1.67,
+          "core_cpi_change": 0.0,
+          "yield_change": -5.34
+        },
+        "total_change": -6.4
+      },
+      "vintage": "2022-02-28",
+      "unemployment_period": "2022-01",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2022-01"
+    },
+    {
+      "inputs": {
+        "nominal": 2.32,
+        "real": -0.52,
+        "spread": 0.040000000000000036,
+        "sahm": -0.1333333333333333,
+        "core_cpi_change": 1.4631099878093412,
+        "yield_change": 0.7999999999999998
+      },
+      "contributions": {
+        "nominal": 15.47,
+        "real": 4.0,
+        "spread": 17.0,
+        "sahm": 3.89,
+        "core_cpi_change": 0.0,
+        "yield_change": 0.0
+      },
+      "valuation": 36.47,
+      "timing": 3.89,
+      "value": 1,
+      "label": "<1Y Cash/T-Bills",
+      "date": "2022-03-31",
+      "available_at": "2022-04-01",
+      "curve_date": "2022-03-31",
+      "change_drivers": {
+        "from": "2022-02-28",
+        "to": "2022-03-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 3.27,
+          "real": 2.25,
+          "spread": -2.92,
+          "sahm": 2.22,
+          "core_cpi_change": 0.0,
+          "yield_change": -3.33
+        },
+        "total_change": 1.49
+      },
+      "vintage": "2022-03-31",
+      "unemployment_period": "2022-02",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2022-02"
+    },
+    {
+      "inputs": {
+        "nominal": 2.89,
+        "real": 0.01,
+        "spread": 0.18999999999999995,
+        "sahm": -0.10000000000000053,
+        "core_cpi_change": 0.9594186255954762,
+        "yield_change": 1.1
+      },
+      "contributions": {
+        "nominal": 19.26,
+        "real": 8.42,
+        "spread": 18.25,
+        "sahm": 5.0,
+        "core_cpi_change": 0.68,
+        "yield_change": 0.0
+      },
+      "valuation": 45.93,
+      "timing": 5.68,
+      "value": 1,
+      "label": "<1Y Cash/T-Bills",
+      "date": "2022-04-30",
+      "available_at": "2022-05-01",
+      "curve_date": "2022-04-29",
+      "change_drivers": {
+        "from": "2022-03-31",
+        "to": "2022-04-30",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 3.79,
+          "real": 4.42,
+          "spread": 1.25,
+          "sahm": 1.11,
+          "core_cpi_change": 0.68,
+          "yield_change": 0.0
+        },
+        "total_change": 11.25
+      },
+      "vintage": "2022-04-30",
+      "unemployment_period": "2022-03",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2022-03"
+    },
+    {
+      "inputs": {
+        "nominal": 2.85,
+        "real": 0.21,
+        "spread": 0.3200000000000003,
+        "sahm": -0.13333333333333286,
+        "core_cpi_change": 0.09290426469550361,
+        "yield_change": 1.02
+      },
+      "contributions": {
+        "nominal": 19.0,
+        "real": 10.08,
+        "spread": 19.34,
+        "sahm": 3.89,
+        "core_cpi_change": 15.12,
+        "yield_change": 0.0
+      },
+      "valuation": 48.42,
+      "timing": 19.01,
+      "value": 1,
+      "label": "<1Y Cash/T-Bills",
+      "date": "2022-05-31",
+      "available_at": "2022-06-01",
+      "curve_date": "2022-05-31",
+      "change_drivers": {
+        "from": "2022-04-30",
+        "to": "2022-05-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -0.26,
+          "real": 1.66,
+          "spread": 1.09,
+          "sahm": -1.11,
+          "core_cpi_change": 14.44,
+          "yield_change": 0.0
+        },
+        "total_change": 15.82
+      },
+      "vintage": "2022-05-31",
+      "unemployment_period": "2022-04",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2022-04"
+    },
+    {
+      "inputs": {
+        "nominal": 2.98,
+        "real": 0.65,
+        "spread": 0.06000000000000005,
+        "sahm": -0.06666666666666643,
+        "core_cpi_change": -0.40446461216454566,
+        "yield_change": 0.6600000000000001
+      },
+      "contributions": {
+        "nominal": 19.86,
+        "real": 13.75,
+        "spread": 17.17,
+        "sahm": 6.11,
+        "core_cpi_change": 23.41,
+        "yield_change": 0.0
+      },
+      "valuation": 50.78,
+      "timing": 29.52,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2022-06-30",
+      "available_at": "2022-07-01",
+      "curve_date": "2022-06-30",
+      "change_drivers": {
+        "from": "2022-05-31",
+        "to": "2022-06-30",
+        "gear_change": 1,
+        "contributions": {
+          "nominal": 0.86,
+          "real": 3.67,
+          "spread": -2.17,
+          "sahm": 2.22,
+          "core_cpi_change": 8.29,
+          "yield_change": 0.0
+        },
+        "total_change": 12.87
+      },
+      "vintage": "2022-06-30",
+      "unemployment_period": "2022-05",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2022-05"
+    },
+    {
+      "inputs": {
+        "nominal": 2.67,
+        "real": 0.14,
+        "spread": -0.2200000000000002,
+        "sahm": 0.0,
+        "core_cpi_change": -0.5235892065586389,
+        "yield_change": -0.2200000000000002
+      },
+      "contributions": {
+        "nominal": 17.8,
+        "real": 9.5,
+        "spread": 14.83,
+        "sahm": 8.33,
+        "core_cpi_change": 25.4,
+        "yield_change": 24.0
+      },
+      "valuation": 42.13,
+      "timing": 57.73,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2022-07-31",
+      "available_at": "2022-08-01",
+      "curve_date": "2022-07-29",
+      "change_drivers": {
+        "from": "2022-06-30",
+        "to": "2022-07-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -2.06,
+          "real": -4.25,
+          "spread": -2.34,
+          "sahm": 2.22,
+          "core_cpi_change": 1.99,
+          "yield_change": 24.0
+        },
+        "total_change": 19.56
+      },
+      "vintage": "2022-07-31",
+      "unemployment_period": "2022-06",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2022-06"
+    },
+    {
+      "inputs": {
+        "nominal": 3.15,
+        "real": 0.67,
+        "spread": -0.30000000000000027,
+        "sahm": -0.03333333333333366,
+        "core_cpi_change": -0.22215379852923434,
+        "yield_change": 0.2999999999999998
+      },
+      "contributions": {
+        "nominal": 20.99,
+        "real": 13.92,
+        "spread": 14.17,
+        "sahm": 7.22,
+        "core_cpi_change": 20.37,
+        "yield_change": 6.67
+      },
+      "valuation": 49.08,
+      "timing": 34.26,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2022-08-31",
+      "available_at": "2022-09-01",
+      "curve_date": "2022-08-31",
+      "change_drivers": {
+        "from": "2022-07-31",
+        "to": "2022-08-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 3.19,
+          "real": 4.42,
+          "spread": -0.66,
+          "sahm": -1.11,
+          "core_cpi_change": -5.03,
+          "yield_change": -17.33
+        },
+        "total_change": -16.52
+      },
+      "vintage": "2022-08-31",
+      "unemployment_period": "2022-07",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2022-07"
+    },
+    {
+      "inputs": {
+        "nominal": 3.83,
+        "real": 1.68,
+        "spread": -0.3899999999999997,
+        "sahm": 0.03333333333333366,
+        "core_cpi_change": 0.3058061565780257,
+        "yield_change": 0.8500000000000001
+      },
+      "contributions": {
+        "nominal": 25.53,
+        "real": 22.33,
+        "spread": 13.42,
+        "sahm": 9.44,
+        "core_cpi_change": 11.57,
+        "yield_change": 0.0
+      },
+      "valuation": 61.28,
+      "timing": 21.01,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2022-09-30",
+      "available_at": "2022-10-01",
+      "curve_date": "2022-09-30",
+      "change_drivers": {
+        "from": "2022-08-31",
+        "to": "2022-09-30",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 4.54,
+          "real": 8.41,
+          "spread": -0.75,
+          "sahm": 2.22,
+          "core_cpi_change": -8.8,
+          "yield_change": -6.67
+        },
+        "total_change": -1.05
+      },
+      "vintage": "2022-09-30",
+      "unemployment_period": "2022-08",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2022-08"
+    },
+    {
+      "inputs": {
+        "nominal": 4.1,
+        "real": 1.58,
+        "spread": -0.41000000000000014,
+        "sahm": 0.0,
+        "core_cpi_change": 0.7453598057048261,
+        "yield_change": 1.4299999999999997
+      },
+      "contributions": {
+        "nominal": 27.33,
+        "real": 21.5,
+        "spread": 13.25,
+        "sahm": 8.34,
+        "core_cpi_change": 4.24,
+        "yield_change": 0.0
+      },
+      "valuation": 62.08,
+      "timing": 12.58,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2022-10-31",
+      "available_at": "2022-11-01",
+      "curve_date": "2022-10-31",
+      "change_drivers": {
+        "from": "2022-09-30",
+        "to": "2022-10-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 1.8,
+          "real": -0.83,
+          "spread": -0.17,
+          "sahm": -1.1,
+          "core_cpi_change": -7.33,
+          "yield_change": 0.0
+        },
+        "total_change": -7.63
+      },
+      "vintage": "2022-10-31",
+      "unemployment_period": "2022-09",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2022-09"
+    },
+    {
+      "inputs": {
+        "nominal": 3.68,
+        "real": 1.34,
+        "spread": -0.6999999999999997,
+        "sahm": 0.06666666666666687,
+        "core_cpi_change": 0.39506408022100814,
+        "yield_change": 0.5300000000000002
+      },
+      "contributions": {
+        "nominal": 24.54,
+        "real": 19.5,
+        "spread": 10.83,
+        "sahm": 10.56,
+        "core_cpi_change": 10.08,
+        "yield_change": 0.0
+      },
+      "valuation": 54.87,
+      "timing": 20.64,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2022-11-30",
+      "available_at": "2022-12-01",
+      "curve_date": "2022-11-30",
+      "change_drivers": {
+        "from": "2022-10-31",
+        "to": "2022-11-30",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -2.79,
+          "real": -2.0,
+          "spread": -2.42,
+          "sahm": 2.22,
+          "core_cpi_change": 5.84,
+          "yield_change": 0.0
+        },
+        "total_change": 0.85
+      },
+      "vintage": "2022-11-30",
+      "unemployment_period": "2022-10",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2022-10"
+    },
+    {
+      "inputs": {
+        "nominal": 3.88,
+        "real": 1.58,
+        "spread": -0.5300000000000002,
+        "sahm": 0.06666666666666643,
+        "core_cpi_change": -0.3537199925437662,
+        "yield_change": 0.04999999999999982
+      },
+      "contributions": {
+        "nominal": 25.87,
+        "real": 21.5,
+        "spread": 12.25,
+        "sahm": 10.56,
+        "core_cpi_change": 22.56,
+        "yield_change": 15.0
+      },
+      "valuation": 59.62,
+      "timing": 48.12,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2022-12-31",
+      "available_at": "2023-01-01",
+      "curve_date": "2022-12-30",
+      "change_drivers": {
+        "from": "2022-11-30",
+        "to": "2022-12-31",
+        "gear_change": 1,
+        "contributions": {
+          "nominal": 1.33,
+          "real": 2.0,
+          "spread": 1.42,
+          "sahm": 0.0,
+          "core_cpi_change": 12.48,
+          "yield_change": 15.0
+        },
+        "total_change": 32.23
+      },
+      "vintage": "2022-12-31",
+      "unemployment_period": "2022-11",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2022-11"
+    },
+    {
+      "inputs": {
+        "nominal": 3.52,
+        "real": 1.28,
+        "spread": -0.69,
+        "sahm": 0.033333333333333215,
+        "core_cpi_change": -0.9676039302681572,
+        "yield_change": -0.5799999999999996
+      },
+      "contributions": {
+        "nominal": 23.46,
+        "real": 19.0,
+        "spread": 10.92,
+        "sahm": 9.44,
+        "core_cpi_change": 32.79,
+        "yield_change": 33.34
+      },
+      "valuation": 53.38,
+      "timing": 75.57,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2023-01-31",
+      "available_at": "2023-02-01",
+      "curve_date": "2023-01-31",
+      "change_drivers": {
+        "from": "2022-12-31",
+        "to": "2023-01-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -2.41,
+          "real": -2.5,
+          "spread": -1.33,
+          "sahm": -1.12,
+          "core_cpi_change": 10.23,
+          "yield_change": 18.34
+        },
+        "total_change": 21.21
+      },
+      "vintage": "2023-01-31",
+      "unemployment_period": "2022-12",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2022-12"
+    },
+    {
+      "inputs": {
+        "nominal": 3.92,
+        "real": 1.49,
+        "spread": -0.8899999999999997,
+        "sahm": -0.06666666666666643,
+        "core_cpi_change": -0.7541854693806638,
+        "yield_change": 0.23999999999999977
+      },
+      "contributions": {
+        "nominal": 26.13,
+        "real": 20.75,
+        "spread": 9.25,
+        "sahm": 6.11,
+        "core_cpi_change": 29.23,
+        "yield_change": 8.67
+      },
+      "valuation": 56.13,
+      "timing": 44.01,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2023-02-28",
+      "available_at": "2023-03-01",
+      "curve_date": "2023-02-28",
+      "change_drivers": {
+        "from": "2023-01-31",
+        "to": "2023-02-28",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 2.67,
+          "real": 1.75,
+          "spread": -1.67,
+          "sahm": -3.33,
+          "core_cpi_change": -3.56,
+          "yield_change": -24.67
+        },
+        "total_change": -28.81
+      },
+      "vintage": "2023-02-28",
+      "unemployment_period": "2023-01",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2023-01"
+    },
+    {
+      "inputs": {
+        "nominal": 3.48,
+        "real": 1.16,
+        "spread": -0.5799999999999996,
+        "sahm": 0.0,
+        "core_cpi_change": -0.44597824743506376,
+        "yield_change": -0.3999999999999999
+      },
+      "contributions": {
+        "nominal": 23.2,
+        "real": 18.0,
+        "spread": 11.83,
+        "sahm": 8.33,
+        "core_cpi_change": 24.1,
+        "yield_change": 30.0
+      },
+      "valuation": 53.03,
+      "timing": 62.43,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2023-03-31",
+      "available_at": "2023-04-01",
+      "curve_date": "2023-03-31",
+      "change_drivers": {
+        "from": "2023-02-28",
+        "to": "2023-03-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -2.93,
+          "real": -2.75,
+          "spread": 2.58,
+          "sahm": 2.22,
+          "core_cpi_change": -5.13,
+          "yield_change": 21.33
+        },
+        "total_change": 15.32
+      },
+      "vintage": "2023-03-31",
+      "unemployment_period": "2023-02",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2023-02"
+    },
+    {
+      "inputs": {
+        "nominal": 3.44,
+        "real": 1.26,
+        "spread": -0.6000000000000001,
+        "sahm": 0.0,
+        "core_cpi_change": -0.10128823721198277,
+        "yield_change": -0.08000000000000007
+      },
+      "contributions": {
+        "nominal": 22.93,
+        "real": 18.83,
+        "spread": 11.67,
+        "sahm": 8.33,
+        "core_cpi_change": 18.35,
+        "yield_change": 19.34
+      },
+      "valuation": 53.43,
+      "timing": 46.02,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2023-04-30",
+      "available_at": "2023-05-01",
+      "curve_date": "2023-04-28",
+      "change_drivers": {
+        "from": "2023-03-31",
+        "to": "2023-04-30",
+        "gear_change": -1,
+        "contributions": {
+          "nominal": -0.27,
+          "real": 0.83,
+          "spread": -0.16,
+          "sahm": 0.0,
+          "core_cpi_change": -5.75,
+          "yield_change": -10.66
+        },
+        "total_change": -16.01
+      },
+      "vintage": "2023-04-30",
+      "unemployment_period": "2023-03",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2023-03"
+    },
+    {
+      "inputs": {
+        "nominal": 3.64,
+        "real": 1.46,
+        "spread": -0.7600000000000002,
+        "sahm": 0.0,
+        "core_cpi_change": -0.010919474940851437,
+        "yield_change": -0.2799999999999998
+      },
+      "contributions": {
+        "nominal": 24.27,
+        "real": 20.5,
+        "spread": 10.33,
+        "sahm": 8.33,
+        "core_cpi_change": 16.85,
+        "yield_change": 26.0
+      },
+      "valuation": 55.1,
+      "timing": 51.18,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2023-05-31",
+      "available_at": "2023-06-01",
+      "curve_date": "2023-05-31",
+      "change_drivers": {
+        "from": "2023-04-30",
+        "to": "2023-05-31",
+        "gear_change": 1,
+        "contributions": {
+          "nominal": 1.34,
+          "real": 1.67,
+          "spread": -1.34,
+          "sahm": 0.0,
+          "core_cpi_change": -1.5,
+          "yield_change": 6.66
+        },
+        "total_change": 6.83
+      },
+      "vintage": "2023-05-31",
+      "unemployment_period": "2023-04",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2023-04"
+    },
+    {
+      "inputs": {
+        "nominal": 3.81,
+        "real": 1.59,
+        "spread": -1.06,
+        "sahm": 0.033333333333333215,
+        "core_cpi_change": -0.19736014389630796,
+        "yield_change": 0.33000000000000007
+      },
+      "contributions": {
+        "nominal": 25.41,
+        "real": 21.58,
+        "spread": 7.83,
+        "sahm": 9.44,
+        "core_cpi_change": 19.96,
+        "yield_change": 5.67
+      },
+      "valuation": 54.82,
+      "timing": 35.07,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2023-06-30",
+      "available_at": "2023-07-01",
+      "curve_date": "2023-06-30",
+      "change_drivers": {
+        "from": "2023-05-31",
+        "to": "2023-06-30",
+        "gear_change": -1,
+        "contributions": {
+          "nominal": 1.14,
+          "real": 1.08,
+          "spread": -2.5,
+          "sahm": 1.11,
+          "core_cpi_change": 3.11,
+          "yield_change": -20.33
+        },
+        "total_change": -16.39
+      },
+      "vintage": "2023-06-30",
+      "unemployment_period": "2023-05",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2023-05"
+    },
+    {
+      "inputs": {
+        "nominal": 3.97,
+        "real": 1.6,
+        "spread": -0.9099999999999997,
+        "sahm": 0.06666666666666643,
+        "core_cpi_change": -0.7416250344760122,
+        "yield_change": 0.5300000000000002
+      },
+      "contributions": {
+        "nominal": 26.47,
+        "real": 21.67,
+        "spread": 9.08,
+        "sahm": 10.56,
+        "core_cpi_change": 29.02,
+        "yield_change": 0.0
+      },
+      "valuation": 57.22,
+      "timing": 39.58,
+      "value": 2,
+      "label": "1-3Y Short",
+      "date": "2023-07-31",
+      "available_at": "2023-08-01",
+      "curve_date": "2023-07-31",
+      "change_drivers": {
+        "from": "2023-06-30",
+        "to": "2023-07-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 1.06,
+          "real": 0.09,
+          "spread": 1.25,
+          "sahm": 1.12,
+          "core_cpi_change": 9.06,
+          "yield_change": -5.67
+        },
+        "total_change": 6.91
+      },
+      "vintage": "2023-07-31",
+      "unemployment_period": "2023-06",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2023-06"
+    },
+    {
+      "inputs": {
+        "nominal": 4.09,
+        "real": 1.85,
+        "spread": -0.7599999999999998,
+        "sahm": 0.09999999999999964,
+        "core_cpi_change": -0.8317300929337357,
+        "yield_change": 0.44999999999999973
+      },
+      "contributions": {
+        "nominal": 27.27,
+        "real": 23.75,
+        "spread": 10.33,
+        "sahm": 11.67,
+        "core_cpi_change": 30.52,
+        "yield_change": 1.67
+      },
+      "valuation": 61.35,
+      "timing": 43.86,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2023-08-31",
+      "available_at": "2023-09-01",
+      "curve_date": "2023-08-31",
+      "change_drivers": {
+        "from": "2023-07-31",
+        "to": "2023-08-31",
+        "gear_change": 1,
+        "contributions": {
+          "nominal": 0.8,
+          "real": 2.08,
+          "spread": 1.25,
+          "sahm": 1.11,
+          "core_cpi_change": 1.5,
+          "yield_change": 1.67
+        },
+        "total_change": 8.41
+      },
+      "vintage": "2023-08-31",
+      "unemployment_period": "2023-07",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2023-07"
+    },
+    {
+      "inputs": {
+        "nominal": 4.59,
+        "real": 2.24,
+        "spread": -0.4400000000000004,
+        "sahm": 0.1333333333333333,
+        "core_cpi_change": -0.9387911460902343,
+        "yield_change": 0.7799999999999998
+      },
+      "contributions": {
+        "nominal": 30.6,
+        "real": 27.0,
+        "spread": 13.0,
+        "sahm": 12.78,
+        "core_cpi_change": 32.31,
+        "yield_change": 0.0
+      },
+      "valuation": 70.6,
+      "timing": 45.09,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2023-09-30",
+      "available_at": "2023-10-01",
+      "curve_date": "2023-09-29",
+      "change_drivers": {
+        "from": "2023-08-31",
+        "to": "2023-09-30",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 3.33,
+          "real": 3.25,
+          "spread": 2.67,
+          "sahm": 1.11,
+          "core_cpi_change": 1.79,
+          "yield_change": -1.67
+        },
+        "total_change": 10.48
+      },
+      "vintage": "2023-09-30",
+      "unemployment_period": "2023-08",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2023-08"
+    },
+    {
+      "inputs": {
+        "nominal": 4.88,
+        "real": 2.46,
+        "spread": -0.1900000000000004,
+        "sahm": 0.19999999999999973,
+        "core_cpi_change": -0.7307425359705633,
+        "yield_change": 0.9099999999999997
+      },
+      "contributions": {
+        "nominal": 32.54,
+        "real": 28.83,
+        "spread": 15.08,
+        "sahm": 15.0,
+        "core_cpi_change": 28.85,
+        "yield_change": 0.0
+      },
+      "valuation": 76.45,
+      "timing": 43.85,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2023-10-31",
+      "available_at": "2023-11-01",
+      "curve_date": "2023-10-31",
+      "change_drivers": {
+        "from": "2023-09-30",
+        "to": "2023-10-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 1.94,
+          "real": 1.83,
+          "spread": 2.08,
+          "sahm": 2.22,
+          "core_cpi_change": -3.46,
+          "yield_change": 0.0
+        },
+        "total_change": 4.61
+      },
+      "vintage": "2023-10-31",
+      "unemployment_period": "2023-09",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2023-09"
+    },
+    {
+      "inputs": {
+        "nominal": 4.37,
+        "real": 2.14,
+        "spread": -0.3600000000000003,
+        "sahm": 0.3333333333333335,
+        "core_cpi_change": -0.6853213956226734,
+        "yield_change": 0.28000000000000025
+      },
+      "contributions": {
+        "nominal": 29.13,
+        "real": 26.17,
+        "spread": 13.67,
+        "sahm": 19.44,
+        "core_cpi_change": 28.1,
+        "yield_change": 7.33
+      },
+      "valuation": 68.97,
+      "timing": 54.87,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2023-11-30",
+      "available_at": "2023-12-01",
+      "curve_date": "2023-11-30",
+      "change_drivers": {
+        "from": "2023-10-31",
+        "to": "2023-11-30",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -3.41,
+          "real": -2.66,
+          "spread": -1.41,
+          "sahm": 4.44,
+          "core_cpi_change": -0.75,
+          "yield_change": 7.33
+        },
+        "total_change": 3.54
+      },
+      "vintage": "2023-11-30",
+      "unemployment_period": "2023-10",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2023-10"
+    },
+    {
+      "inputs": {
+        "nominal": 3.88,
+        "real": 1.72,
+        "spread": -0.35000000000000053,
+        "sahm": 0.30000000000000027,
+        "core_cpi_change": -0.39665500341417026,
+        "yield_change": -0.71
+      },
+      "contributions": {
+        "nominal": 25.86,
+        "real": 22.67,
+        "spread": 13.75,
+        "sahm": 18.33,
+        "core_cpi_change": 23.28,
+        "yield_change": 33.33
+      },
+      "valuation": 62.28,
+      "timing": 74.94,
+      "value": 4,
+      "label": "7-10Y Intermediate",
+      "date": "2023-12-31",
+      "available_at": "2024-01-01",
+      "curve_date": "2023-12-29",
+      "change_drivers": {
+        "from": "2023-11-30",
+        "to": "2023-12-31",
+        "gear_change": 1,
+        "contributions": {
+          "nominal": -3.27,
+          "real": -3.5,
+          "spread": 0.08,
+          "sahm": -1.11,
+          "core_cpi_change": -4.82,
+          "yield_change": 26.0
+        },
+        "total_change": 13.38
+      },
+      "vintage": "2023-12-31",
+      "unemployment_period": "2023-11",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2023-11"
+    },
+    {
+      "inputs": {
+        "nominal": 3.99,
+        "real": 1.73,
+        "spread": -0.27999999999999936,
+        "sahm": 0.23333333333333295,
+        "core_cpi_change": -0.23051269469560598,
+        "yield_change": -0.8899999999999997
+      },
+      "contributions": {
+        "nominal": 26.6,
+        "real": 22.75,
+        "spread": 14.33,
+        "sahm": 16.11,
+        "core_cpi_change": 20.51,
+        "yield_change": 33.33
+      },
+      "valuation": 63.68,
+      "timing": 69.95,
+      "value": 4,
+      "label": "7-10Y Intermediate",
+      "date": "2024-01-31",
+      "available_at": "2024-02-01",
+      "curve_date": "2024-01-31",
+      "change_drivers": {
+        "from": "2023-12-31",
+        "to": "2024-01-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 0.74,
+          "real": 0.08,
+          "spread": 0.58,
+          "sahm": -2.22,
+          "core_cpi_change": -2.77,
+          "yield_change": 0.0
+        },
+        "total_change": -3.59
+      },
+      "vintage": "2024-01-31",
+      "unemployment_period": "2023-12",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2023-12"
+    },
+    {
+      "inputs": {
+        "nominal": 4.25,
+        "real": 1.92,
+        "spread": -0.3899999999999997,
+        "sahm": 0.20000000000000018,
+        "core_cpi_change": -0.14702195684443975,
+        "yield_change": -0.1200000000000001
+      },
+      "contributions": {
+        "nominal": 28.33,
+        "real": 24.33,
+        "spread": 13.42,
+        "sahm": 15.0,
+        "core_cpi_change": 19.12,
+        "yield_change": 20.66
+      },
+      "valuation": 66.08,
+      "timing": 54.78,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2024-02-29",
+      "available_at": "2024-03-01",
+      "curve_date": "2024-02-29",
+      "change_drivers": {
+        "from": "2024-01-31",
+        "to": "2024-02-29",
+        "gear_change": -1,
+        "contributions": {
+          "nominal": 1.73,
+          "real": 1.58,
+          "spread": -0.91,
+          "sahm": -1.11,
+          "core_cpi_change": -1.39,
+          "yield_change": -12.67
+        },
+        "total_change": -12.77
+      },
+      "vintage": "2024-02-29",
+      "unemployment_period": "2024-01",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2024-01"
+    },
+    {
+      "inputs": {
+        "nominal": 4.2,
+        "real": 1.88,
+        "spread": -0.3899999999999997,
+        "sahm": 0.26666666666666705,
+        "core_cpi_change": -0.25313961560551324,
+        "yield_change": 0.3200000000000003
+      },
+      "contributions": {
+        "nominal": 28.0,
+        "real": 24.0,
+        "spread": 13.42,
+        "sahm": 17.22,
+        "core_cpi_change": 20.89,
+        "yield_change": 6.0
+      },
+      "valuation": 65.42,
+      "timing": 44.11,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2024-03-31",
+      "available_at": "2024-04-01",
+      "curve_date": "2024-03-28",
+      "change_drivers": {
+        "from": "2024-02-29",
+        "to": "2024-03-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -0.33,
+          "real": -0.33,
+          "spread": 0.0,
+          "sahm": 2.22,
+          "core_cpi_change": 1.77,
+          "yield_change": -14.66
+        },
+        "total_change": -11.33
+      },
+      "vintage": "2024-03-31",
+      "unemployment_period": "2024-02",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2024-02"
+    },
+    {
+      "inputs": {
+        "nominal": 4.69,
+        "real": 2.28,
+        "spread": -0.34999999999999964,
+        "sahm": 0.2999999999999994,
+        "core_cpi_change": -0.11282555732596844,
+        "yield_change": 0.7000000000000002
+      },
+      "contributions": {
+        "nominal": 31.27,
+        "real": 27.33,
+        "spread": 13.75,
+        "sahm": 18.33,
+        "core_cpi_change": 18.55,
+        "yield_change": 0.0
+      },
+      "valuation": 72.35,
+      "timing": 36.88,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2024-04-30",
+      "available_at": "2024-05-01",
+      "curve_date": "2024-04-30",
+      "change_drivers": {
+        "from": "2024-03-31",
+        "to": "2024-04-30",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 3.27,
+          "real": 3.33,
+          "spread": 0.33,
+          "sahm": 1.11,
+          "core_cpi_change": -2.34,
+          "yield_change": -6.0
+        },
+        "total_change": -0.3
+      },
+      "vintage": "2024-04-30",
+      "unemployment_period": "2024-03",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2024-03"
+    },
+    {
+      "inputs": {
+        "nominal": 4.51,
+        "real": 2.16,
+        "spread": -0.3799999999999999,
+        "sahm": 0.3666666666666667,
+        "core_cpi_change": -0.2591514227261449,
+        "yield_change": 0.2599999999999998
+      },
+      "contributions": {
+        "nominal": 30.07,
+        "real": 26.33,
+        "spread": 13.5,
+        "sahm": 20.56,
+        "core_cpi_change": 20.98,
+        "yield_change": 8.0
+      },
+      "valuation": 69.9,
+      "timing": 49.54,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2024-05-31",
+      "available_at": "2024-06-01",
+      "curve_date": "2024-05-31",
+      "change_drivers": {
+        "from": "2024-04-30",
+        "to": "2024-05-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -1.2,
+          "real": -1.0,
+          "spread": -0.25,
+          "sahm": 2.23,
+          "core_cpi_change": 2.43,
+          "yield_change": 8.0
+        },
+        "total_change": 10.21
+      },
+      "vintage": "2024-05-31",
+      "unemployment_period": "2024-04",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2024-04"
+    },
+    {
+      "inputs": {
+        "nominal": 4.36,
+        "real": 2.08,
+        "spread": -0.34999999999999964,
+        "sahm": 0.3666666666666667,
+        "core_cpi_change": -0.35088899650030925,
+        "yield_change": 0.16000000000000014
+      },
+      "contributions": {
+        "nominal": 29.06,
+        "real": 25.67,
+        "spread": 13.75,
+        "sahm": 20.56,
+        "core_cpi_change": 22.51,
+        "yield_change": 11.33
+      },
+      "valuation": 68.48,
+      "timing": 54.4,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2024-06-30",
+      "available_at": "2024-07-01",
+      "curve_date": "2024-06-28",
+      "change_drivers": {
+        "from": "2024-05-31",
+        "to": "2024-06-30",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -1.01,
+          "real": -0.66,
+          "spread": 0.25,
+          "sahm": 0.0,
+          "core_cpi_change": 1.53,
+          "yield_change": 3.33
+        },
+        "total_change": 3.44
+      },
+      "vintage": "2024-06-30",
+      "unemployment_period": "2024-05",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2024-05"
+    },
+    {
+      "inputs": {
+        "nominal": 4.09,
+        "real": 1.85,
+        "spread": -0.20000000000000018,
+        "sahm": 0.4333333333333331,
+        "core_cpi_change": -0.5203553097101077,
+        "yield_change": -0.6000000000000005
+      },
+      "contributions": {
+        "nominal": 27.27,
+        "real": 23.75,
+        "spread": 15.0,
+        "sahm": 22.78,
+        "core_cpi_change": 25.34,
+        "yield_change": 33.33
+      },
+      "valuation": 66.02,
+      "timing": 81.45,
+      "value": 4,
+      "label": "7-10Y Intermediate",
+      "date": "2024-07-31",
+      "available_at": "2024-08-01",
+      "curve_date": "2024-07-31",
+      "change_drivers": {
+        "from": "2024-06-30",
+        "to": "2024-07-31",
+        "gear_change": 1,
+        "contributions": {
+          "nominal": -1.79,
+          "real": -1.92,
+          "spread": 1.25,
+          "sahm": 2.22,
+          "core_cpi_change": 2.83,
+          "yield_change": 22.0
+        },
+        "total_change": 24.59
+      },
+      "vintage": "2024-07-31",
+      "unemployment_period": "2024-06",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2024-06"
+    },
+    {
+      "inputs": {
+        "nominal": 3.91,
+        "real": 1.76,
+        "spread": 0.0,
+        "sahm": 0.5333333333333328,
+        "core_cpi_change": -0.4023336118670562,
+        "yield_change": -0.5999999999999996
+      },
+      "contributions": {
+        "nominal": 26.06,
+        "real": 23.0,
+        "spread": 16.67,
+        "sahm": 26.11,
+        "core_cpi_change": 23.37,
+        "yield_change": 33.34
+      },
+      "valuation": 65.73,
+      "timing": 82.82,
+      "value": 4,
+      "label": "7-10Y Intermediate",
+      "date": "2024-08-31",
+      "available_at": "2024-09-01",
+      "curve_date": "2024-08-30",
+      "change_drivers": {
+        "from": "2024-07-31",
+        "to": "2024-08-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -1.21,
+          "real": -0.75,
+          "spread": 1.67,
+          "sahm": 3.33,
+          "core_cpi_change": -1.97,
+          "yield_change": 0.01
+        },
+        "total_change": 1.08
+      },
+      "vintage": "2024-08-31",
+      "unemployment_period": "2024-07",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2024-07"
+    },
+    {
+      "inputs": {
+        "nominal": 3.81,
+        "real": 1.63,
+        "spread": 0.1499999999999999,
+        "sahm": 0.5666666666666669,
+        "core_cpi_change": -0.14550416385834541,
+        "yield_change": -0.5500000000000003
+      },
+      "contributions": {
+        "nominal": 25.39,
+        "real": 21.92,
+        "spread": 17.92,
+        "sahm": 27.22,
+        "core_cpi_change": 19.09,
+        "yield_change": 33.34
+      },
+      "valuation": 65.23,
+      "timing": 79.65,
+      "value": 4,
+      "label": "7-10Y Intermediate",
+      "date": "2024-09-30",
+      "available_at": "2024-10-01",
+      "curve_date": "2024-09-30",
+      "change_drivers": {
+        "from": "2024-08-31",
+        "to": "2024-09-30",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -0.67,
+          "real": -1.08,
+          "spread": 1.25,
+          "sahm": 1.11,
+          "core_cpi_change": -4.28,
+          "yield_change": 0.0
+        },
+        "total_change": -3.67
+      },
+      "vintage": "2024-09-30",
+      "unemployment_period": "2024-08",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2024-08"
+    },
+    {
+      "inputs": {
+        "nominal": 4.28,
+        "real": 1.95,
+        "spread": 0.1200000000000001,
+        "sahm": 0.5000000000000004,
+        "core_cpi_change": -0.018224643572839483,
+        "yield_change": 0.1900000000000004
+      },
+      "contributions": {
+        "nominal": 28.53,
+        "real": 24.58,
+        "spread": 17.67,
+        "sahm": 25.0,
+        "core_cpi_change": 16.97,
+        "yield_change": 10.33
+      },
+      "valuation": 70.78,
+      "timing": 52.3,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2024-10-31",
+      "available_at": "2024-11-01",
+      "curve_date": "2024-10-31",
+      "change_drivers": {
+        "from": "2024-09-30",
+        "to": "2024-10-31",
+        "gear_change": -1,
+        "contributions": {
+          "nominal": 3.14,
+          "real": 2.66,
+          "spread": -0.25,
+          "sahm": -2.22,
+          "core_cpi_change": -2.12,
+          "yield_change": -23.01
+        },
+        "total_change": -21.8
+      },
+      "vintage": "2024-10-31",
+      "unemployment_period": "2024-09",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2024-09"
+    },
+    {
+      "inputs": {
+        "nominal": 4.18,
+        "real": 1.92,
+        "spread": 0.04999999999999982,
+        "sahm": 0.4333333333333327,
+        "core_cpi_change": 0.08684846145892156,
+        "yield_change": 0.2699999999999996
+      },
+      "contributions": {
+        "nominal": 27.87,
+        "real": 24.33,
+        "spread": 17.08,
+        "sahm": 22.77,
+        "core_cpi_change": 15.22,
+        "yield_change": 7.67
+      },
+      "valuation": 69.28,
+      "timing": 45.66,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2024-11-30",
+      "available_at": "2024-12-01",
+      "curve_date": "2024-11-29",
+      "change_drivers": {
+        "from": "2024-10-31",
+        "to": "2024-11-30",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -0.66,
+          "real": -0.25,
+          "spread": -0.59,
+          "sahm": -2.23,
+          "core_cpi_change": -1.75,
+          "yield_change": -2.66
+        },
+        "total_change": -8.14
+      },
+      "vintage": "2024-11-30",
+      "unemployment_period": "2024-10",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2024-10"
+    },
+    {
+      "inputs": {
+        "nominal": 4.58,
+        "real": 2.24,
+        "spread": 0.33000000000000007,
+        "sahm": 0.4333333333333327,
+        "core_cpi_change": 0.034595433541406706,
+        "yield_change": 0.77
+      },
+      "contributions": {
+        "nominal": 30.53,
+        "real": 27.0,
+        "spread": 19.42,
+        "sahm": 22.78,
+        "core_cpi_change": 16.09,
+        "yield_change": 0.0
+      },
+      "valuation": 76.95,
+      "timing": 38.87,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2024-12-31",
+      "available_at": "2025-01-01",
+      "curve_date": "2024-12-31",
+      "change_drivers": {
+        "from": "2024-11-30",
+        "to": "2024-12-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 2.66,
+          "real": 2.67,
+          "spread": 2.34,
+          "sahm": 0.01,
+          "core_cpi_change": 0.87,
+          "yield_change": -7.67
+        },
+        "total_change": 0.88
+      },
+      "vintage": "2024-12-31",
+      "unemployment_period": "2024-11",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2024-11"
+    },
+    {
+      "inputs": {
+        "nominal": 4.58,
+        "real": 2.16,
+        "spread": 0.3600000000000003,
+        "sahm": 0.4000000000000008,
+        "core_cpi_change": -0.010403921368351554,
+        "yield_change": 0.2999999999999998
+      },
+      "contributions": {
+        "nominal": 30.53,
+        "real": 26.33,
+        "spread": 19.67,
+        "sahm": 21.66,
+        "core_cpi_change": 16.84,
+        "yield_change": 6.67
+      },
+      "valuation": 76.53,
+      "timing": 45.17,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2025-01-31",
+      "available_at": "2025-02-01",
+      "curve_date": "2025-01-31",
+      "change_drivers": {
+        "from": "2024-12-31",
+        "to": "2025-01-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 0.0,
+          "real": -0.67,
+          "spread": 0.25,
+          "sahm": -1.12,
+          "core_cpi_change": 0.75,
+          "yield_change": 6.67
+        },
+        "total_change": 5.88
+      },
+      "vintage": "2025-01-31",
+      "unemployment_period": "2024-12",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2024-12"
+    },
+    {
+      "inputs": {
+        "nominal": 4.24,
+        "real": 1.86,
+        "spread": 0.25,
+        "sahm": 0.3666666666666676,
+        "core_cpi_change": -0.0007431689868386826,
+        "yield_change": 0.0600000000000005
+      },
+      "contributions": {
+        "nominal": 28.27,
+        "real": 23.83,
+        "spread": 18.75,
+        "sahm": 20.55,
+        "core_cpi_change": 16.68,
+        "yield_change": 14.67
+      },
+      "valuation": 70.85,
+      "timing": 51.9,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2025-02-28",
+      "available_at": "2025-03-01",
+      "curve_date": "2025-02-28",
+      "change_drivers": {
+        "from": "2025-01-31",
+        "to": "2025-02-28",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -2.26,
+          "real": -2.5,
+          "spread": -0.92,
+          "sahm": -1.11,
+          "core_cpi_change": -0.16,
+          "yield_change": 8.0
+        },
+        "total_change": 1.05
+      },
+      "vintage": "2025-02-28",
+      "unemployment_period": "2025-01",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2025-01"
+    },
+    {
+      "inputs": {
+        "nominal": 4.23,
+        "real": 1.85,
+        "spread": 0.3400000000000003,
+        "sahm": 0.2666666666666653,
+        "core_cpi_change": -0.1363855070878328,
+        "yield_change": -0.34999999999999964
+      },
+      "contributions": {
+        "nominal": 28.2,
+        "real": 23.75,
+        "spread": 19.5,
+        "sahm": 17.22,
+        "core_cpi_change": 18.94,
+        "yield_change": 28.34
+      },
+      "valuation": 71.45,
+      "timing": 64.5,
+      "value": 4,
+      "label": "7-10Y Intermediate",
+      "date": "2025-03-31",
+      "available_at": "2025-04-01",
+      "curve_date": "2025-03-31",
+      "change_drivers": {
+        "from": "2025-02-28",
+        "to": "2025-03-31",
+        "gear_change": 1,
+        "contributions": {
+          "nominal": -0.07,
+          "real": -0.08,
+          "spread": 0.75,
+          "sahm": -3.33,
+          "core_cpi_change": 2.26,
+          "yield_change": 13.67
+        },
+        "total_change": 13.2
+      },
+      "vintage": "2025-03-31",
+      "unemployment_period": "2025-02",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2025-02"
+    },
+    {
+      "inputs": {
+        "nominal": 4.17,
+        "real": 1.94,
+        "spread": 0.5699999999999998,
+        "sahm": 0.2666666666666653,
+        "core_cpi_change": -0.4048796292361656,
+        "yield_change": -0.41000000000000014
+      },
+      "contributions": {
+        "nominal": 27.8,
+        "real": 24.5,
+        "spread": 21.42,
+        "sahm": 17.22,
+        "core_cpi_change": 23.41,
+        "yield_change": 30.34
+      },
+      "valuation": 73.72,
+      "timing": 70.97,
+      "value": 4,
+      "label": "7-10Y Intermediate",
+      "date": "2025-04-30",
+      "available_at": "2025-05-01",
+      "curve_date": "2025-04-30",
+      "change_drivers": {
+        "from": "2025-03-31",
+        "to": "2025-04-30",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -0.4,
+          "real": 0.75,
+          "spread": 1.92,
+          "sahm": 0.0,
+          "core_cpi_change": 4.47,
+          "yield_change": 2.0
+        },
+        "total_change": 8.74
+      },
+      "vintage": "2025-04-30",
+      "unemployment_period": "2025-03",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2025-03"
+    },
+    {
+      "inputs": {
+        "nominal": 4.41,
+        "real": 2.07,
+        "spread": 0.52,
+        "sahm": 0.26666666666666705,
+        "core_cpi_change": -0.5105787365886183,
+        "yield_change": 0.16999999999999993
+      },
+      "contributions": {
+        "nominal": 29.4,
+        "real": 25.58,
+        "spread": 21.0,
+        "sahm": 17.22,
+        "core_cpi_change": 25.18,
+        "yield_change": 11.0
+      },
+      "valuation": 75.98,
+      "timing": 53.4,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2025-05-31",
+      "available_at": "2025-06-01",
+      "curve_date": "2025-05-30",
+      "change_drivers": {
+        "from": "2025-04-30",
+        "to": "2025-05-31",
+        "gear_change": -1,
+        "contributions": {
+          "nominal": 1.6,
+          "real": 1.08,
+          "spread": -0.42,
+          "sahm": 0.0,
+          "core_cpi_change": 1.77,
+          "yield_change": -19.34
+        },
+        "total_change": -15.31
+      },
+      "vintage": "2025-05-31",
+      "unemployment_period": "2025-04",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2025-04"
+    },
+    {
+      "inputs": {
+        "nominal": 4.24,
+        "real": 1.95,
+        "spread": 0.52,
+        "sahm": 0.26666666666666705,
+        "core_cpi_change": -0.3765186350423777,
+        "yield_change": 0.009999999999999787
+      },
+      "contributions": {
+        "nominal": 28.27,
+        "real": 24.58,
+        "spread": 21.0,
+        "sahm": 17.22,
+        "core_cpi_change": 22.95,
+        "yield_change": 16.33
+      },
+      "valuation": 73.85,
+      "timing": 56.5,
+      "value": 4,
+      "label": "7-10Y Intermediate",
+      "date": "2025-06-30",
+      "available_at": "2025-07-01",
+      "curve_date": "2025-06-30",
+      "change_drivers": {
+        "from": "2025-05-31",
+        "to": "2025-06-30",
+        "gear_change": 1,
+        "contributions": {
+          "nominal": -1.13,
+          "real": -1.0,
+          "spread": 0.0,
+          "sahm": 0.0,
+          "core_cpi_change": -2.23,
+          "yield_change": 5.33
+        },
+        "total_change": 0.97
+      },
+      "vintage": "2025-06-30",
+      "unemployment_period": "2025-05",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2025-05"
+    },
+    {
+      "inputs": {
+        "nominal": 4.37,
+        "real": 1.98,
+        "spread": 0.43000000000000016,
+        "sahm": 0.16666666666666696,
+        "core_cpi_change": 0.09913644258165988,
+        "yield_change": 0.20000000000000018
+      },
+      "contributions": {
+        "nominal": 29.14,
+        "real": 24.83,
+        "spread": 20.25,
+        "sahm": 13.89,
+        "core_cpi_change": 15.01,
+        "yield_change": 10.0
+      },
+      "valuation": 74.22,
+      "timing": 38.9,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2025-07-31",
+      "available_at": "2025-08-01",
+      "curve_date": "2025-07-31",
+      "change_drivers": {
+        "from": "2025-06-30",
+        "to": "2025-07-31",
+        "gear_change": -1,
+        "contributions": {
+          "nominal": 0.87,
+          "real": 0.25,
+          "spread": -0.75,
+          "sahm": -3.33,
+          "core_cpi_change": -7.94,
+          "yield_change": -6.33
+        },
+        "total_change": -17.23
+      },
+      "vintage": "2025-07-31",
+      "unemployment_period": "2025-06",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2025-06"
+    },
+    {
+      "inputs": {
+        "nominal": 4.23,
+        "real": 1.82,
+        "spread": 0.6400000000000006,
+        "sahm": 0.10000000000000053,
+        "core_cpi_change": 0.2670815067278065,
+        "yield_change": -0.17999999999999972
+      },
+      "contributions": {
+        "nominal": 28.2,
+        "real": 23.5,
+        "spread": 22.0,
+        "sahm": 11.67,
+        "core_cpi_change": 12.22,
+        "yield_change": 22.66
+      },
+      "valuation": 73.7,
+      "timing": 46.55,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2025-08-31",
+      "available_at": "2025-09-01",
+      "curve_date": "2025-08-29",
+      "change_drivers": {
+        "from": "2025-07-31",
+        "to": "2025-08-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -0.94,
+          "real": -1.33,
+          "spread": 1.75,
+          "sahm": -2.22,
+          "core_cpi_change": -2.79,
+          "yield_change": 12.66
+        },
+        "total_change": 7.13
+      },
+      "vintage": "2025-08-31",
+      "unemployment_period": "2025-07",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2025-07"
+    },
+    {
+      "inputs": {
+        "nominal": 4.16,
+        "real": 1.8,
+        "spread": 0.56,
+        "sahm": 0.13333333333333375,
+        "core_cpi_change": 0.3450419495923063,
+        "yield_change": -0.08000000000000007
+      },
+      "contributions": {
+        "nominal": 27.74,
+        "real": 23.33,
+        "spread": 21.33,
+        "sahm": 12.78,
+        "core_cpi_change": 10.92,
+        "yield_change": 19.33
+      },
+      "valuation": 72.4,
+      "timing": 43.03,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2025-09-30",
+      "available_at": "2025-10-01",
+      "curve_date": "2025-09-30",
+      "change_drivers": {
+        "from": "2025-08-31",
+        "to": "2025-09-30",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -0.46,
+          "real": -0.17,
+          "spread": -0.67,
+          "sahm": 1.11,
+          "core_cpi_change": -1.3,
+          "yield_change": -3.33
+        },
+        "total_change": -4.82
+      },
+      "vintage": "2025-09-30",
+      "unemployment_period": "2025-08",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2025-08"
+    },
+    {
+      "inputs": {
+        "nominal": 4.11,
+        "real": 1.81,
+        "spread": 0.5100000000000002,
+        "sahm": 0.13333333333333375,
+        "core_cpi_change": 0.11767291107596112,
+        "yield_change": -0.2599999999999998
+      },
+      "contributions": {
+        "nominal": 27.39,
+        "real": 23.42,
+        "spread": 20.92,
+        "sahm": 12.78,
+        "core_cpi_change": 14.71,
+        "yield_change": 25.33
+      },
+      "valuation": 71.73,
+      "timing": 52.82,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2025-10-31",
+      "available_at": "2025-11-01",
+      "curve_date": "2025-10-31",
+      "change_drivers": {
+        "from": "2025-09-30",
+        "to": "2025-10-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -0.35,
+          "real": 0.09,
+          "spread": -0.41,
+          "sahm": 0.0,
+          "core_cpi_change": 3.79,
+          "yield_change": 6.0
+        },
+        "total_change": 9.12
+      },
+      "vintage": "2025-10-31",
+      "unemployment_period": "2025-08",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2025-09"
+    },
+    {
+      "inputs": {
+        "nominal": 4.02,
+        "real": 1.79,
+        "spread": 0.5499999999999994,
+        "sahm": 0.23333333333333428,
+        "core_cpi_change": 0.11767291107596112,
+        "yield_change": -0.21000000000000085
+      },
+      "contributions": {
+        "nominal": 26.8,
+        "real": 23.25,
+        "spread": 21.25,
+        "sahm": 16.11,
+        "core_cpi_change": 14.71,
+        "yield_change": 23.66
+      },
+      "valuation": 71.3,
+      "timing": 54.48,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2025-11-30",
+      "available_at": "2025-12-01",
+      "curve_date": "2025-11-28",
+      "change_drivers": {
+        "from": "2025-10-31",
+        "to": "2025-11-30",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -0.59,
+          "real": -0.17,
+          "spread": 0.33,
+          "sahm": 3.33,
+          "core_cpi_change": 0.0,
+          "yield_change": -1.67
+        },
+        "total_change": 1.23
+      },
+      "vintage": "2025-11-30",
+      "unemployment_period": "2025-09",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2025-09"
+    },
+    {
+      "inputs": {
+        "nominal": 4.18,
+        "real": 1.93,
+        "spread": 0.7099999999999995,
+        "sahm": 0.23333333333333428,
+        "core_cpi_change": -0.4933122056741901,
+        "yield_change": 0.019999999999999574
+      },
+      "contributions": {
+        "nominal": 27.87,
+        "real": 24.42,
+        "spread": 22.58,
+        "sahm": 16.11,
+        "core_cpi_change": 24.89,
+        "yield_change": 16.0
+      },
+      "valuation": 74.87,
+      "timing": 57.0,
+      "value": 4,
+      "label": "7-10Y Intermediate",
+      "date": "2025-12-31",
+      "available_at": "2026-01-01",
+      "curve_date": "2025-12-31",
+      "change_drivers": {
+        "from": "2025-11-30",
+        "to": "2025-12-31",
+        "gear_change": 1,
+        "contributions": {
+          "nominal": 1.07,
+          "real": 1.17,
+          "spread": 1.33,
+          "sahm": 0.0,
+          "core_cpi_change": 10.18,
+          "yield_change": -7.66
+        },
+        "total_change": 6.09
+      },
+      "vintage": "2025-12-31",
+      "unemployment_period": "2025-09",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2025-11"
+    },
+    {
+      "inputs": {
+        "nominal": 4.26,
+        "real": 1.9,
+        "spread": 0.7399999999999998,
+        "sahm": 0.2333333333333325,
+        "core_cpi_change": -0.3765770706871452,
+        "yield_change": 0.14999999999999947
+      },
+      "contributions": {
+        "nominal": 28.4,
+        "real": 24.17,
+        "spread": 22.83,
+        "sahm": 16.11,
+        "core_cpi_change": 22.94,
+        "yield_change": 11.67
+      },
+      "valuation": 75.4,
+      "timing": 50.72,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2026-01-31",
+      "available_at": "2026-02-01",
+      "curve_date": "2026-01-30",
+      "change_drivers": {
+        "from": "2025-12-31",
+        "to": "2026-01-31",
+        "gear_change": -1,
+        "contributions": {
+          "nominal": 0.53,
+          "real": -0.25,
+          "spread": 0.25,
+          "sahm": 0.0,
+          "core_cpi_change": -1.95,
+          "yield_change": -4.33
+        },
+        "total_change": -5.75
+      },
+      "vintage": "2026-01-31",
+      "unemployment_period": "2025-09",
+      "valid_baseline_windows": 12,
+      "inflation_period": "2025-12"
+    },
+    {
+      "inputs": {
+        "nominal": 3.97,
+        "real": 1.72,
+        "spread": 0.5900000000000003,
+        "sahm": 0.29999999999999893,
+        "core_cpi_change": -0.3734821185767956,
+        "yield_change": -0.04999999999999938
+      },
+      "contributions": {
+        "nominal": 26.47,
+        "real": 22.67,
+        "spread": 21.58,
+        "sahm": 18.33,
+        "core_cpi_change": 22.9,
+        "yield_change": 18.33
+      },
+      "valuation": 70.72,
+      "timing": 59.56,
+      "value": 4,
+      "label": "7-10Y Intermediate",
+      "date": "2026-02-28",
+      "available_at": "2026-03-01",
+      "curve_date": "2026-02-27",
+      "change_drivers": {
+        "from": "2026-01-31",
+        "to": "2026-02-28",
+        "gear_change": 1,
+        "contributions": {
+          "nominal": -1.93,
+          "real": -1.5,
+          "spread": -1.25,
+          "sahm": 2.22,
+          "core_cpi_change": -0.04,
+          "yield_change": 6.66
+        },
+        "total_change": 4.16
+      },
+      "vintage": "2026-02-28",
+      "unemployment_period": "2026-01",
+      "valid_baseline_windows": 9,
+      "inflation_period": "2025-12"
+    },
+    {
+      "inputs": {
+        "nominal": 4.3,
+        "real": 2.0,
+        "spread": 0.5099999999999998,
+        "sahm": 0.2666666666666675,
+        "core_cpi_change": -0.1265823293303825,
+        "yield_change": 0.1200000000000001
+      },
+      "contributions": {
+        "nominal": 28.66,
+        "real": 25.0,
+        "spread": 20.92,
+        "sahm": 17.22,
+        "core_cpi_change": 18.78,
+        "yield_change": 12.67
+      },
+      "valuation": 74.58,
+      "timing": 48.67,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2026-03-31",
+      "available_at": "2026-04-01",
+      "curve_date": "2026-03-31",
+      "change_drivers": {
+        "from": "2026-02-28",
+        "to": "2026-03-31",
+        "gear_change": -1,
+        "contributions": {
+          "nominal": 2.19,
+          "real": 2.33,
+          "spread": -0.66,
+          "sahm": -1.11,
+          "core_cpi_change": -4.12,
+          "yield_change": -5.66
+        },
+        "total_change": -7.03
+      },
+      "vintage": "2026-03-31",
+      "unemployment_period": "2026-02",
+      "valid_baseline_windows": 9,
+      "inflation_period": "2026-02"
+    },
+    {
+      "inputs": {
+        "nominal": 4.4,
+        "real": 1.94,
+        "spread": 0.5200000000000005,
+        "sahm": 0.1999999999999993,
+        "core_cpi_change": -0.044317001822169466,
+        "yield_change": 0.14000000000000057
+      },
+      "contributions": {
+        "nominal": 29.33,
+        "real": 24.5,
+        "spread": 21.0,
+        "sahm": 15.0,
+        "core_cpi_change": 17.41,
+        "yield_change": 12.0
+      },
+      "valuation": 74.83,
+      "timing": 44.41,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2026-04-30",
+      "available_at": "2026-05-01",
+      "curve_date": "2026-04-30",
+      "change_drivers": {
+        "from": "2026-03-31",
+        "to": "2026-04-30",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 0.67,
+          "real": -0.5,
+          "spread": 0.08,
+          "sahm": -2.22,
+          "core_cpi_change": -1.37,
+          "yield_change": -0.67
+        },
+        "total_change": -4.01
+      },
+      "vintage": "2026-04-30",
+      "unemployment_period": "2026-03",
+      "valid_baseline_windows": 9,
+      "inflation_period": "2026-03"
+    },
+    {
+      "inputs": {
+        "nominal": 4.45,
+        "real": 2.07,
+        "spread": 0.4700000000000002,
+        "sahm": 0.13333333333333286,
+        "core_cpi_change": 0.23128064813964233,
+        "yield_change": 0.48
+      },
+      "contributions": {
+        "nominal": 29.67,
+        "real": 25.58,
+        "spread": 20.58,
+        "sahm": 12.78,
+        "core_cpi_change": 12.81,
+        "yield_change": 0.67
+      },
+      "valuation": 75.83,
+      "timing": 26.26,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2026-05-31",
+      "available_at": "2026-06-01",
+      "curve_date": "2026-05-29",
+      "change_drivers": {
+        "from": "2026-04-30",
+        "to": "2026-05-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 0.34,
+          "real": 1.08,
+          "spread": -0.42,
+          "sahm": -2.22,
+          "core_cpi_change": -4.6,
+          "yield_change": -11.33
+        },
+        "total_change": -17.15
+      },
+      "vintage": "2026-05-31",
+      "unemployment_period": "2026-04",
+      "valid_baseline_windows": 9,
+      "inflation_period": "2026-04"
+    },
+    {
+      "inputs": {
+        "nominal": 4.44,
+        "real": 2.2,
+        "spread": 0.3000000000000007,
+        "sahm": 0.09999999999999964,
+        "core_cpi_change": 0.35047958684699676,
+        "yield_change": 0.14000000000000057
+      },
+      "contributions": {
+        "nominal": 29.59,
+        "real": 26.67,
+        "spread": 19.17,
+        "sahm": 11.67,
+        "core_cpi_change": 10.83,
+        "yield_change": 11.99
+      },
+      "valuation": 75.43,
+      "timing": 34.49,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2026-06-30",
+      "available_at": "2026-07-01",
+      "curve_date": "2026-06-30",
+      "change_drivers": {
+        "from": "2026-05-31",
+        "to": "2026-06-30",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -0.08,
+          "real": 1.09,
+          "spread": -1.41,
+          "sahm": -1.11,
+          "core_cpi_change": -1.98,
+          "yield_change": 11.32
+        },
+        "total_change": 7.83
+      },
+      "vintage": "2026-06-30",
+      "unemployment_period": "2026-05",
+      "valid_baseline_windows": 9,
+      "inflation_period": "2026-05"
+    },
+    {
+      "inputs": {
+        "nominal": 4.75,
+        "real": 2.47,
+        "spread": 0.46999999999999975,
+        "sahm": 0.06666666666666643,
+        "core_cpi_change": -0.036382649117072674,
+        "yield_change": 0.34999999999999964
+      },
+      "contributions": {
+        "nominal": 31.67,
+        "real": 28.92,
+        "spread": 20.58,
+        "sahm": 10.56,
+        "core_cpi_change": 17.27,
+        "yield_change": 5.0
+      },
+      "valuation": 81.17,
+      "timing": 32.83,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2026-07-31",
+      "available_at": "2026-08-01",
+      "curve_date": "2026-07-31",
+      "change_drivers": {
+        "from": "2026-06-30",
+        "to": "2026-07-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 2.08,
+          "real": 2.25,
+          "spread": 1.41,
+          "sahm": -1.11,
+          "core_cpi_change": 6.44,
+          "yield_change": -6.99
+        },
+        "total_change": 4.08
+      },
+      "vintage": "2026-07-31",
+      "unemployment_period": "2026-06",
+      "valid_baseline_windows": 9,
+      "inflation_period": "2026-06"
+    },
+    {
+      "inputs": {
+        "nominal": 4.75,
+        "real": 2.44,
+        "spread": 0.41000000000000014,
+        "sahm": -0.0333333333333341,
+        "core_cpi_change": -0.27679164173759485,
+        "yield_change": 0.2999999999999998
+      },
+      "contributions": {
+        "nominal": 31.67,
+        "real": 28.67,
+        "spread": 20.08,
+        "sahm": 7.22,
+        "core_cpi_change": 21.28,
+        "yield_change": 6.67
+      },
+      "valuation": 80.42,
+      "timing": 35.17,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2026-08-31",
+      "available_at": "2026-09-01",
+      "curve_date": "2026-08-31",
+      "change_drivers": {
+        "from": "2026-07-31",
+        "to": "2026-08-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 0.0,
+          "real": -0.25,
+          "spread": -0.5,
+          "sahm": -3.34,
+          "core_cpi_change": 4.01,
+          "yield_change": 1.67
+        },
+        "total_change": 1.59
+      },
+      "vintage": "2026-08-31",
+      "unemployment_period": "2026-07",
+      "valid_baseline_windows": 9,
+      "inflation_period": "2026-07"
+    },
+    {
+      "inputs": {
+        "nominal": 5.29,
+        "real": 2.93,
+        "spread": 0.41000000000000014,
+        "sahm": -0.06666666666666643,
+        "core_cpi_change": -0.37677888496376877,
+        "yield_change": 0.8499999999999996
+      },
+      "contributions": {
+        "nominal": 33.34,
+        "real": 32.75,
+        "spread": 20.08,
+        "sahm": 6.11,
+        "core_cpi_change": 22.95,
+        "yield_change": 0.0
+      },
+      "valuation": 86.17,
+      "timing": 29.06,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2026-09-30",
+      "available_at": "2026-10-01",
+      "curve_date": "2026-09-30",
+      "change_drivers": {
+        "from": "2026-08-31",
+        "to": "2026-09-30",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": 1.67,
+          "real": 4.08,
+          "spread": 0.0,
+          "sahm": -1.11,
+          "core_cpi_change": 1.67,
+          "yield_change": -6.67
+        },
+        "total_change": -0.36
+      },
+      "vintage": "2026-09-30",
+      "unemployment_period": "2026-08",
+      "valid_baseline_windows": 9,
+      "inflation_period": "2026-08"
+    },
+    {
+      "inputs": {
+        "nominal": 4.94,
+        "real": 2.6,
+        "spread": 0.3800000000000008,
+        "sahm": 8.881784197001252e-16,
+        "core_cpi_change": 5.578765207570058e-05,
+        "yield_change": 0.1900000000000004
+      },
+      "contributions": {
+        "nominal": 32.94,
+        "real": 30.0,
+        "spread": 19.83,
+        "sahm": 8.33,
+        "core_cpi_change": 16.67,
+        "yield_change": 10.33
+      },
+      "valuation": 82.77,
+      "timing": 35.33,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2026-10-31",
+      "available_at": "2026-11-01",
+      "curve_date": "2026-10-30",
+      "change_drivers": {
+        "from": "2026-09-30",
+        "to": "2026-10-31",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -0.4,
+          "real": -2.75,
+          "spread": -0.25,
+          "sahm": 2.22,
+          "core_cpi_change": -6.28,
+          "yield_change": 10.33
+        },
+        "total_change": 2.87
+      },
+      "vintage": "2026-10-31",
+      "unemployment_period": "2026-09",
+      "valid_baseline_windows": 9,
+      "inflation_period": "2026-09"
+    },
+    {
+      "inputs": {
+        "nominal": 4.93,
+        "real": 2.78,
+        "spread": 0.1899999999999995,
+        "sahm": 8.881784197001252e-16,
+        "core_cpi_change": 5.578765207570058e-05,
+        "yield_change": 0.17999999999999972
+      },
+      "contributions": {
+        "nominal": 32.87,
+        "real": 31.5,
+        "spread": 18.25,
+        "sahm": 8.33,
+        "core_cpi_change": 16.67,
+        "yield_change": 10.67
+      },
+      "valuation": 82.62,
+      "timing": 35.67,
+      "value": 3,
+      "label": "3-5Y Belly",
+      "date": "2026-11-30",
+      "available_at": "2026-12-01",
+      "curve_date": "2026-11-30",
+      "change_drivers": {
+        "from": "2026-10-31",
+        "to": "2026-11-30",
+        "gear_change": 0,
+        "contributions": {
+          "nominal": -0.07,
+          "real": 1.5,
+          "spread": -1.58,
+          "sahm": 0.0,
+          "core_cpi_change": 0.0,
+          "yield_change": 0.34
+        },
+        "total_change": 0.19
+      },
+      "vintage": "2026-11-30",
+      "unemployment_period": "2026-10",
+      "valid_baseline_windows": 9,
+      "inflation_period": "2026-09"
+    }
+  ]
+}

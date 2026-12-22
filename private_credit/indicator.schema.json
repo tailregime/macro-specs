@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Private credit BDC regime indicator",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "name",
+    "universe",
+    "frequency",
+    "units",
+    "formula",
+    "alignment",
+    "publication_lag",
+    "pitfalls",
+    "tag_dictionary",
+    "components",
+    "sources",
+    "caveats"
+  ],
+  "properties": {
+    "pit_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "revision_risk",
+        "typical_lag_days",
+        "revision_note"
+      ],
+      "properties": {
+        "revision_risk": {
+          "enum": [
+            "none",
+            "low",
+            "high"
+          ]
+        },
+        "typical_lag_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "revision_note": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      }
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^private_credit_bdc_[a-z0-9_]+$"
+    },
+    "name": {
+      "$ref": "#/$defs/text"
+    },
+    "universe": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z]{1,6}$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "frequency": {
+      "const": "fiscal_quarter"
+    },
+    "units": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "USD",
+          "percent"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "formula": {
+      "$ref": "#/$defs/text"
+    },
+    "alignment": {
+      "$ref": "#/$defs/text"
+    },
+    "publication_lag": {
+      "$ref": "#/$defs/text"
+    },
+    "pitfalls": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "tag_dictionary": {
+      "const": "tag_dictionary.json"
+    },
+    "components": {
+      "$ref": "#/$defs/components"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "caveats": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    }
+  },
+  "$defs": {
+    "components": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "role",
+          "concept",
+          "unit",
+          "endpoint",
+          "description"
+        ],
+        "properties": {
+          "role": {
+            "enum": [
+              "numerator",
+              "addend",
+              "denominator",
+              "guard"
+            ]
+          },
+          "concept": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]+$"
+          },
+          "unit": {
+            "const": "USD"
+          },
+          "endpoint": {
+            "type": "string",
+            "pattern": "^https://[^\\s]+$"
+          },
+          "description": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      }
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "endpoint",
+        "reference",
+        "reuse_notes"
+      ],
+      "properties": {
+        "provider": {
+          "$ref": "#/$defs/text"
+        },
+        "endpoint": {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$"
+        },
+        "reference": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "reuse_notes": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    }
+  }
+}

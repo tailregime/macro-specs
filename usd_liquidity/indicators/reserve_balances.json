@@ -1,4 +1,9 @@
 {
+  "pit_profile": {
+    "revision_risk": "high",
+    "typical_lag_days": 1,
+    "revision_note": "H.4.1 estimates and corrections can revise historical observations. Uses the latest available vintage."
+  },
   "schema_version": 2,
   "id": "reserve_balances",
   "name": "Reserve balances",

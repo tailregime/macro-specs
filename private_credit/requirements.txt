@@ -1,0 +1,4 @@
+jsonschema>=4.23,<5
+matplotlib>=3.8,<4
+Pillow>=9.1
+mcp>=1.12,<2

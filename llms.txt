@@ -1,6 +1,12 @@
-# TailRegime USD liquidity
+# TailRegime macro specifications
 
-Agent-native USD funding and balance-sheet indicator specifications, primary-feed refresh scripts, and a local stdio MCP server.
+Run `python mcp_server.py` for the unified catalog or select domains with `--modules`.
+Use list_indicators, get_indicator_spec, get_latest_snapshot and evaluate_regime.
+Check meta.sources, pit_profile and change_drivers before interpreting a result.
+Read [timing notes](DATA_GOTCHAS.md) and the [offline skill](skills/tailregime-macro/SKILL.md).
+See [AI capex and credit](ai_capex_credit/README.md) and [Treasury duration compass](regime_rules/ust_duration_compass/README.md).
+
+## USD liquidity
 
 - [Specifications](usd_liquidity/indicators/) cover definitions, formulas, release times, units and data reuse. [JSON Schema](usd_liquidity/indicator.schema.json) describes the specification format.
 - Run `python usd_liquidity/refresh.py --validate` to validate every spec.
@@ -12,3 +18,47 @@ Agent-native USD funding and balance-sheet indicator specifications, primary-fee
 - Primary sources are Board release XML, NY Fed Markets API and Treasury Fiscal Data. FRED comparisons are enabled only when `FRED_API_KEY` is set.
 - Read the specification before interpreting a series. Check both the returned observation date and the snapshot timestamp when judging freshness. History is a current vintage with publication lags and possible revisions.
 - Use source attribution and respect the rights fields in each component. See the [README](README.md) for setup and refresh behavior.
+
+# TailRegime AI CapEx and credit
+
+Hyperscaler cash generation, lease burdens, single-name credit and the semiconductor margin cycle from original SEC filing vintages.
+
+- Five specs in [ai_capex_credit/indicators](ai_capex_credit/indicators/): `hyperscaler_fcf`, `ai_credit_divergence`, `lease_liability_burden`, `orcl_tail_skew`, `semiconductor_gm_inflection`, described by [ai_capex_credit/indicator.schema.json](ai_capex_credit/indicator.schema.json).
+- Run `python ai_capex_credit/refresh.py --validate`, then `python ai_capex_credit/refresh.py --fetch` to collect SEC EDGAR Company Facts into `ai_capex_credit/local/` and rebuild the 2x charts and HTML research card; without `--fetch` the CLI makes zero network requests. Year-to-date cash-flow facts are differenced into quarters and every company-quarter is frozen at its original filing date. Read [ai_capex_credit/README.md](ai_capex_credit/README.md) first.
+
+# TailRegime dealer plumbing
+
+Treasury auction takedown by investor class and primary dealer financing, for local analysis.
+
+- [Specifications](dealer_plumbing/indicators/) define `treasury_auction_dealer_share`, `treasury_auction_foreign_share`, `treasury_auction_investment_fund_share`, `treasury_auction_soma_share`, `treasury_auction_bid_to_cover` (monthly), and `nyfed_pd_net_treasury_coupons`, `nyfed_pd_treasury_repo_net`, `nyfed_pd_treasury_fails` (weekly, variant `fails_to_receive`). [JSON Schema](dealer_plumbing/indicator.schema.json) requires a `publication_lag` and `pitfalls` on every spec.
+- Run `python dealer_plumbing/refresh.py --validate`, then `python dealer_plumbing/refresh.py` to build `dealer_plumbing/local/snapshot.json`. The refresh refuses to publish unless the investor-class cross-foot (eight classes, including SOMA's in-auction bids, sum to the total issue amount), the FR 2004 regime check and primary dealer coupon cross-foot, and the Fiscal Data reconciliation (max(USD 5 million, 0.5 percent) per shared issue) all hold.
+- Start the local stdio MCP server with `python dealer_plumbing/mcp_server.py`. It exposes the same four tools (`list_indicators`, `get_spec`, `get_latest`, `get_history`) and returns `publication_lag`, `pitfalls`, `source_vintages` and `accounting_checks` with every value. Every observation carries `available_at`; pass `as_of=YYYY-MM-DD` to `get_history` or `get_latest` for a point-in-time read.
+- Investor-class allotments are released twice monthly after the issue date; monthly shares carry `available_at = month-end + 25 days`. Never key a backtest on `auction_date` or `issue_date`. Primary dealer weeks are as of Wednesday and released the following Thursday 4:15 PM ET (+8 days); the snapshot never serves a week before that release.
+- Shares are a percent of the auction total (competitive plus non-competitive tenders, including SOMA bids tendered in the auction); the post-auction SOMA add-on is excluded. Values are in USD billions for dealer series, percent for shares and a unitless ratio for bid-to-cover.
+- Run `python dealer_plumbing/charts.py` to render the evidence chart. See the [README](dealer_plumbing/README.md) for form breaks, accounting guards and source rights.
+
+# TailRegime private credit stress (BDC basket)
+
+Four regime indicators built only from SEC EDGAR XBRL facts of eight US business development companies (ARCC, OBDC, BXSL, FSK, GBDC, MAIN, HTGC, PSEC).
+
+- [Specifications](private_credit/indicators/) with a [JSON Schema](private_credit/indicator.schema.json) that adds `publication_lag`, `pitfalls`, `tag_dictionary` and a structured `components` array (role, concept, unit, SEC endpoint). [tag_dictionary.json](private_credit/tag_dictionary.json) is the canonical US GAAP element map; [data/tag_coverage.json](private_credit/data/tag_coverage.json) records coverage per issuer for facts filed by the cutoff.
+- Indicators: `private_credit_bdc_fv_to_cost` (portfolio fair value / amortized cost, %), `private_credit_bdc_pik_share` (PIK income / total investment income, %), `private_credit_bdc_unrealized_depreciation_rate` (quarterly net markdown rate on average cost, %, with separate unrealized and realized legs), `private_credit_bdc_debt_to_nav` (total borrowings / net assets, %). All are fiscal-quarter series grouped into calendar quarters with aggregate, equal-weight mean, median, dispersion and issuer lists, flagged `sufficient_coverage` when at least four issuers report.
+- Run `python private_credit/refresh.py --validate`. `python private_credit/refresh.py --fetch --as-of YYYY-MM-DD` is the only network mode: it caches SEC Company Facts and Submissions under `private_credit/local/` once. `python private_credit/refresh.py --as-of YYYY-MM-DD` rebuilds strictly offline from the cache (a missing payload is an explicit error, never a download), and without any cache the committed `private_credit/data/frozen_snapshot.json` (schema 2, one record per filing vintage) serves the server and tests.
+- Start the stdio MCP server with `python private_credit/mcp_server.py`. Tools: `list_indicators`, `get_spec(indicator_id)`, `get_latest(indicator_id, as_of?)`, `get_history(indicator_id, start?, end?, as_of?)`. `as_of` rebuilds the basket from every vintage record filed on or before that date (earliest complete vintage per issuer), so a September 30 markdown never appears before its November 10-Q and a quarter shows as soon as four constituents have filed.
+- Publication lag: 10-Qs arrive 24-43 days after quarter end (median 37), 10-Ks 35-70 days (median 52). Fiscal year-ends are staggered: PSEC June 30, GBDC September 30, the rest December 31.
+- Guards on every record: balance sheet (assets = liabilities + temporary equity + net assets) rejects failures; the fair-value audit reconciles the schedule only on the GAAP cost basis (`gaap_cross_footed`, or `fails` which rejects the record) and reports a tax footnote on another cost basis as `tax_schedule_consistent` or `tax_schedule_inconsistent` without comparing it to GAAP cost or fair value; negative `StockholdersEquity` is insolvency and rejects the record while an `AssetsNet` credit balance is normalized only when it reconciles; PIK must lie between 0 and total investment income. Note-level `PaidInKindInterest` is never used as PIK income.
+- Coverage starts with FY2021 structured filings (2021 Q4 has 6 issuers, 2022 Q3 onward 7-8; PIK has 5-7 because MAIN and most BXSL periods report no PIK line). Values for 2019-2021 are absent from SEC Company Facts and are never interpolated.
+- Chart: [docs/assets/private-credit-bdc-fair-value-and-pik.png](docs/assets/private-credit-bdc-fair-value-and-pik.png), 2x parchment editorial chart from 2021 Q4 through 2026 with true data range and the 2022-23 and 2025-26 episodes shaded. See the [README](private_credit/README.md) for evidence through 2026-12-21.
+# TailRegime US banking CRE and funding stress
+
+Quarterly US banking regime indicators built from the FDIC Call Report panel (FDIC BankFind Suite API, US Government public domain data).
+
+- Six specs live in [bank_cre_stress/indicators](bank_cre_stress/indicators/) with their own [JSON Schema](bank_cre_stress/indicator.schema.json): `us_banks_cre_concentration_breach_share`, `us_banks_cre_to_capital_p90`, `us_banks_noncurrent_cre_rate`, `us_banks_securities_to_equity_tail`, `us_banks_brokered_deposits_share`, `us_banks_cre_breach_count`. Read [bank_cre_stress/README.md](bank_cre_stress/README.md) first.
+- Run `python bank_cre_stress/refresh.py --validate` to validate every spec, `python bank_cre_stress/refresh.py` to download the panel, cross-foot it and build `bank_cre_stress/local/snapshot.json`, and `python bank_cre_stress/refresh.py --offline` to rebuild from the cached `local/panel.json` with zero network requests.
+- Start the local stdio MCP server with `python bank_cre_stress/mcp_server.py`. Tools are `list_indicators`, `get_spec(indicator_id)`, `get_latest(indicator_id, variant?, as_of?)`, and `get_history(indicator_id, start?, end?, variant?, as_of?)`. Observation rows carry `{date, available_from, value, n, excluded}`; `n` counts contributing institutions and `excluded` counts those barred by the row-level accounting guard, with per-quarter totals under `coverage.<quarter>.excluded_failed_rows`.
+- Source: `https://api.fdic.gov/banks/financials` (the FDIC relocated `banks.data.fdic.gov/api` there; the legacy singular `filter` parameter is ignored, use `filters`). Dollar fields are in thousands of dollars; FDIC ratio fields are in percent.
+- Publication lag: `REPDTE` is the quarter-end report date. Call Reports are filed about 30 days after quarter-end and finalized in FDIC API releases about 45-55 days after quarter-end, so every observation carries `available_from = REPDTE + 55 calendar days`; pass `as_of=YYYY-MM-DD` to drop observations that were not yet published and avoid a 45-day look-ahead error. The API serves FDIC's revised RISVIEW panel, not archival initial filings: responses declare `vintage_mode: publication_lag_gated_revised_panel`, `risview_index` and `snapshot_captured_at`, and an `as_of` earlier than the capture date returns `as_of_precedes_capture: true` with an explicit `vintage_note`.
+- Universe: the historical `REPDTE` cross-section keeps banks that later failed or merged (`ACTIVE = 0` today), so history is survivorship-free; do not filter `ACTIVE:1`. Regional banks are total assets from USD 1 billion to under USD 100 billion; large banks are USD 1 billion and above.
+- CRE concentration is `LNRECONS + LNREMULT + LNRENRES - LNRENROW` over regulatory capital: `RBC` when `RBC > 0`, otherwise `RBCT1J + LNATRES` for Community Bank Leverage Ratio reporters (`RBC = 0` since 2020 Q1, 1,926 banks in 2026 Q3); 300% is the interagency supervisory threshold. FDIC `NCRE*` noncurrent totals already include 90+ day past-due balances.
+- Every refresh runs a deterministic cross-footing guard (balance sheet, deposit, loan and securities identities, per-quarter institution counts above 4,000) before computing indicators, rejects any `REPDTE` outside the requested window or any missing calendar quarter, and bars individual rows that fail an identity or sanity bound from the affected indicators (`excluded` on each observation, `excluded_failed_rows` in coverage).
+- `python bank_cre_stress/charts.py` renders `bank_cre_stress/assets/us_regional_bank_cre_tail.png` from the snapshot.

@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "id": "semiconductor_gm_inflection",
+  "name": "Semiconductor gross-margin peak and profit contraction",
+  "universe": [
+    "NVDA",
+    "AVGO",
+    "MU",
+    "AMD",
+    "TXN",
+    "INTC"
+  ],
+  "frequency": "fiscal_quarter",
+  "units": [
+    "percentage_points",
+    "months",
+    "percent"
+  ],
+  "formula": "Gross margin is gross profit divided by revenue, with revenue minus cost as fallback. Flag a strict sequential peak before a decline of at least 150 bp within two contiguous fiscal quarters. A valid hit is the next operating-income YoY decline within four quarters for an issuer not contracting at T=0.",
+  "alignment": "Use issuer fiscal quarters and original filed dates. Separately count hits, false alarms, already-contracting peaks and censored peaks at 150 bp and 200 bp. Subtract the latest filing date used to establish and confirm the peak from the turn filing date. Retain signed leads.",
+  "sources": [
+    {
+      "provider": "SEC EDGAR US GAAP Company Facts",
+      "endpoint": "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json",
+      "reference": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+      "reuse_notes": "Public filing facts and derived calculations. Use descriptive identification and respect SEC fair-access limits."
+    }
+  ],
+  "caveats": [
+    "Identification uses forward margin data. Peak-quarter lead is descriptive and confirmation-date lead is the available signal.",
+    "The study uses sequential peaks as its trigger and reports the subset with YoY margin deceleration separately.",
+    "Report CIK history and missing observations. Episodes from the same issuer can overlap."
+  ]
+}

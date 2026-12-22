@@ -1,0 +1,153 @@
+{
+  "pit_profile": {
+    "revision_risk": "high",
+    "typical_lag_days": 8,
+    "revision_note": "Publisher corrections may revise historical weeks. Uses the latest available vintage."
+  },
+  "schema_version": 1,
+  "id": "nyfed_pd_treasury_fails",
+  "name": "Primary dealer Treasury fails to deliver",
+  "definition": "Primary dealer fails to deliver in U.S. Treasury securities (excluding TIPS), in USD billions, from the FR 2004C dealer financing section.",
+  "family": "nyfed_primary_dealer",
+  "frequency": "weekly",
+  "release_timing": "Weekly survey as of Wednesday; released the following Thursday 4:15 PM ET (+8 days).",
+  "publication_lag": "The Wednesday as-of value is published the following week's Thursday at 4:15 PM ET (as-of date + 8 days). Snapshots record that release date as available_at and never serve a week before it is public.",
+  "pitfalls": [
+    "Never align the Wednesday as-of date with same-day market data; the survey is published the following week's Thursday at 4:15 PM ET (+8 days), so shift every observation to that release (or the next trading session) in point-in-time tests and use available_at.",
+    "Values are in millions of USD as published; divide by 1,000 for billions. The New York Fed does not audit the voluntarily reported dealer surveys.",
+    "Fails are reported as of Wednesday and released the following Thursday at 4:15 PM ET; using the Wednesday date against same-week repo rates introduces look-ahead.",
+    "Fails to deliver and fails to receive are two sides of the same settlement bottleneck; a spike in both signals collateral scarcity and repo squeeze."
+  ],
+  "unit": "usd_billion",
+  "unit_conversion": "USD millions / 1,000.",
+  "formula": "PDFTD-USTET / 1000",
+  "alignment": "wednesday_asof",
+  "components": [
+    {
+      "sign": 1,
+      "source": {
+        "unit": "usd_million",
+        "frequency": "weekly",
+        "release_timing": "Weekly survey as of Wednesday, published Thursday at 4:15 PM ET.",
+        "primary": {
+          "provider": "nyfed_pd",
+          "series_id": "PDFTD-USTET",
+          "endpoint": "https://markets.newyorkfed.org/api/pd/",
+          "reference": "https://www.newyorkfed.org/markets/primary-dealer-statistics",
+          "rights": {
+            "holder": "Federal Reserve Bank of New York",
+            "label": "New York Fed website and Markets Data API terms",
+            "commercial_use": "conditional",
+            "conditions": "Credit the New York Fed and apply its data reuse terms; reference rates have additional benchmark terms.",
+            "terms": [
+              "https://www.newyorkfed.org/privacy/termsofuse.html"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "series_breaks": [
+    {
+      "name": "SBN2013",
+      "starts": "2013-04-01",
+      "note": "Revised FR 2004A/B/C forms from April 2013; older breaks use a different key taxonomy and are out of scope."
+    },
+    {
+      "name": "SBN2015",
+      "starts": "2015-01-01",
+      "note": "Form break in January 2015 adds the floating-rate-note (FRN) outright position bucket."
+    },
+    {
+      "name": "SBN2022",
+      "starts": "2022-01-05",
+      "note": "Form break in January 2022 splits coupons due over 11 years into 11-21 years and over 21 years buckets."
+    },
+    {
+      "name": "SBN2024",
+      "starts": "2024-07-03",
+      "note": "Form break in July 2024; key IDs used here are unchanged but bucket coverage is validated by cross-foot."
+    }
+  ],
+  "caveats": "History starts with the April 2013 form break (SBN2013) because earlier series breaks use a different key taxonomy. Level changes at form breaks can reflect reporting changes, not behaviour. TIPS fails (PDFTD-UST) are reported separately and excluded.",
+  "revision": "Publisher corrections may revise historical weeks. Uses the latest available vintage.",
+  "display_hint": {
+    "chart_type": "bar",
+    "unit_display": {
+      "symbol": "$B",
+      "decimals": 2
+    },
+    "suggested_y_axis": {
+      "scale": "linear",
+      "zero_baseline": true,
+      "axis_group": "dealer_position_usd_b"
+    },
+    "overlay_compatible_with": [
+      "nyfed_pd_net_treasury_coupons"
+    ],
+    "allow_dual_axis": false,
+    "reference_lines": [
+      {
+        "value": 0,
+        "label": "Zero"
+      }
+    ],
+    "polarity": "higher_tighter",
+    "compare_hint": "Compare with nyfed_pd_treasury_repo_net; fails cluster when specific issues trade special."
+  },
+  "variants": {
+    "fails_to_receive": {
+      "name": "Primary dealer Treasury fails to receive",
+      "definition": "Primary dealer fails to receive in U.S. Treasury securities (excluding TIPS), in USD billions.",
+      "formula": "PDFTR-USTET / 1000",
+      "caveats": "Mirror of the fails-to-deliver measure; both sides are needed to size a squeeze.",
+      "display_hint": {
+        "chart_type": "bar",
+        "unit_display": {
+          "symbol": "$B",
+          "decimals": 2
+        },
+        "suggested_y_axis": {
+          "scale": "linear",
+          "zero_baseline": true,
+          "axis_group": "dealer_position_usd_b"
+        },
+        "overlay_compatible_with": [],
+        "allow_dual_axis": false,
+        "reference_lines": [
+          {
+            "value": 0,
+            "label": "Zero"
+          }
+        ],
+        "polarity": "higher_tighter",
+        "compare_hint": "Read together with the fails-to-deliver series."
+      },
+      "components": [
+        {
+          "sign": 1,
+          "source": {
+            "unit": "usd_million",
+            "frequency": "weekly",
+            "release_timing": "Weekly survey as of Wednesday, published Thursday at 4:15 PM ET.",
+            "primary": {
+              "provider": "nyfed_pd",
+              "series_id": "PDFTR-USTET",
+              "endpoint": "https://markets.newyorkfed.org/api/pd/",
+              "reference": "https://www.newyorkfed.org/markets/primary-dealer-statistics",
+              "rights": {
+                "holder": "Federal Reserve Bank of New York",
+                "label": "New York Fed website and Markets Data API terms",
+                "commercial_use": "conditional",
+                "conditions": "Credit the New York Fed and apply its data reuse terms; reference rates have additional benchmark terms.",
+                "terms": [
+                  "https://www.newyorkfed.org/privacy/termsofuse.html"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

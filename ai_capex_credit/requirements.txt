@@ -1,0 +1,4 @@
+jsonschema>=4.23,<5
+matplotlib>=3.8,<4
+Pillow>=9.1
+tzdata>=2025.1; sys_platform == "win32"

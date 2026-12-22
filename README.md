@@ -1,7 +1,63 @@
-# TailRegime — Agent-Native USD Liquidity Specifications
+# TailRegime macro specifications
 
-Machine-readable specifications, primary federal data refreshers, golden tests
-for units and look-ahead, and a local stdio MCP server for 13 core USD liquidity indicators.
+Explore 36 indicators across five domains and a transparent monthly rule for
+U.S. Treasury duration. Each specification records units, sources and timing.
+Read [DATA_GOTCHAS.md](DATA_GOTCHAS.md) before comparing release dates.
+
+| Domain | Coverage |
+| --- | --- |
+| [usd_liquidity](usd_liquidity/indicators/) | Fed balances, repo markets and funding spreads |
+| [ai_capex_credit](ai_capex_credit/README.md) | Cash flow, leases, credit and semiconductor margins |
+| [dealer_plumbing](dealer_plumbing/README.md) | Treasury auction demand, dealer financing and settlement fails |
+| [bank_cre_stress](bank_cre_stress/README.md) | Commercial real estate exposure, securities losses and funding |
+| [private_credit](private_credit/README.md) | BDC portfolio marks, interest paid in kind and leverage |
+
+The first white-box rule, [UST duration compass](regime_rules/ust_duration_compass/),
+maps valuation and timing scores to five maturity buckets. Its frozen inputs
+are selected federal observations from H.15 and BLS releases, retrieved via
+FRED and ALFRED graph downloads. Raw downloads stay local.
+
+## Unified MCP server
+
+Install with `python -m pip install -r requirements.txt` in a Python 3.12+
+virtual environment. Run `python -m pytest` to check the catalog offline.
+Inspect each spec's `pit_profile` for revision risk and typical publication lag.
+
+The [Treasury duration compass](regime_rules/ust_duration_compass/README.md) ships a frozen monthly rule history. Use the module name `regime_rules/ust_duration_compass` and indicator ID `ust_duration_compass`.
+
+Run `python mcp_server.py` for all six modules or
+`python mcp_server.py --modules usd_liquidity private_credit` for a subset.
+Install the dependencies in `requirements.txt` first.
+The [offline skill](skills/tailregime-macro/SKILL.md) needs no runtime.
+Edit the prose above its marker and run `python render_skill.py` after changing
+native JSON specs. Run `python -m pytest` from the root with module test
+dependencies installed. See [data traps](DATA_GOTCHAS.md) for release rules.
+
+- `list_indicators()` and `get_indicator_spec(indicator_id)` always work offline.
+  Every response includes ID-keyed source and comparison URLs in `meta.sources`.
+  Release timing governs visibility. Profile lags are indicative calendar days
+  or conservative catalog gates and cannot reconstruct historical vintages.
+- `get_latest_snapshot(indicator_id=None, as_of=None)` reads each module's public refresh
+  output concurrently with a shared ten-second deadline. No live requests are
+  made. Missing local files return unavailable. Private credit also ships a frozen
+  basket. AI research exposes Big Five FCF, ORCL recognized leases, aggregate
+  chip margin and the Oracle minus Microsoft CDS gap as labeled measures.
+  The chip level cannot confirm an issuer peak. Private option data stay excluded.
+- `evaluate_regime(indicator_id, threshold, as_of=None)` compares that same measure in its
+  native units. Below, equal and above describe numerical order. Unknown covers
+  missing and invalid observations. No risk direction is inferred.
+- Both tools accept an ISO date or offset timestamp and default to current UTC.
+  Date-only release gates are inclusive at midnight UTC. The cutoff filters
+  available_at, available_from and filed, falling back to the observation date
+  when no release field exists. Dealer and bank rows require their release field.
+  `meta.pending_publication` lists IDs with withheld rows. If none are visible,
+  status is pending_publication and regime is unknown. This filters the current
+  snapshot without reconstructing earlier revisions or basket membership.
+- For supported differences, `change_drivers` reports exact decimal strings
+  between the last two observations. Missing or unreconciled legs yield null.
+  Use decimal arithmetic for summation.
+
+## USD liquidity examples
 
 ![Naive Script vs. As-Of Diff](docs/assets/naive-vs-asof-diff.svg)
 
@@ -30,10 +86,10 @@ and [FRED® Legal Terms](https://fred.stlouisfed.org/legal/terms/).
   including the initially published value when captured. The local
   `collect_dts_forward.py` collector preserves raw, public-domain U.S.
   Treasury DTS responses prospectively from the time of actual capture.
-  Capture time proves when this collector saw a response. The current MCP
+  Capture time proves when this collector saw a response. The USD liquidity MCP
   snapshot serves latest-vintage history, with no historical as-of query.
 
-FRED API content is used only for optional local cross-checks. TailRegime
+In the USD liquidity module, FRED API content is used only for optional local cross-checks. TailRegime
 does not mirror FRED data or cache or package it for third-party redistribution.
 Run `refresh.py` locally to build the Git-ignored snapshot, which retains
 only aggregate FRED cross-check results.
@@ -46,7 +102,7 @@ separate batch in the ignored `usd_liquidity/local/dts-forward/` directory,
 or to the directory selected with `--out-dir`. It archives only U.S. Treasury
 publication data under [17 U.S.C. § 105](https://www.law.cornell.edu/uscode/text/17/105).
 
-## Quickstart
+## USD liquidity server quickstart
 
 Use Python 3.12 or later. From the repository root, create and activate a
 virtual environment. Use `source .venv/bin/activate` on macOS or Linux,

@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "private_credit_bdc_unrealized_depreciation_rate",
+  "name": "BDC quarterly net markdown rate on portfolio cost",
+  "universe": [
+    "ARCC",
+    "OBDC",
+    "BXSL",
+    "FSK",
+    "GBDC",
+    "MAIN",
+    "HTGC",
+    "PSEC"
+  ],
+  "frequency": "fiscal_quarter",
+  "units": [
+    "percent"
+  ],
+  "formula": "Per issuer: unrealized_markdown_rate = 100 * (negative net change in unrealized gain (loss) on investments) / average portfolio cost, where average cost is the mean of InvestmentOwnedAtCost at the period end and at the prior fiscal quarter end. realized_loss_rate = 100 * (negative net realized gain (loss) on investments) / average portfolio cost. The headline value is the net markdown rate, unrealized_markdown_rate + realized_loss_rate, so positive values mark portfolio write-downs and realized credit losses, not annualized. Aggregate: 100 * negative sum of gains / sum of average costs over issuers with matched unrealized and realized legs (at least four); the snapshot keeps unrealized_rate and realized_rate separately and an unrealized-only aggregate over the wider issuer set. Equal-weight statistics use the same net definition as the headline.",
+  "alignment": "Quarterly flows follow the fiscal calendar with year-to-date differencing. The prior quarter cost comes from the preceding original filing, which was filed before the current one. Each observation is frozen at the original accession and available on the latest constituent filing date.",
+  "publication_lag": "Realized and unrealized gains are filed with the 10-Q or 10-K: 10-Qs 24-43 days after the fiscal quarter end (median 37) and 10-Ks 35-70 days (median 52) on this basket, against regulatory deadlines of 40 and 60 days (90 for smaller filers). PSEC (June 30 year-end) and GBDC (September 30 year-end) file on staggered calendars. Point-in-time series must filter on the filed date; a September 30 write-down is invisible until November.",
+  "pitfalls": [
+    "Year-to-date facts must be differenced within the fiscal year; a Q3 year-to-date unrealized loss is three quarters of marks.",
+    "Tag scope differs by issuer: ARCC, OBDC and BXSL use the broad InvestmentDerivativeAndForeignCurrency statement lines, which include derivative and FX marks; other issuers tag investments only.",
+    "Element names ending in OperatingAfterTax carry pre-tax operating values on the statement of operations; do not re-tax them.",
+    "A prior-quarter cost missing from the current filing's history leaves the rate undefined rather than substituting the fiscal-year-start cost.",
+    "Leakage: a September 30 write-down is invisible until the November 10-Q is filed; point-in-time queries must gate on the SEC filed date, not the period end."
+  ],
+  "tag_dictionary": "tag_dictionary.json",
+  "components": [
+    {
+      "role": "numerator",
+      "concept": "unrealized_gain_loss_flow",
+      "unit": "USD",
+      "endpoint": "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json",
+      "description": "Quarterly net change in unrealized gain (loss) on investments, sign reversed so markdowns are positive."
+    },
+    {
+      "role": "addend",
+      "concept": "realized_gain_loss_flow",
+      "unit": "USD",
+      "endpoint": "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json",
+      "description": "Quarterly net realized gain (loss) on investments, sign reversed so losses are positive."
+    },
+    {
+      "role": "denominator",
+      "concept": "investment_cost",
+      "unit": "USD",
+      "endpoint": "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json",
+      "description": "Average of InvestmentOwnedAtCost at the period end and at the prior fiscal quarter end."
+    }
+  ],
+  "sources": [
+    {
+      "provider": "SEC EDGAR US GAAP Company Facts",
+      "endpoint": "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json",
+      "reference": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+      "reuse_notes": "Public filing facts and derived ratios. Use a descriptive User-Agent, stay at or below 5 requests per second, and keep raw payloads local."
+    }
+  ],
+  "caveats": [
+    "Rates are quarterly, not annualized, and divide by average cost so that portfolio growth does not dilute them.",
+    "Realized gains on equity exits (MAIN, HTGC) offset credit losses in the net figure; read the unrealized and realized components separately in the snapshot."
+  ]
+}

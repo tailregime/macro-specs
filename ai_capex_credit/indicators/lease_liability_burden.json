@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "lease_liability_burden",
+  "name": "Operating and finance lease burden",
+  "universe": [
+    "MSFT",
+    "GOOGL",
+    "META",
+    "AMZN",
+    "ORCL"
+  ],
+  "frequency": "fiscal_quarter",
+  "units": [
+    "USD"
+  ],
+  "formula": "Recognized operating and finance liabilities are reported totals or current plus noncurrent. Show undiscounted maturity disclosures and verified uncommenced lease commitments separately.",
+  "alignment": "Join exact balance-sheet date and original filing accession under the SEC filed-date cutoff.",
+  "sources": [
+    {
+      "provider": "SEC EDGAR US GAAP Company Facts",
+      "endpoint": "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json",
+      "reference": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+      "reuse_notes": "Public filing facts and derived calculations. Use descriptive identification and respect SEC fair-access limits."
+    },
+    {
+      "provider": "SEC EDGAR filing notes",
+      "endpoint": "https://www.sec.gov/Archives/edgar/data/{cik}/{accession}/",
+      "reference": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+      "reuse_notes": "Public filing facts and derived calculations. Use descriptive identification and respect SEC fair-access limits."
+    }
+  ],
+  "caveats": [
+    "Undiscounted maturity commitments can describe the same contracts as recognized liabilities.",
+    "Filer-specific or dimensional uncommenced amounts may be absent from Company Facts. Missing values are unknown."
+  ]
+}

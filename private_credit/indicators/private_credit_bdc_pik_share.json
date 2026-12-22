@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "private_credit_bdc_pik_share",
+  "name": "BDC payment-in-kind income share of total investment income",
+  "universe": [
+    "ARCC",
+    "OBDC",
+    "BXSL",
+    "FSK",
+    "GBDC",
+    "MAIN",
+    "HTGC",
+    "PSEC"
+  ],
+  "frequency": "fiscal_quarter",
+  "units": [
+    "percent"
+  ],
+  "formula": "Per issuer: 100 * quarterly PIK income / quarterly total investment income. PIK income is resolved through the canonical tag families in tag_dictionary.json: InterestAndDividendIncomeOperatingPaidInKind, else InterestIncomeOperatingPaidInKind plus DividendIncomeOperatingPaidInKind when reported. Only income-statement lines count; the note-level elements PaidInKindInterest and DividendsPaidinkind are excluded because they understate PIK investment income. Total investment income is GrossInvestmentIncomeOperating. Quarterly flows use the discrete quarter fact or year-to-date minus prior year-to-date legs of the same tag within the fiscal year. Aggregate: 100 * sum of PIK / sum of total investment income over issuers reporting a PIK line. Guard: 0 <= PIK <= total investment income, otherwise the record is rejected.",
+  "alignment": "Issuer fiscal quarters mapped to calendar quarters, frozen at the original filing accession; the aggregate is available on the latest constituent filing date. Issuers without a PIK line (MAIN, and BXSL after June 2023) are excluded and counted in n_issuers.",
+  "publication_lag": "PIK lines are filed with the 10-Q or 10-K: 10-Qs 24-43 days after the fiscal quarter end (median 37) and 10-Ks 35-70 days (median 52) on this basket, against regulatory deadlines of 40 and 60 days (90 for smaller filers). PSEC (June 30 year-end) and GBDC (September 30 year-end) report on staggered calendars, so a calendar quarter is complete only after its last constituent files in November or February. Point-in-time queries must filter on filed.",
+  "pitfalls": [
+    "Most issuers tag PIK income only on a year-to-date basis; reading the year-to-date fact as a quarter overstates PIK by the fiscal quarter number. Difference against the prior year-to-date leg of the same tag.",
+    "ARCC tagged its 2023 statement-of-operations PIK lines in the us-gaap-supplement namespace, which SEC Company Facts omits, while the note-level PaidInKindInterest element carries a much smaller figure ($30M for FY2022 against $138M of PIK interest income). Legacy note-level PIK elements are never read as PIK income; ARCC's 2023 quarters enter through the comparative columns of its 2024 filings, dated when those were filed.",
+    "Never sum InterestAndDividendIncomeOperatingPaidInKind with its interest-only component; the combined line already includes dividends.",
+    "A rising PIK share can reflect new PIK flips on amendments as well as distressed borrowers; it is an income-quality signal, not a default measure.",
+    "Leakage: the September 30 PIK share is unknown until the November 10-Q; gate every point-in-time query on the SEC filed date rather than the period end."
+  ],
+  "tag_dictionary": "tag_dictionary.json",
+  "components": [
+    {
+      "role": "numerator",
+      "concept": "pik_combined",
+      "unit": "USD",
+      "endpoint": "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json",
+      "description": "InterestAndDividendIncomeOperatingPaidInKind, the preferred single PIK line (OBDC)."
+    },
+    {
+      "role": "numerator",
+      "concept": "pik_interest",
+      "unit": "USD",
+      "endpoint": "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json",
+      "description": "InterestIncomeOperatingPaidInKind, used when the combined line is absent."
+    },
+    {
+      "role": "addend",
+      "concept": "pik_dividend",
+      "unit": "USD",
+      "endpoint": "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json",
+      "description": "DividendIncomeOperatingPaidInKind, added to the interest line when reported."
+    },
+    {
+      "role": "denominator",
+      "concept": "total_investment_income",
+      "unit": "USD",
+      "endpoint": "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json",
+      "description": "GrossInvestmentIncomeOperating, quarterly total investment income from the same fiscal calendar."
+    }
+  ],
+  "sources": [
+    {
+      "provider": "SEC EDGAR US GAAP Company Facts",
+      "endpoint": "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json",
+      "reference": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+      "reuse_notes": "Public filing facts and derived ratios. Use a descriptive User-Agent, stay at or below 5 requests per second, and keep raw payloads local."
+    }
+  ],
+  "caveats": [
+    "Coverage is five to seven issuers per quarter; the basket aggregate is not complete and the issuer list is returned with every observation.",
+    "Non-accrual PIK is excluded from investment income by issuers, so the share understates total contractual PIK on stressed loans."
+  ]
+}

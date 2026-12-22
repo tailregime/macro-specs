@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "description": "Canonical XBRL tag dictionary for the SEC-reporting business development company basket. Each concept lists US GAAP candidate tags in deterministic precedence order; the first tag that yields a value for a filing period wins. Coverage was inspected live on SEC Company Facts on 2026-12-21 for ARCC, OBDC, BXSL, FSK, GBDC, MAIN, HTGC and PSEC. None of the eight issuers reports these line items through company-specific extension namespaces in Company Facts; the variants below are all US GAAP taxonomy elements. Elements verified not to represent the named line are listed under excluded_tags with the evidence.",
+  "namespace": "us-gaap",
+  "concepts": {
+    "total_investment_income": {
+      "label": "Total investment income",
+      "tags": ["GrossInvestmentIncomeOperating", "InvestmentIncomeOperating"],
+      "duration": "flow",
+      "notes": "GrossInvestmentIncomeOperating is the total investment income line on every BDC statement of operations in the basket (verified against the rendered statements for ARCC and FSK)."
+    },
+    "pik_combined": {
+      "label": "Interest and dividend income paid in kind (combined line)",
+      "tags": ["InterestAndDividendIncomeOperatingPaidInKind"],
+      "duration": "flow",
+      "notes": "Single face-statement line used by OBDC. Takes precedence over the interest and dividend components so nothing is double counted."
+    },
+    "pik_interest": {
+      "label": "Interest income paid in kind",
+      "tags": ["InterestIncomeOperatingPaidInKind"],
+      "duration": "flow",
+      "notes": "Face-statement PIK interest line for ARCC (2023 onward), OBDC (earlier filings), FSK, GBDC, HTGC, PSEC and sparse BXSL periods. Mostly reported year-to-date only, so quarters are derived by differencing."
+    },
+    "pik_dividend": {
+      "label": "Dividend income paid in kind",
+      "tags": ["DividendIncomeOperatingPaidInKind"],
+      "duration": "flow",
+      "notes": "Face-statement PIK dividend line for ARCC (2023 onward) and GBDC."
+    },
+    "investment_cost": {
+      "label": "Total investments at amortized cost",
+      "tags": ["InvestmentOwnedAtCost"],
+      "duration": "instant",
+      "notes": "Balance-sheet total investment portfolio at cost. XBRL coverage starts with the December 2021 or September 2021 (GBDC) or June 2022 (PSEC) periods."
+    },
+    "investment_fair_value": {
+      "label": "Total investments at fair value",
+      "tags": ["InvestmentOwnedAtFairValue"],
+      "duration": "instant",
+      "notes": "InvestmentsFairValueDisclosure is intentionally excluded because HTGC reports a different note total under it."
+    },
+    "tax_basis_cost": {
+      "label": "Investments at cost for income tax purposes",
+      "tags": ["TaxBasisOfInvestmentsCostForIncomeTaxPurposes"],
+      "duration": "instant",
+      "notes": "Used only to decide whether the tax-basis unrealized appreciation and depreciation tags are comparable with InvestmentOwnedAtCost."
+    },
+    "unrealized_appreciation_gross": {
+      "label": "Gross unrealized appreciation",
+      "tags": ["TaxBasisOfInvestmentsGrossUnrealizedAppreciation"],
+      "duration": "instant",
+      "notes": "Schedule-of-investments total, read as a magnitude. Reported on a tax basis by some issuers; the GAAP cross-foot runs only when that cost equals portfolio cost, otherwise the footnote is checked only for internal consistency."
+    },
+    "unrealized_depreciation_gross": {
+      "label": "Gross unrealized depreciation",
+      "tags": ["TaxBasisOfInvestmentsGrossUnrealizedDepreciation"],
+      "duration": "instant",
+      "notes": "Reported as a positive magnitude."
+    },
+    "unrealized_net": {
+      "label": "Net unrealized appreciation (depreciation)",
+      "tags": ["TaxBasisOfInvestmentsUnrealizedAppreciationDepreciationNet"],
+      "duration": "instant",
+      "notes": "Signed net figure; MAIN does not report it."
+    },
+    "unrealized_gain_loss_flow": {
+      "label": "Net change in unrealized gain (loss) on investments",
+      "tags": [
+        "DebtAndEquitySecuritiesUnrealizedGainLoss",
+        "UnrealizedGainLossOnInvestments",
+        "UnrealizedGainLossInvestmentDerivativeAndForeignCurrencyTransactionPriceChangeOperatingAfterTax",
+        "UnrealizedGainLossInvestmentDerivativeAndForeignCurrencyTransactionOperatingAfterTax"
+      ],
+      "duration": "flow",
+      "notes": "The first two elements cover investments only. The last two are the broad statement lines (investments, derivatives and foreign currency) used by ARCC, OBDC and BXSL; they are a fallback and carry a broader scope. Despite the element name, the values are pre-tax operating lines."
+    },
+    "realized_gain_loss_flow": {
+      "label": "Net realized gain (loss) on investments",
+      "tags": [
+        "DebtAndEquitySecuritiesRealizedGainLoss",
+        "RealizedGainLossInvestmentAndDerivativeOperatingAfterTax",
+        "RealizedGainLossInvestmentDerivativeAndForeignCurrencyTransactionPriceChangeOperatingAfterTax",
+        "RealizedGainLossInvestmentDerivativeAndForeignCurrencyTransactionOperatingAfterTax"
+      ],
+      "duration": "flow",
+      "notes": "Positive values are net gains; losses are negative. DebtAndEquitySecuritiesGainLoss is excluded because PSEC reports it only as a combined realized and unrealized figure."
+    },
+    "total_assets": {
+      "label": "Total assets",
+      "tags": ["Assets"],
+      "duration": "instant",
+      "notes": ""
+    },
+    "total_liabilities": {
+      "label": "Total liabilities",
+      "tags": ["Liabilities"],
+      "duration": "instant",
+      "notes": ""
+    },
+    "temporary_equity": {
+      "label": "Redeemable preferred stock (temporary equity)",
+      "tags": ["TemporaryEquityCarryingAmountAttributableToParent", "TemporaryEquityCarryingAmountIncludingPortionAttributableToNoncontrollingInterests"],
+      "duration": "instant",
+      "notes": "FSK and PSEC present redeemable preferred stock outside permanent equity. The balance-sheet identity must include it."
+    },
+    "net_assets": {
+      "label": "Total net assets (stockholders' equity)",
+      "tags": ["StockholdersEquity", "AssetsNet"],
+      "duration": "instant",
+      "notes": "StockholdersEquity first, read as signed (negative is insolvency). HTGC filings through June 2023 tag net assets only as AssetsNet, a credit balance equal to negative (assets minus liabilities); its magnitude is used only when that reconciliation holds. FSK and PSEC report both with the same value."
+    },
+    "debt_carrying": {
+      "label": "Total borrowings outstanding at carrying amount",
+      "tags": ["DebtInstrumentCarryingAmount"],
+      "duration": "instant",
+      "notes": "Debt note total of all outstanding borrowings (notes, credit facilities, CLO or SPV debt). It is the balance-sheet debt measure for the basket."
+    },
+    "long_term_debt": {
+      "label": "Long-term debt (balance sheet, net of issuance costs)",
+      "tags": ["LongTermDebt"],
+      "duration": "instant",
+      "notes": "Fallback for debt and cross-check; differs from the carrying amount by unamortized issuance costs and current portions."
+    }
+  },
+  "excluded_tags": {
+    "InvestmentOwnedUnrecognizedUnrealizedAppreciation": "Not reported by any basket issuer on SEC Company Facts as of 2026-12-21. Unrealized appreciation is read from TaxBasisOfInvestmentsGrossUnrealizedAppreciation instead.",
+    "InvestmentsFairValueDisclosure": "Note-level fair value total that differs from InvestmentOwnedAtFairValue for HTGC.",
+    "DebtAndEquitySecuritiesGainLoss": "Combined realized and unrealized figure for PSEC.",
+    "PaidInKindInterest": "Note-level line that does not equal ARCC's face-statement PIK interest income (ARCC tagged its statement line in the us-gaap-supplement namespace, which Company Facts omits, so the element understates PIK income). Never used as PIK income.",
+    "DividendsPaidinkind": "Note-level line paired with PaidInKindInterest; excluded from PIK income for the same reason.",
+    "cef:SeniorSecuritiesAmt": "Matches DebtInstrumentCarryingAmount for GBDC and PSEC only; kept as a cross-check, not a source."
+  }
+}

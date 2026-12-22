@@ -1,0 +1,264 @@
+{
+  "pit_profile": {
+    "revision_risk": "high",
+    "typical_lag_days": 55,
+    "revision_note": "Recalculated on each refresh from the current FDIC vintage."
+  },
+  "schema_version": 1,
+  "id": "us_banks_securities_to_equity_tail",
+  "name": "90th percentile unrealized securities loss to equity, banks USD 1 billion and above",
+  "definition": "Available-for-sale and held-to-maturity unrealized losses, measured as amortized cost less fair value ((SCAA - SCAF) + (SCHA - SCHF)), as a percent of total equity capital; 90th percentile across eligible FDIC-insured institutions with total assets of at least USD 1 billion. Positive values are mark-to-market depreciation that would erode equity if realized.",
+  "frequency": "quarterly",
+  "release_timing": "Call Reports are due 30 days after quarter-end for banks with total assets of USD 1.5 billion or more and 45 days for smaller banks. The FDIC publishes the finalized quarter in the BankFind API about 45 to 55 days after quarter-end (2026 Q3, reported 2026-09-30, appeared in the API index on 2026-11-19). The API serves the current revised RISVIEW panel, not archival initial-filing vintages.",
+  "publication_lag": {
+    "filing_deadline_days": 30,
+    "release_days_min": 45,
+    "release_days_max": 55,
+    "available_from_rule": "report_date + 55 calendar days",
+    "vintage_mode": "publication_lag_gated_revised_panel",
+    "vintage_note": "as_of enforces the +55 calendar day Call Report bulk publication lag (available_from = quarter_end + 55 days) over the FDIC revised RISVIEW panel captured on snapshot_captured_at; it does not reconstruct unrevised initial-filing vintages, so values may include FDIC corrections."
+  },
+  "unit": "percent",
+  "unit_conversion": "Percent of equity capital; positive is a loss, negative is a gain.",
+  "formula": "percentile_90(100 * ((SCAA - SCAF) + (SCHA - SCHF)) / EQ) over banks with ASSET >= 1,000,000; SCAA and SCAF are AFS amortized cost and fair value, SCHA and SCHF the HTM equivalents",
+  "alignment": "report_date_with_available_from",
+  "universe": {
+    "id": "large",
+    "description": "FDIC-insured institutions with total assets of at least USD 1 billion.",
+    "min_total_assets_thousands_usd": 1000000,
+    "max_total_assets_thousands_usd": null,
+    "inclusion": "fdic_insured_institutions_reporting_in_the_quarter"
+  },
+  "computation": {
+    "method": "p90_unrealized",
+    "percentile": 0.9,
+    "threshold_pct": null
+  },
+  "components": [
+    {
+      "sign": 1,
+      "source": {
+        "unit": "thousands_usd",
+        "frequency": "quarterly",
+        "release_timing": "Call Reports are due 30 days after quarter-end for banks with total assets of USD 1.5 billion or more and 45 days for smaller banks. The FDIC publishes the finalized quarter in the BankFind API about 45 to 55 days after quarter-end (2026 Q3, reported 2026-09-30, appeared in the API index on 2026-11-19). The API serves the current revised RISVIEW panel, not archival initial-filing vintages.",
+        "primary": {
+          "provider": "fdic_bankfind",
+          "dataset": "financials",
+          "fields": [
+            "ASSET",
+            "EQ",
+            "SCAA",
+            "SCAF",
+            "SCHA",
+            "SCHF"
+          ],
+          "endpoint": "https://api.fdic.gov/banks/financials",
+          "reference": "https://api.fdic.gov/banks/docs/",
+          "rights": {
+            "holder": "Federal Deposit Insurance Corporation",
+            "label": "U.S. Government work, public domain (17 U.S.C. 105)",
+            "commercial_use": "permitted",
+            "conditions": "FDIC Call Report data are public domain. Credit the FDIC BankFind Suite when redistributing derived values. The endpoint is unauthenticated today; the FDIC has announced that a Data.gov API key may become required, which the client passes as api_key when FDIC_API_KEY is set.",
+            "terms": [
+              "https://www.fdic.gov/about/privacy/policies/",
+              "https://www.usa.gov/publicdomain/label/1.0/"
+            ]
+          }
+        },
+        "crosscheck": null
+      }
+    }
+  ],
+  "caveats": [
+    "Held-to-maturity losses are not recognized in equity under current accounting; AFS losses already sit in accumulated other comprehensive income inside EQ, so the ratio measures total mark-to-market depreciation against a book equity figure that has already absorbed the AFS part.",
+    "Trading account securities and equity securities are outside SCAA, SCAF, SCHA and SCHF."
+  ],
+  "pitfalls": [
+    "Point-in-time lag: REPDTE is the quarter-end report date, not the publication date. Call Reports are filed about 30 days after quarter-end and finalized in FDIC API releases about 45 to 55 days after quarter-end. Backtests keyed on the quarter-end REPDTE commit a 45-day look-ahead error; use available_from (REPDTE + 55 calendar days) as the earliest date an observation may enter a decision.",
+    "Revised panel, not archival vintages: the FDIC BankFind API serves the current revised RISVIEW panel (risview_index in the snapshot), so as_of gates the +55-day bulk publication lag but does not reproduce initial Call Report filings; values may include FDIC corrections and merger restatements.",
+    "Unit scaling: FDIC Call Report dollar fields are reported in thousands of dollars (ASSET = 1,000,000 means USD 1 billion) while FDIC ratio fields such as RBCRWAJ are in percent. Mixing the two shifts results by 1,000x.",
+    "Survivorship: the historical REPDTE cross-section keeps every institution that filed in that quarter, including banks that later failed or merged (ACTIVE = 0 today). Filtering ACTIVE:1 or joining only to the current institutions list drops those banks and understates stress; institution counts fall over time as mergers reduce the number of reporters.",
+    "Unreported Call Report items are unknown, never zero. A bank missing any field of a ratio is excluded from that ratio; excluded counts by cause are visible in the snapshot coverage block.",
+    "Row-level accounting guard: an institution-quarter that fails its balance-sheet, loan-category, deposit or securities identity, or that reports negative balances, non-positive assets or a stub capital denominator, is excluded from the affected indicators; the coverage block records excluded_failed_rows per quarter.",
+    "Merger accounting: prior quarters of an FDIC RISVIEW merger survivor are restated only when the combination is accounted for as a merger. The panel uses as-reported REPDTE rows, so quarter-to-quarter jumps can reflect large combinations rather than organic change.",
+    "SCAF and SCHF are fair values; SCAA and SCHA are amortized costs. Subtracting in the other direction turns a loss into a gain. Fair value below amortized cost is the loss case."
+  ],
+  "revision": "Recalculated on each refresh from the current FDIC vintage.",
+  "display_hint": {
+    "chart_type": "line",
+    "unit_display": {
+      "symbol": "%",
+      "decimals": 0
+    },
+    "suggested_y_axis": {
+      "scale": "linear",
+      "zero_baseline": true,
+      "axis_group": "ratio_pct"
+    },
+    "overlay_compatible_with": [
+      "us_banks_cre_to_capital_p90",
+      "us_banks_noncurrent_cre_rate"
+    ],
+    "allow_dual_axis": false,
+    "reference_lines": [],
+    "polarity": "higher_riskier",
+    "compare_hint": "Read with the brokered-deposit share: unrealized losses plus fragile funding is the 2023 regional-bank failure pattern."
+  },
+  "variants": {
+    "aggregate": {
+      "name": "Aggregate unrealized securities loss to equity, US banking system",
+      "definition": "Sum of AFS and HTM unrealized losses across every eligible FDIC-insured institution as a percent of aggregate equity capital.",
+      "frequency": "quarterly",
+      "release_timing": "Call Reports are due 30 days after quarter-end for banks with total assets of USD 1.5 billion or more and 45 days for smaller banks. The FDIC publishes the finalized quarter in the BankFind API about 45 to 55 days after quarter-end (2026 Q3, reported 2026-09-30, appeared in the API index on 2026-11-19). The API serves the current revised RISVIEW panel, not archival initial-filing vintages.",
+      "publication_lag": {
+        "filing_deadline_days": 30,
+        "release_days_min": 45,
+        "release_days_max": 55,
+        "available_from_rule": "report_date + 55 calendar days",
+        "vintage_mode": "publication_lag_gated_revised_panel",
+        "vintage_note": "as_of enforces the +55 calendar day Call Report bulk publication lag (available_from = quarter_end + 55 days) over the FDIC revised RISVIEW panel captured on snapshot_captured_at; it does not reconstruct unrevised initial-filing vintages, so values may include FDIC corrections."
+      },
+      "unit": "percent",
+      "unit_conversion": "Percent of aggregate equity capital.",
+      "formula": "100 * sum((SCAA - SCAF) + (SCHA - SCHF)) / sum(EQ) over every insured institution reporting the fields",
+      "alignment": "report_date_with_available_from",
+      "universe": {
+        "id": "system",
+        "description": "Every FDIC-insured institution that filed a Call Report for the quarter.",
+        "min_total_assets_thousands_usd": 0,
+        "max_total_assets_thousands_usd": null,
+        "inclusion": "fdic_insured_institutions_reporting_in_the_quarter"
+      },
+      "computation": {
+        "method": "aggregate_unrealized",
+        "percentile": null,
+        "threshold_pct": null
+      },
+      "components": [
+        {
+          "sign": 1,
+          "source": {
+            "unit": "thousands_usd",
+            "frequency": "quarterly",
+            "release_timing": "Call Reports are due 30 days after quarter-end for banks with total assets of USD 1.5 billion or more and 45 days for smaller banks. The FDIC publishes the finalized quarter in the BankFind API about 45 to 55 days after quarter-end (2026 Q3, reported 2026-09-30, appeared in the API index on 2026-11-19). The API serves the current revised RISVIEW panel, not archival initial-filing vintages.",
+            "primary": {
+              "provider": "fdic_bankfind",
+              "dataset": "financials",
+              "fields": [
+                "EQ",
+                "SCAA",
+                "SCAF",
+                "SCHA",
+                "SCHF"
+              ],
+              "endpoint": "https://api.fdic.gov/banks/financials",
+              "reference": "https://api.fdic.gov/banks/docs/",
+              "rights": {
+                "holder": "Federal Deposit Insurance Corporation",
+                "label": "U.S. Government work, public domain (17 U.S.C. 105)",
+                "commercial_use": "permitted",
+                "conditions": "FDIC Call Report data are public domain. Credit the FDIC BankFind Suite when redistributing derived values. The endpoint is unauthenticated today; the FDIC has announced that a Data.gov API key may become required, which the client passes as api_key when FDIC_API_KEY is set.",
+                "terms": [
+                  "https://www.fdic.gov/about/privacy/policies/",
+                  "https://www.usa.gov/publicdomain/label/1.0/"
+                ]
+              }
+            },
+            "crosscheck": null
+          }
+        }
+      ],
+      "caveats": [
+        "Dollar-weighted; the largest banks dominate the sum."
+      ],
+      "pitfalls": [
+        "Point-in-time lag: REPDTE is the quarter-end report date, not the publication date. Call Reports are filed about 30 days after quarter-end and finalized in FDIC API releases about 45 to 55 days after quarter-end. Backtests keyed on the quarter-end REPDTE commit a 45-day look-ahead error; use available_from (REPDTE + 55 calendar days) as the earliest date an observation may enter a decision.",
+        "Revised panel, not archival vintages: the FDIC BankFind API serves the current revised RISVIEW panel (risview_index in the snapshot), so as_of gates the +55-day bulk publication lag but does not reproduce initial Call Report filings; values may include FDIC corrections and merger restatements.",
+        "Unit scaling: FDIC Call Report dollar fields are reported in thousands of dollars (ASSET = 1,000,000 means USD 1 billion) while FDIC ratio fields such as RBCRWAJ are in percent. Mixing the two shifts results by 1,000x.",
+        "Survivorship: the historical REPDTE cross-section keeps every institution that filed in that quarter, including banks that later failed or merged (ACTIVE = 0 today). Filtering ACTIVE:1 or joining only to the current institutions list drops those banks and understates stress; institution counts fall over time as mergers reduce the number of reporters.",
+        "Unreported Call Report items are unknown, never zero. A bank missing any field of a ratio is excluded from that ratio; excluded counts by cause are visible in the snapshot coverage block.",
+        "Row-level accounting guard: an institution-quarter that fails its balance-sheet, loan-category, deposit or securities identity, or that reports negative balances, non-positive assets or a stub capital denominator, is excluded from the affected indicators; the coverage block records excluded_failed_rows per quarter.",
+        "Merger accounting: prior quarters of an FDIC RISVIEW merger survivor are restated only when the combination is accounted for as a merger. The panel uses as-reported REPDTE rows, so quarter-to-quarter jumps can reflect large combinations rather than organic change."
+      ],
+      "revision": "Same FDIC vintage as the base indicator."
+    },
+    "regional": {
+      "name": "90th percentile unrealized securities loss to equity, regional banks",
+      "definition": "90th percentile of AFS plus HTM unrealized losses to equity across banks with total assets from USD 1 billion to under USD 100 billion.",
+      "frequency": "quarterly",
+      "release_timing": "Call Reports are due 30 days after quarter-end for banks with total assets of USD 1.5 billion or more and 45 days for smaller banks. The FDIC publishes the finalized quarter in the BankFind API about 45 to 55 days after quarter-end (2026 Q3, reported 2026-09-30, appeared in the API index on 2026-11-19). The API serves the current revised RISVIEW panel, not archival initial-filing vintages.",
+      "publication_lag": {
+        "filing_deadline_days": 30,
+        "release_days_min": 45,
+        "release_days_max": 55,
+        "available_from_rule": "report_date + 55 calendar days",
+        "vintage_mode": "publication_lag_gated_revised_panel",
+        "vintage_note": "as_of enforces the +55 calendar day Call Report bulk publication lag (available_from = quarter_end + 55 days) over the FDIC revised RISVIEW panel captured on snapshot_captured_at; it does not reconstruct unrevised initial-filing vintages, so values may include FDIC corrections."
+      },
+      "unit": "percent",
+      "unit_conversion": "Percent of equity capital.",
+      "formula": "percentile_90(100 * ((SCAA - SCAF) + (SCHA - SCHF)) / EQ) over banks with 1,000,000 <= ASSET < 100,000,000",
+      "alignment": "report_date_with_available_from",
+      "universe": {
+        "id": "regional",
+        "description": "FDIC-insured institutions with total assets from USD 1 billion to under USD 100 billion.",
+        "min_total_assets_thousands_usd": 1000000,
+        "max_total_assets_thousands_usd": 100000000,
+        "inclusion": "fdic_insured_institutions_reporting_in_the_quarter"
+      },
+      "computation": {
+        "method": "p90_unrealized",
+        "percentile": 0.9,
+        "threshold_pct": null
+      },
+      "components": [
+        {
+          "sign": 1,
+          "source": {
+            "unit": "thousands_usd",
+            "frequency": "quarterly",
+            "release_timing": "Call Reports are due 30 days after quarter-end for banks with total assets of USD 1.5 billion or more and 45 days for smaller banks. The FDIC publishes the finalized quarter in the BankFind API about 45 to 55 days after quarter-end (2026 Q3, reported 2026-09-30, appeared in the API index on 2026-11-19). The API serves the current revised RISVIEW panel, not archival initial-filing vintages.",
+            "primary": {
+              "provider": "fdic_bankfind",
+              "dataset": "financials",
+              "fields": [
+                "ASSET",
+                "EQ",
+                "SCAA",
+                "SCAF",
+                "SCHA",
+                "SCHF"
+              ],
+              "endpoint": "https://api.fdic.gov/banks/financials",
+              "reference": "https://api.fdic.gov/banks/docs/",
+              "rights": {
+                "holder": "Federal Deposit Insurance Corporation",
+                "label": "U.S. Government work, public domain (17 U.S.C. 105)",
+                "commercial_use": "permitted",
+                "conditions": "FDIC Call Report data are public domain. Credit the FDIC BankFind Suite when redistributing derived values. The endpoint is unauthenticated today; the FDIC has announced that a Data.gov API key may become required, which the client passes as api_key when FDIC_API_KEY is set.",
+                "terms": [
+                  "https://www.fdic.gov/about/privacy/policies/",
+                  "https://www.usa.gov/publicdomain/label/1.0/"
+                ]
+              }
+            },
+            "crosscheck": null
+          }
+        }
+      ],
+      "caveats": [
+        "Regional banks hold relatively more HTM securities."
+      ],
+      "pitfalls": [
+        "Point-in-time lag: REPDTE is the quarter-end report date, not the publication date. Call Reports are filed about 30 days after quarter-end and finalized in FDIC API releases about 45 to 55 days after quarter-end. Backtests keyed on the quarter-end REPDTE commit a 45-day look-ahead error; use available_from (REPDTE + 55 calendar days) as the earliest date an observation may enter a decision.",
+        "Revised panel, not archival vintages: the FDIC BankFind API serves the current revised RISVIEW panel (risview_index in the snapshot), so as_of gates the +55-day bulk publication lag but does not reproduce initial Call Report filings; values may include FDIC corrections and merger restatements.",
+        "Unit scaling: FDIC Call Report dollar fields are reported in thousands of dollars (ASSET = 1,000,000 means USD 1 billion) while FDIC ratio fields such as RBCRWAJ are in percent. Mixing the two shifts results by 1,000x.",
+        "Survivorship: the historical REPDTE cross-section keeps every institution that filed in that quarter, including banks that later failed or merged (ACTIVE = 0 today). Filtering ACTIVE:1 or joining only to the current institutions list drops those banks and understates stress; institution counts fall over time as mergers reduce the number of reporters.",
+        "Unreported Call Report items are unknown, never zero. A bank missing any field of a ratio is excluded from that ratio; excluded counts by cause are visible in the snapshot coverage block.",
+        "Row-level accounting guard: an institution-quarter that fails its balance-sheet, loan-category, deposit or securities identity, or that reports negative balances, non-positive assets or a stub capital denominator, is excluded from the affected indicators; the coverage block records excluded_failed_rows per quarter.",
+        "Merger accounting: prior quarters of an FDIC RISVIEW merger survivor are restated only when the combination is accounted for as a merger. The panel uses as-reported REPDTE rows, so quarter-to-quarter jumps can reflect large combinations rather than organic change."
+      ],
+      "revision": "Same FDIC vintage as the base indicator."
+    }
+  }
+}

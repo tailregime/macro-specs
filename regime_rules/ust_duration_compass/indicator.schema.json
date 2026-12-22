@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Treasury duration compass",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "frequency",
+    "unit",
+    "formula",
+    "gears",
+    "release_timing",
+    "pit_profile",
+    "sources"
+  ],
+  "properties": {
+    "id": {
+      "const": "ust_duration_compass"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "frequency": {
+      "const": "monthly"
+    },
+    "formula": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pit_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "revision_risk",
+        "typical_lag_days",
+        "revision_note"
+      ],
+      "properties": {
+        "revision_risk": {
+          "enum": [
+            "none",
+            "low",
+            "high"
+          ]
+        },
+        "typical_lag_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "revision_note": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      }
+    },
+    "unit": {
+      "const": "gear (1-5)"
+    },
+    "gears": {
+      "const": [
+        "<1Y Cash/T-Bills",
+        "1-3Y Short",
+        "3-5Y Belly",
+        "7-10Y Intermediate",
+        "10Y+ Long"
+      ]
+    },
+    "release_timing": {
+      "type": "string"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 13,
+      "uniqueItems": true
+    }
+  }
+}

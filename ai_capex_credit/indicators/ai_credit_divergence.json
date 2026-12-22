@@ -1,0 +1,43 @@
+{
+  "pit_profile": {
+    "revision_risk": "high",
+    "typical_lag_days": 0,
+    "revision_note": "Trade-day prints can be corrected across the full history. Capture the tape vintage separately."
+  },
+  "schema_version": 1,
+  "id": "ai_credit_divergence",
+  "name": "AI infrastructure credit divergence",
+  "universe": [
+    "ORCL",
+    "CRWV",
+    "MSFT",
+    "GOOGL",
+    "META",
+    "AMZN"
+  ],
+  "frequency": "trade_day",
+  "units": [
+    "basis_points"
+  ],
+  "formula": "Compare observed 5Y spreads. Compute Oracle and CoreWeave minus Microsoft and Alphabet on shared valid print dates. Convert ICE BofA IG, BBB, and HY daily OAS from percent to bp for internal reference.",
+  "alignment": "Exact observation date. Keep finite strictly positive CDS values. Do not forward-fill no-print days.",
+  "sources": [
+    {
+      "provider": "Open-Sourced Rates Observatory",
+      "endpoint": "https://irates.today/name/{slug}.csv",
+      "reference": "https://irates.today/about.html",
+      "reuse_notes": "Attribute the Open-Sourced Rates Observatory, irates.today, and the SEC security-based swap tape disseminated by DTCC. Its methodology allows use of derived series with attribution and does not redistribute trade-level records. Keep input CSVs local. Provider corrections can revise the full history."
+    },
+    {
+      "provider": "ICE Data Indices, LLC via FRED, Federal Reserve Bank of St. Louis",
+      "endpoint": "https://api.stlouisfed.org/fred/series/observations",
+      "reference": "https://fred.stlouisfed.org/legal/terms/",
+      "reuse_notes": "BAMLC0A0CM, BAMLC0A4CBBB, BAMLH0A0HYM2. Copyrighted, pre-approval required. Top Level Data are internal-use only. Prior written ICE Data permission is required for reproduction or furnishing to third parties. Exclude values and derived series from public artifacts and keep inputs local."
+    }
+  ],
+  "caveats": [
+    "Single-name equity-linked credit is SEC-regulated security-based swaps in this source. The publisher uses SEC tape data disseminated by DTCC.",
+    "Sparse medians or upfront-implied observations are not executable quotes. CSV print counts cover all tenors, and the source is revised.",
+    "Corporate OAS is a broad benchmark with different instrument basis and credit mix."
+  ]
+}

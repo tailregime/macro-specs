@@ -1,0 +1,91 @@
+{
+  "pit_profile": {
+    "revision_risk": "high",
+    "typical_lag_days": 25,
+    "revision_note": "Each release replaces the whole table since October 2009; earlier rows can be restated silently."
+  },
+  "schema_version": 1,
+  "id": "treasury_auction_foreign_share",
+  "name": "Foreign share of coupon auction allotments",
+  "definition": "Foreign and international allotment as a percent of total accepted amount across marketable coupon Treasury auctions, aggregated by issue month.",
+  "family": "treasury_auction",
+  "frequency": "monthly",
+  "release_timing": "Released twice monthly at 3:00 PM ET, around the 8th and the 22nd-25th of each month.",
+  "publication_lag": "Investor-class allotments for an issue dated D are published at the first twice-monthly release on or after roughly D+6 to D+21 days, never on the auction or issue date. The monthly aggregate is dated at month-end and carries available_at = month-end + 25 days, a conservative bound for the following month's second release; filter history with as_of so a backtest as of 2026-11-30 never reads November shares.",
+  "pitfalls": [
+    "Look-ahead bias: the allotment file is released twice monthly (around the 8th and the 22nd-25th) after the issue date. Backtests that key on auction_date or issue_date without the release lag use data that did not exist at the decision time.",
+    "Shares are a percent of Total issue, the auction's total accepted amount (competitive plus non-competitive tenders). Total issue includes the SOMA bids tendered inside the auction, shown in the '(SOMA) Federal Reserve banks' class, so the eight classes sum to exactly 100 percent. The post-auction SOMA add-on reported by Fiscal Data (soma_accepted) is excluded from every class and from the total.",
+    "Fiscal Data total_accepted (auction total, soma_included=No) must equal this denominator for every shared issue within max(USD 5 million, 0.5 percent of the Fiscal Data total); the refresh fails loudly on any larger difference instead of silently trusting either publisher.",
+    "The eight class columns sum exactly to the total issue amount in the published workbook; the refresh asserts this cross-foot to within USD 500,000 and refuses to publish if it fails."
+  ],
+  "unit": "percent",
+  "unit_conversion": "USD billions cancelled; the ratio is multiplied by 100 for percent.",
+  "formula": "sum(Foreign and international) / sum(Total issue) * 100",
+  "alignment": "issue_month",
+  "components": [
+    {
+      "sign": 1,
+      "source": {
+        "unit": "usd_billion",
+        "frequency": "monthly",
+        "release_timing": "Released twice monthly at 3:00 PM ET, around the 8th and the 22nd-25th of each month.",
+        "primary": {
+          "provider": "treasury_investor_class",
+          "series_id": "Foreign and international",
+          "endpoint": "https://home.treasury.gov/data/investor-class-auction-allotments",
+          "reference": "https://home.treasury.gov/data/investor-class-auction-allotments",
+          "rights": {
+            "holder": "U.S. Department of the Treasury",
+            "label": "U.S. Government work, public domain in the United States (17 U.S.C. 105)",
+            "commercial_use": "conditional",
+            "conditions": "Credit the U.S. Department of the Treasury. U.S. Government works are not subject to copyright in the United States; apply Fiscal Data usage policies.",
+            "terms": [
+              "https://fiscaldata.treasury.gov/usage-policies/",
+              "https://www.law.cornell.edu/uscode/text/17/105"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "denominator": {
+    "unit": "usd_billion",
+    "frequency": "monthly",
+    "release_timing": "Released twice monthly at 3:00 PM ET, around the 8th and the 22nd-25th of each month.",
+    "primary": {
+      "provider": "treasury_investor_class",
+      "series_id": "Total issue",
+      "endpoint": "https://home.treasury.gov/data/investor-class-auction-allotments",
+      "reference": "https://home.treasury.gov/data/investor-class-auction-allotments",
+      "rights": {
+        "holder": "U.S. Department of the Treasury",
+        "label": "U.S. Government work, public domain in the United States (17 U.S.C. 105)",
+        "commercial_use": "conditional",
+        "conditions": "Credit the U.S. Department of the Treasury. U.S. Government works are not subject to copyright in the United States; apply Fiscal Data usage policies.",
+        "terms": [
+          "https://fiscaldata.treasury.gov/usage-policies/",
+          "https://www.law.cornell.edu/uscode/text/17/105"
+        ]
+      }
+    }
+  },
+  "caveats": "Covers marketable coupon securities (notes, bonds, TIPS and FRNs) from October 2009; bills are published in a separate table. Reopenings appear as separate rows keyed by CUSIP and issue date.",
+  "revision": "Each release replaces the whole table since October 2009; earlier rows can be restated silently.",
+  "display_hint": {
+    "chart_type": "line",
+    "unit_display": {
+      "symbol": "%",
+      "decimals": 1
+    },
+    "suggested_y_axis": {
+      "scale": "linear",
+      "zero_baseline": false,
+      "axis_group": "auction_percent"
+    },
+    "overlay_compatible_with": [],
+    "allow_dual_axis": false,
+    "reference_lines": [],
+    "polarity": "higher_looser",
+    "compare_hint": "Read with Treasury International Capital flows; the auction share captures foreign bidding at auction only, not secondary-market purchases."
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "private_credit_bdc_fv_to_cost",
+  "name": "BDC portfolio fair value to amortized cost ratio",
+  "universe": [
+    "ARCC",
+    "OBDC",
+    "BXSL",
+    "FSK",
+    "GBDC",
+    "MAIN",
+    "HTGC",
+    "PSEC"
+  ],
+  "frequency": "fiscal_quarter",
+  "units": [
+    "percent"
+  ],
+  "formula": "Per issuer: 100 * InvestmentOwnedAtFairValue / InvestmentOwnedAtCost at the fiscal period end. Aggregate: 100 * sum of fair value / sum of cost across issuers with both legs in the calendar quarter. Equal-weight dispersion: population standard deviation of issuer ratios. Below 100% signals broad private-credit loan markdowns before defaults surface; MAIN sits structurally above 100% because of equity appreciation in its venture portfolio.",
+  "alignment": "Issuer fiscal quarter ends are assigned to the calendar quarter containing them (PSEC June and GBDC September year-ends included). Each issuer value is frozen at the earliest 10-Q or 10-K accession that reports it; an as_of query uses the constituents filed by that date (at least four), and the aggregate reports n_issuers, complete_basket and the latest constituent filing date.",
+  "publication_lag": "BDC 10-Q and 10-K filings arrive after the fiscal period end; measured on this basket through 2026-09-30, 10-Qs are filed 24-43 days after quarter end (median 37) and 10-Ks 35-70 days (median 52), against regulatory deadlines of 40 and 60 days for large accelerated filers and 90 days otherwise. Fiscal year-ends are staggered: PSEC June 30, GBDC September 30, and ARCC, OBDC, BXSL, FSK, MAIN and HTGC December 31. A September 30 markdown is therefore unknown until the November 10-Q and a GBDC September quarter is unknown until its November 10-K. Point-in-time series must filter on the SEC filed date, never the period end.",
+  "pitfalls": [
+    "Leakage: joining on the period end date shows a Q3 markdown on September 30 although it was filed in November; always gate on filed.",
+    "XBRL coverage: InvestmentOwnedAtCost and InvestmentOwnedAtFairValue begin with FY2021 filings (GBDC September 2021, most others December 2021, PSEC June 2022); 2019-2021 values are absent from SEC Company Facts and must not be interpolated.",
+    "InvestmentOwnedUnrecognizedUnrealizedAppreciation is not reported by the basket; the TaxBasisOfInvestments unrealized tags are audited on one cost basis at a time: when their cost equals GAAP cost, cost + |appreciation| - |depreciation| must equal fair value and the net figure must agree (otherwise the record fails and is rejected); on a different cost basis the footnote is only checked for internal consistency and never compared with GAAP cost or fair value.",
+    "Cost basis differs across issuers: FSK includes restricted investments in InvestmentOwnedAtCost, and MAIN's cost includes lower-middle-market equity carried above cost.",
+    "Amended filings are preferred only when they were filed on or before the as-of date; the original accession is used for the period's own facts."
+  ],
+  "tag_dictionary": "tag_dictionary.json",
+  "components": [
+    {
+      "role": "numerator",
+      "concept": "investment_fair_value",
+      "unit": "USD",
+      "endpoint": "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json",
+      "description": "InvestmentOwnedAtFairValue, total portfolio at fair value at the fiscal period end."
+    },
+    {
+      "role": "denominator",
+      "concept": "investment_cost",
+      "unit": "USD",
+      "endpoint": "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json",
+      "description": "InvestmentOwnedAtCost, total portfolio at amortized cost at the same period end."
+    },
+    {
+      "role": "guard",
+      "concept": "unrealized_appreciation_gross",
+      "unit": "USD",
+      "endpoint": "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json",
+      "description": "Schedule cross-foot leg: cost plus appreciation less depreciation must equal fair value when comparable."
+    },
+    {
+      "role": "guard",
+      "concept": "unrealized_depreciation_gross",
+      "unit": "USD",
+      "endpoint": "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json",
+      "description": "Schedule cross-foot leg, reported as a positive magnitude."
+    }
+  ],
+  "sources": [
+    {
+      "provider": "SEC EDGAR US GAAP Company Facts",
+      "endpoint": "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json",
+      "reference": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+      "reuse_notes": "Public filing facts and derived ratios. Use a descriptive User-Agent, stay at or below 5 requests per second, and keep raw payloads local."
+    }
+  ],
+  "caveats": [
+    "Fair value is a Level 3 manager mark; the ratio is a consensus of issuer valuation models, not a traded price.",
+    "The aggregate weights ARCC at roughly a quarter of the basket; read the equal-weight mean and dispersion alongside it."
+  ]
+}

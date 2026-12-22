@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "orcl_tail_skew",
+  "name": "ORCL June 2027 equity-option tail skew",
+  "universe": [
+    "ORCL"
+  ],
+  "frequency": "quote_snapshot",
+  "units": [
+    "volatility_percentage_points"
+  ],
+  "formula": "Solve European-equivalent Black-Scholes IV from positive bid/ask midpoints using contemporaneous spot, continuous risk-free rate, dividend yield, and ACT/365. Put 80% IV minus call 120% IV. Put 65% and 50% IV minus ATM put IV.",
+  "alignment": "Use the New York observation date for the cutoff and time to expiry. Use one June 2027 expiry nearest June 18 with valid IV. Interpolate within option side only when bracketing strikes are at most 10 moneyness points apart. Do not extrapolate.",
+  "sources": [
+    {
+      "provider": "Nasdaq.com",
+      "endpoint": "https://api.nasdaq.com/api/quote/ORCL/option-chain?assetclass=stocks&limit=300&fromdate=2027-05-01&todate=2027-08-31&callput=callput&money=all&type=all",
+      "reference": "https://www.nasdaq.com/legal",
+      "reuse_notes": "Public endpoint visibility does not authorize automated extraction, research software use, or redistribution. Load only an authorized local snapshot and keep the chain and resulting smile internal unless explicitly licensed."
+    }
+  ],
+  "caveats": [
+    "Require an authorized snapshot and timestamped same-session assumptions.",
+    "American equity options, discrete dividends and thin strikes limit the interpretation as European-equivalent IV. Skew is not a default probability."
+  ]
+}

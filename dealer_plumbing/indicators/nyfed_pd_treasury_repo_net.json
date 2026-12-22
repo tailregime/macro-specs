@@ -1,0 +1,122 @@
+{
+  "pit_profile": {
+    "revision_risk": "high",
+    "typical_lag_days": 8,
+    "revision_note": "Publisher corrections may revise historical weeks. Uses the latest available vintage."
+  },
+  "schema_version": 1,
+  "id": "nyfed_pd_treasury_repo_net",
+  "name": "Primary dealer net Treasury repo financing",
+  "definition": "Primary dealer repurchase agreements in U.S. Treasury securities (excluding TIPS) minus reverse repurchase agreements, in USD billions. Positive values mean dealers finance net long inventory with borrowed cash.",
+  "family": "nyfed_primary_dealer",
+  "frequency": "weekly",
+  "release_timing": "Weekly survey as of Wednesday; released the following Thursday 4:15 PM ET (+8 days).",
+  "publication_lag": "The Wednesday as-of value is published the following week's Thursday at 4:15 PM ET (as-of date + 8 days). Snapshots record that release date as available_at and never serve a week before it is public.",
+  "pitfalls": [
+    "Never align the Wednesday as-of date with same-day market data; the survey is published the following week's Thursday at 4:15 PM ET (+8 days), so shift every observation to that release (or the next trading session) in point-in-time tests and use available_at.",
+    "Values are in millions of USD as published; divide by 1,000 for billions. The New York Fed does not audit the voluntarily reported dealer surveys.",
+    "Repurchase agreements are dealer cash borrowing against collateral; reverse repurchase agreements are dealer cash lending against collateral. The net (repo minus reverse repo) is a leverage measure, not a rate.",
+    "FR 2004C aggregates tri-party and bilaterally cleared repo; GCF and other financing activity are reported separately.",
+    "The publisher marks some weekly repo or reverse repo cells '*' (not available). The net needs both legs, so those weeks are omitted from the history rather than zero-filled or interpolated."
+  ],
+  "unit": "usd_billion",
+  "unit_conversion": "USD millions / 1,000.",
+  "formula": "PDSORA-UTSETTOT / 1000 - PDSIRRA-UTSETTOT / 1000",
+  "alignment": "wednesday_asof",
+  "components": [
+    {
+      "sign": 1,
+      "source": {
+        "unit": "usd_million",
+        "frequency": "weekly",
+        "release_timing": "Weekly survey as of Wednesday, published Thursday at 4:15 PM ET.",
+        "primary": {
+          "provider": "nyfed_pd",
+          "series_id": "PDSORA-UTSETTOT",
+          "endpoint": "https://markets.newyorkfed.org/api/pd/",
+          "reference": "https://www.newyorkfed.org/markets/primary-dealer-statistics",
+          "rights": {
+            "holder": "Federal Reserve Bank of New York",
+            "label": "New York Fed website and Markets Data API terms",
+            "commercial_use": "conditional",
+            "conditions": "Credit the New York Fed and apply its data reuse terms; reference rates have additional benchmark terms.",
+            "terms": [
+              "https://www.newyorkfed.org/privacy/termsofuse.html"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "sign": -1,
+      "source": {
+        "unit": "usd_million",
+        "frequency": "weekly",
+        "release_timing": "Weekly survey as of Wednesday, published Thursday at 4:15 PM ET.",
+        "primary": {
+          "provider": "nyfed_pd",
+          "series_id": "PDSIRRA-UTSETTOT",
+          "endpoint": "https://markets.newyorkfed.org/api/pd/",
+          "reference": "https://www.newyorkfed.org/markets/primary-dealer-statistics",
+          "rights": {
+            "holder": "Federal Reserve Bank of New York",
+            "label": "New York Fed website and Markets Data API terms",
+            "commercial_use": "conditional",
+            "conditions": "Credit the New York Fed and apply its data reuse terms; reference rates have additional benchmark terms.",
+            "terms": [
+              "https://www.newyorkfed.org/privacy/termsofuse.html"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "series_breaks": [
+    {
+      "name": "SBN2013",
+      "starts": "2013-04-01",
+      "note": "Revised FR 2004A/B/C forms from April 2013; older breaks use a different key taxonomy and are out of scope."
+    },
+    {
+      "name": "SBN2015",
+      "starts": "2015-01-01",
+      "note": "Form break in January 2015 adds the floating-rate-note (FRN) outright position bucket."
+    },
+    {
+      "name": "SBN2022",
+      "starts": "2022-01-05",
+      "note": "Form break in January 2022 splits coupons due over 11 years into 11-21 years and over 21 years buckets."
+    },
+    {
+      "name": "SBN2024",
+      "starts": "2024-07-03",
+      "note": "Form break in July 2024; key IDs used here are unchanged but bucket coverage is validated by cross-foot."
+    }
+  ],
+  "caveats": "History starts with the April 2013 form break (SBN2013) because earlier series breaks use a different key taxonomy. Level changes at form breaks can reflect reporting changes, not behaviour.",
+  "revision": "Publisher corrections may revise historical weeks. Uses the latest available vintage.",
+  "display_hint": {
+    "chart_type": "area",
+    "unit_display": {
+      "symbol": "$B",
+      "decimals": 1
+    },
+    "suggested_y_axis": {
+      "scale": "linear",
+      "zero_baseline": true,
+      "axis_group": "dealer_position_usd_b"
+    },
+    "overlay_compatible_with": [
+      "nyfed_pd_net_treasury_coupons"
+    ],
+    "allow_dual_axis": false,
+    "reference_lines": [
+      {
+        "value": 0,
+        "label": "Zero"
+      }
+    ],
+    "polarity": "neutral",
+    "compare_hint": "Rising net repo alongside rising net coupon positions flags leveraged inventory accumulation."
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI CapEx & Credit indicator",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "name",
+    "universe",
+    "frequency",
+    "units",
+    "formula",
+    "alignment",
+    "sources",
+    "caveats"
+  ],
+  "properties": {
+    "pit_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "revision_risk",
+        "typical_lag_days",
+        "revision_note"
+      ],
+      "properties": {
+        "revision_risk": {
+          "enum": [
+            "none",
+            "low",
+            "high"
+          ]
+        },
+        "typical_lag_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "revision_note": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      }
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]+$"
+    },
+    "name": {
+      "$ref": "#/$defs/text"
+    },
+    "universe": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Z]{1,6}$"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "frequency": {
+      "enum": [
+        "fiscal_quarter",
+        "trade_day",
+        "quote_snapshot"
+      ]
+    },
+    "units": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "USD",
+          "percent",
+          "basis_points",
+          "volatility_percentage_points",
+          "percentage_points",
+          "months"
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "formula": {
+      "$ref": "#/$defs/text"
+    },
+    "alignment": {
+      "$ref": "#/$defs/text"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/source"
+      }
+    },
+    "caveats": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "endpoint",
+        "reference",
+        "reuse_notes"
+      ],
+      "properties": {
+        "provider": {
+          "$ref": "#/$defs/text"
+        },
+        "endpoint": {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$"
+        },
+        "reference": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://"
+        },
+        "reuse_notes": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    }
+  }
+}

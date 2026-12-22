@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "id": "treasury_auction_bid_to_cover",
+  "name": "Coupon auction bid-to-cover ratio",
+  "definition": "Aggregate demand for marketable coupon Treasury auctions: total tendered divided by total accepted, summed across issues by issue month.",
+  "family": "treasury_auction",
+  "frequency": "monthly",
+  "release_timing": "Auction results are final at approximately 1:15 PM ET on the auction date, ahead of the issue date; the monthly aggregate is dated at month-end by issue date.",
+  "publication_lag": "The month-end aggregate is complete only after the final coupon issue of the month has settled, so treat it as available from the last issue date of the month, not from the first auction.",
+  "pitfalls": [
+    "The published per-auction bid_to_cover_ratio uses competitive tenders only; this aggregate uses total tendered divided by total accepted, so it reads slightly below the published ratio.",
+    "SOMA add-ons (soma_accepted) are excluded from total_accepted; adding them would understate demand. Issues with null results are skipped rather than treated as zero."
+  ],
+  "unit": "ratio",
+  "unit_conversion": "USD amounts cancelled; the ratio is unitless (x).",
+  "formula": "sum(total_tendered) / sum(total_accepted)",
+  "alignment": "issue_month",
+  "components": [
+    {
+      "sign": 1,
+      "source": {
+        "unit": "usd",
+        "frequency": "monthly",
+        "release_timing": "Auction results are final at approximately 1:15 PM ET on the auction date, ahead of the issue date; the monthly aggregate is dated at month-end by issue date.",
+        "primary": {
+          "provider": "treasury_auctions",
+          "series_id": "total_tendered",
+          "endpoint": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query",
+          "reference": "https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/",
+          "rights": {
+            "holder": "U.S. Department of the Treasury",
+            "label": "U.S. Government work, public domain in the United States (17 U.S.C. 105)",
+            "commercial_use": "conditional",
+            "conditions": "Credit the U.S. Department of the Treasury. U.S. Government works are not subject to copyright in the United States; apply Fiscal Data usage policies.",
+            "terms": [
+              "https://fiscaldata.treasury.gov/usage-policies/",
+              "https://www.law.cornell.edu/uscode/text/17/105"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "denominator": {
+    "unit": "usd",
+    "frequency": "monthly",
+    "release_timing": "Auction results are final at approximately 1:15 PM ET on the auction date, ahead of the issue date; the monthly aggregate is dated at month-end by issue date.",
+    "primary": {
+      "provider": "treasury_auctions",
+      "series_id": "total_accepted",
+      "endpoint": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/auctions_query",
+      "reference": "https://fiscaldata.treasury.gov/datasets/treasury-securities-auctions-data/",
+      "rights": {
+        "holder": "U.S. Department of the Treasury",
+        "label": "U.S. Government work, public domain in the United States (17 U.S.C. 105)",
+        "commercial_use": "conditional",
+        "conditions": "Credit the U.S. Department of the Treasury. U.S. Government works are not subject to copyright in the United States; apply Fiscal Data usage policies.",
+        "terms": [
+          "https://fiscaldata.treasury.gov/usage-policies/",
+          "https://www.law.cornell.edu/uscode/text/17/105"
+        ]
+      }
+    }
+  },
+  "caveats": "Covers notes, bonds, TIPS and FRNs (security_type Note and Bond). Issues without final results in Fiscal Data are skipped.",
+  "revision": "Auction results are final at publication; later Fiscal Data corrections would flow through the aggregate.",
+  "display_hint": {
+    "chart_type": "line",
+    "unit_display": {
+      "symbol": "x",
+      "decimals": 2
+    },
+    "suggested_y_axis": {
+      "scale": "linear",
+      "zero_baseline": false,
+      "axis_group": "auction_ratio"
+    },
+    "overlay_compatible_with": [],
+    "allow_dual_axis": false,
+    "reference_lines": [],
+    "polarity": "higher_looser",
+    "compare_hint": "Compare with treasury_auction_dealer_share: weak coverage with a high dealer share marks indigestion."
+  }
+}

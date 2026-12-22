@@ -19,6 +19,32 @@
   ],
   "additionalProperties": false,
   "properties": {
+    "pit_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "revision_risk",
+        "typical_lag_days",
+        "revision_note"
+      ],
+      "properties": {
+        "revision_risk": {
+          "enum": [
+            "none",
+            "low",
+            "high"
+          ]
+        },
+        "typical_lag_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "revision_note": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      }
+    },
     "schema_version": {
       "const": 2
     },

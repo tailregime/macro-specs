@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "id": "hyperscaler_fcf",
+  "name": "Hyperscaler free cash flow and CapEx intensity",
+  "universe": [
+    "MSFT",
+    "GOOGL",
+    "META",
+    "AMZN",
+    "ORCL"
+  ],
+  "frequency": "fiscal_quarter",
+  "units": [
+    "USD",
+    "percent"
+  ],
+  "formula": "Quarterly OCF and cash PP&E purchases are current YTD minus previous same-year YTD. Q4 uses FY minus Q3 YTD. FCF = OCF - CapEx. Intensity = 100 * CapEx / OCF for positive OCF.",
+  "alignment": "Freeze each original quarter at the 10-Q or 10-K filed date. Group fiscal ends by calendar quarter. Use sum of constituent FCF and a ratio of sums for a complete cohort.",
+  "sources": [
+    {
+      "provider": "SEC EDGAR US GAAP Company Facts",
+      "endpoint": "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json",
+      "reference": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+      "reuse_notes": "Public filing facts and derived calculations. Use descriptive identification and respect SEC fair-access limits."
+    }
+  ],
+  "caveats": [
+    "Cash CapEx excludes noncash finance-lease additions and may differ from company-defined FCF.",
+    "Do not sum cumulative 10-Q cash flows. A missing fiscal leg leaves a gap."
+  ]
+}

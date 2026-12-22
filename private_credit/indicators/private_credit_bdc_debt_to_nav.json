@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "id": "private_credit_bdc_debt_to_nav",
+  "name": "BDC balance-sheet leverage: total debt to net assets",
+  "universe": [
+    "ARCC",
+    "OBDC",
+    "BXSL",
+    "FSK",
+    "GBDC",
+    "MAIN",
+    "HTGC",
+    "PSEC"
+  ],
+  "frequency": "fiscal_quarter",
+  "units": [
+    "percent"
+  ],
+  "formula": "Per issuer: 100 * total borrowings at carrying amount / total net assets, where debt is DebtInstrumentCarryingAmount (LongTermDebt as fallback) and net assets is StockholdersEquity, or AssetsNet when that is the only net-assets tag, normalized to its magnitude only when it is a credit balance that reconciles with assets minus liabilities. StockholdersEquity is read as signed; a negative value is insolvency, fails the balance-sheet guard and withholds the ratio. Aggregate: 100 * sum of debt / sum of net assets. Equal-weight dispersion: population standard deviation of issuer ratios; the median issuer ratio is reported in the snapshot summary.",
+  "alignment": "Instant balance-sheet facts at the fiscal period end, frozen at the original 10-Q or 10-K accession and assigned to the calendar quarter containing the period end. The aggregate is available on the latest constituent filing date.",
+  "publication_lag": "Each issuer quarter enters the basket from the earliest filing that reports it, so an as_of query uses the constituents that had filed by that date once at least four are present. Balance sheets are filed with the 10-Q or 10-K: 10-Qs 24-43 days after the fiscal quarter end (median 37) and 10-Ks 35-70 days (median 52) on this basket, against regulatory deadlines of 40 and 60 days (90 for smaller filers). PSEC (June 30 year-end) and GBDC (September 30 year-end) report on staggered fiscal calendars, so calendar quarters complete only after the last November or February filing. Point-in-time series must filter on filed.",
+  "pitfalls": [
+    "FSK and PSEC present redeemable preferred stock in temporary equity outside net assets; the balance-sheet guard checks Assets = Liabilities + Temporary Equity + Net Assets and must include that leg.",
+    "DebtInstrumentCarryingAmount exceeds LongTermDebt by unamortized issuance costs and current portions; pick one and keep it consistent.",
+    "Regulatory asset coverage uses fair value of total assets over senior securities and is not the same as this book leverage ratio.",
+    "A September 30 leverage value is unknown until the November 10-Q; joining on period end instead of the SEC filed date leaks the quarter."
+  ],
+  "tag_dictionary": "tag_dictionary.json",
+  "components": [
+    {
+      "role": "numerator",
+      "concept": "debt_carrying",
+      "unit": "USD",
+      "endpoint": "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json",
+      "description": "DebtInstrumentCarryingAmount, all borrowings outstanding; LongTermDebt is the fallback concept."
+    },
+    {
+      "role": "denominator",
+      "concept": "net_assets",
+      "unit": "USD",
+      "endpoint": "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json",
+      "description": "StockholdersEquity, or the magnitude of AssetsNet when that is the only net-assets tag."
+    },
+    {
+      "role": "guard",
+      "concept": "total_assets",
+      "unit": "USD",
+      "endpoint": "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json",
+      "description": "Balance-sheet identity leg: assets equal liabilities plus temporary equity plus net assets."
+    },
+    {
+      "role": "guard",
+      "concept": "total_liabilities",
+      "unit": "USD",
+      "endpoint": "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json",
+      "description": "Balance-sheet identity leg."
+    },
+    {
+      "role": "guard",
+      "concept": "temporary_equity",
+      "unit": "USD",
+      "endpoint": "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json",
+      "description": "Redeemable preferred stock presented outside permanent equity (FSK, PSEC)."
+    }
+  ],
+  "sources": [
+    {
+      "provider": "SEC EDGAR US GAAP Company Facts",
+      "endpoint": "https://data.sec.gov/api/xbrl/companyfacts/CIK{cik}.json",
+      "reference": "https://www.sec.gov/search-filings/edgar-application-programming-interfaces",
+      "reuse_notes": "Public filing facts and derived ratios. Use a descriptive User-Agent, stay at or below 5 requests per second, and keep raw payloads local."
+    }
+  ],
+  "caveats": [
+    "Net assets reflect fair value; a markdown wave raises the ratio mechanically.",
+    "Uncommitted credit facility capacity is excluded; committed-but-undrawn amounts are not debt."
+  ]
+}

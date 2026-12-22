@@ -1,0 +1,696 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TailRegime US banking stress indicator v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "name",
+    "definition",
+    "frequency",
+    "release_timing",
+    "publication_lag",
+    "unit",
+    "unit_conversion",
+    "formula",
+    "alignment",
+    "universe",
+    "components",
+    "caveats",
+    "pitfalls",
+    "revision"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "pit_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "revision_risk",
+        "typical_lag_days",
+        "revision_note"
+      ],
+      "properties": {
+        "revision_risk": {
+          "enum": [
+            "none",
+            "low",
+            "high"
+          ]
+        },
+        "typical_lag_days": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "revision_note": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      }
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "name": {
+      "$ref": "#/$defs/text"
+    },
+    "definition": {
+      "$ref": "#/$defs/text"
+    },
+    "frequency": {
+      "const": "quarterly"
+    },
+    "release_timing": {
+      "$ref": "#/$defs/text"
+    },
+    "publication_lag": {
+      "$ref": "#/$defs/publication_lag"
+    },
+    "unit": {
+      "enum": [
+        "percent",
+        "count"
+      ]
+    },
+    "unit_conversion": {
+      "$ref": "#/$defs/text"
+    },
+    "formula": {
+      "$ref": "#/$defs/text"
+    },
+    "alignment": {
+      "const": "report_date_with_available_from"
+    },
+    "universe": {
+      "$ref": "#/$defs/universe"
+    },
+    "computation": {
+      "$ref": "#/$defs/computation"
+    },
+    "capital_denominator": {
+      "$ref": "#/$defs/capital_denominator"
+    },
+    "components": {
+      "$ref": "#/$defs/components"
+    },
+    "caveats": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "pitfalls": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/text"
+      }
+    },
+    "revision": {
+      "$ref": "#/$defs/text"
+    },
+    "display_hint": {
+      "$ref": "#/$defs/display_hint"
+    },
+    "variants": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]*$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/variant"
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "field_name": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]*$"
+    },
+    "publication_lag": {
+      "type": "object",
+      "required": [
+        "filing_deadline_days",
+        "release_days_min",
+        "release_days_max",
+        "available_from_rule",
+        "vintage_mode",
+        "vintage_note"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "filing_deadline_days": {
+          "const": 30
+        },
+        "release_days_min": {
+          "const": 45
+        },
+        "release_days_max": {
+          "const": 55
+        },
+        "available_from_rule": {
+          "const": "report_date + 55 calendar days"
+        },
+        "vintage_mode": {
+          "const": "publication_lag_gated_revised_panel"
+        },
+        "vintage_note": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "universe": {
+      "type": "object",
+      "required": [
+        "id",
+        "description",
+        "min_total_assets_thousands_usd",
+        "max_total_assets_thousands_usd",
+        "inclusion"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "enum": [
+            "system",
+            "regional",
+            "large"
+          ]
+        },
+        "description": {
+          "$ref": "#/$defs/text"
+        },
+        "min_total_assets_thousands_usd": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max_total_assets_thousands_usd": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "inclusion": {
+          "const": "fdic_insured_institutions_reporting_in_the_quarter"
+        }
+      }
+    },
+    "computation": {
+      "type": "object",
+      "required": [
+        "method",
+        "percentile",
+        "threshold_pct"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "method": {
+          "enum": [
+            "breach_share_count",
+            "breach_share_asset_weighted",
+            "breach_share_equity_basis",
+            "breach_count",
+            "p90",
+            "median",
+            "aggregate_noncurrent",
+            "bank_p90_noncurrent",
+            "p90_unrealized",
+            "aggregate_unrealized",
+            "aggregate_brokered",
+            "bank_p90_brokered"
+          ]
+        },
+        "percentile": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1
+        },
+        "threshold_pct": {
+          "type": [
+            "number",
+            "null"
+          ]
+        }
+      }
+    },
+    "display_hint": {
+      "type": "object",
+      "required": [
+        "chart_type",
+        "unit_display",
+        "suggested_y_axis",
+        "overlay_compatible_with",
+        "allow_dual_axis",
+        "polarity",
+        "compare_hint"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "chart_type": {
+          "enum": [
+            "line",
+            "area",
+            "step",
+            "bar"
+          ]
+        },
+        "unit_display": {
+          "type": "object",
+          "required": [
+            "symbol",
+            "decimals"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "symbol": {
+              "enum": [
+                "%",
+                "banks"
+              ]
+            },
+            "decimals": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4
+            }
+          }
+        },
+        "suggested_y_axis": {
+          "type": "object",
+          "required": [
+            "scale",
+            "zero_baseline",
+            "axis_group"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "scale": {
+              "enum": [
+                "linear",
+                "log"
+              ]
+            },
+            "zero_baseline": {
+              "type": "boolean"
+            },
+            "axis_group": {
+              "enum": [
+                "ratio_pct",
+                "count"
+              ]
+            }
+          }
+        },
+        "overlay_compatible_with": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "uniqueItems": true
+        },
+        "allow_dual_axis": {
+          "type": "boolean"
+        },
+        "reference_lines": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "required": [
+              "value",
+              "label"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "value": {
+                "type": "number"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "polarity": {
+          "enum": [
+            "higher_riskier",
+            "neutral"
+          ]
+        },
+        "compare_hint": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "capital_denominator": {
+      "type": "object",
+      "required": [
+        "primary",
+        "cblr_fallback",
+        "cblr_effective_repdte",
+        "min_capital_thousands_usd",
+        "min_capital_to_assets"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "primary": {
+          "const": "RBC"
+        },
+        "cblr_fallback": {
+          "const": "RBCT1J + max(LNATRES, 0)"
+        },
+        "cblr_effective_repdte": {
+          "const": "20200331"
+        },
+        "min_capital_thousands_usd": {
+          "const": 100
+        },
+        "min_capital_to_assets": {
+          "const": 0.005
+        }
+      }
+    },
+    "variant": {
+      "type": "object",
+      "required": [
+        "name",
+        "definition",
+        "frequency",
+        "release_timing",
+        "publication_lag",
+        "unit",
+        "unit_conversion",
+        "formula",
+        "alignment",
+        "universe",
+        "computation",
+        "components",
+        "caveats",
+        "pitfalls",
+        "revision"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "definition": {
+          "$ref": "#/$defs/text"
+        },
+        "frequency": {
+          "const": "quarterly"
+        },
+        "release_timing": {
+          "$ref": "#/$defs/text"
+        },
+        "publication_lag": {
+          "$ref": "#/$defs/publication_lag"
+        },
+        "unit": {
+          "enum": [
+            "percent",
+            "count"
+          ]
+        },
+        "unit_conversion": {
+          "$ref": "#/$defs/text"
+        },
+        "formula": {
+          "$ref": "#/$defs/text"
+        },
+        "alignment": {
+          "const": "report_date_with_available_from"
+        },
+        "universe": {
+          "$ref": "#/$defs/universe"
+        },
+        "computation": {
+          "$ref": "#/$defs/computation"
+        },
+        "capital_denominator": {
+          "$ref": "#/$defs/capital_denominator"
+        },
+        "components": {
+          "$ref": "#/$defs/components"
+        },
+        "caveats": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "pitfalls": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "revision": {
+          "$ref": "#/$defs/text"
+        },
+        "display_hint": {
+          "$ref": "#/$defs/display_hint"
+        }
+      }
+    },
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": [
+          "sign",
+          "source"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "sign": {
+            "enum": [
+              1,
+              -1
+            ]
+          },
+          "source": {
+            "type": "object",
+            "required": [
+              "unit",
+              "frequency",
+              "release_timing",
+              "primary",
+              "crosscheck"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "unit": {
+                "enum": [
+                  "thousands_usd",
+                  "count",
+                  "percent"
+                ]
+              },
+              "frequency": {
+                "const": "quarterly"
+              },
+              "release_timing": {
+                "$ref": "#/$defs/text"
+              },
+              "primary": {
+                "type": "object",
+                "required": [
+                  "provider",
+                  "dataset",
+                  "endpoint",
+                  "reference",
+                  "rights"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "provider": {
+                    "const": "fdic_bankfind"
+                  },
+                  "dataset": {
+                    "const": "financials"
+                  },
+                  "fields": {
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": {
+                      "$ref": "#/$defs/field_name"
+                    }
+                  },
+                  "endpoint": {
+                    "const": "https://api.fdic.gov/banks/financials"
+                  },
+                  "reference": {
+                    "type": "string",
+                    "format": "uri",
+                    "pattern": "^https://"
+                  },
+                  "rights": {
+                    "type": "object",
+                    "required": [
+                      "holder",
+                      "label",
+                      "commercial_use",
+                      "conditions",
+                      "terms"
+                    ],
+                    "additionalProperties": false,
+                    "properties": {
+                      "holder": {
+                        "$ref": "#/$defs/text"
+                      },
+                      "label": {
+                        "$ref": "#/$defs/text"
+                      },
+                      "commercial_use": {
+                        "enum": [
+                          "permitted",
+                          "conditional",
+                          "permission_required",
+                          "prohibited"
+                        ]
+                      },
+                      "conditions": {
+                        "$ref": "#/$defs/text"
+                      },
+                      "terms": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        "minItems": 1,
+                        "uniqueItems": true
+                      }
+                    }
+                  }
+                }
+              },
+              "crosscheck": {
+                "anyOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "provider",
+                      "series_id",
+                      "endpoint",
+                      "reference",
+                      "rights",
+                      "unit"
+                    ],
+                    "properties": {
+                      "provider": {
+                        "enum": [
+                          "fred"
+                        ]
+                      },
+                      "series_id": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z0-9_.:-]+$"
+                      },
+                      "endpoint": {
+                        "const": "https://api.stlouisfed.org/fred/series/observations"
+                      },
+                      "reference": {
+                        "type": "string",
+                        "format": "uri"
+                      },
+                      "rights": {
+                        "type": "object",
+                        "required": [
+                          "holder",
+                          "label",
+                          "commercial_use",
+                          "conditions",
+                          "terms"
+                        ],
+                        "additionalProperties": false,
+                        "properties": {
+                          "holder": {
+                            "$ref": "#/$defs/text"
+                          },
+                          "label": {
+                            "$ref": "#/$defs/text"
+                          },
+                          "commercial_use": {
+                            "enum": [
+                              "permitted",
+                              "conditional",
+                              "permission_required",
+                              "prohibited"
+                            ]
+                          },
+                          "conditions": {
+                            "$ref": "#/$defs/text"
+                          },
+                          "terms": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "format": "uri"
+                            },
+                            "minItems": 1,
+                            "uniqueItems": true
+                          }
+                        }
+                      },
+                      "unit": {
+                        "enum": [
+                          "percent",
+                          "thousands_usd",
+                          "usd_billion",
+                          "count"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "prefixItems": [
+        {
+          "$ref": "#/$defs/components/items",
+          "properties": {
+            "sign": {
+              "const": 1
+            }
+          }
+        }
+      ]
+    }
+  }
+}
+

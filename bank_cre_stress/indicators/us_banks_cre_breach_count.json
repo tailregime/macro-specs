@@ -1,0 +1,206 @@
+{
+  "pit_profile": {
+    "revision_risk": "high",
+    "typical_lag_days": 55,
+    "revision_note": "Recomputed from the current FDIC vintage on each refresh."
+  },
+  "schema_version": 1,
+  "id": "us_banks_cre_breach_count",
+  "name": "Count of US regional banks above the 300% CRE concentration threshold",
+  "definition": "Number of eligible FDIC-insured institutions with total assets from USD 1 billion to under USD 100 billion whose non-owner-occupied CRE loans exceed 300% of regulatory capital.",
+  "frequency": "quarterly",
+  "release_timing": "Call Reports are due 30 days after quarter-end for banks with total assets of USD 1.5 billion or more and 45 days for smaller banks. The FDIC publishes the finalized quarter in the BankFind API about 45 to 55 days after quarter-end (2026 Q3, reported 2026-09-30, appeared in the API index on 2026-11-19). The API serves the current revised RISVIEW panel, not archival initial-filing vintages.",
+  "publication_lag": {
+    "filing_deadline_days": 30,
+    "release_days_min": 45,
+    "release_days_max": 55,
+    "available_from_rule": "report_date + 55 calendar days",
+    "vintage_mode": "publication_lag_gated_revised_panel",
+    "vintage_note": "as_of enforces the +55 calendar day Call Report bulk publication lag (available_from = quarter_end + 55 days) over the FDIC revised RISVIEW panel captured on snapshot_captured_at; it does not reconstruct unrevised initial-filing vintages, so values may include FDIC corrections."
+  },
+  "unit": "count",
+  "unit_conversion": "Number of institutions.",
+  "formula": "count((LNRECONS + LNREMULT + LNRENRES - LNRENROW) / K > 3) over banks with 1,000,000 <= ASSET < 100,000,000, where K = RBC where RBC > 0; for Community Bank Leverage Ratio reporters (REPDTE >= 20200331 with RBC of 0 or blank and RBCT1J > 0) K = RBCT1J + max(LNATRES, 0); capital below 100 (thousands of dollars) or below 0.5% of ASSET leaves the ratio undefined",
+  "alignment": "report_date_with_available_from",
+  "universe": {
+    "id": "regional",
+    "description": "FDIC-insured institutions with total assets from USD 1 billion to under USD 100 billion.",
+    "min_total_assets_thousands_usd": 1000000,
+    "max_total_assets_thousands_usd": 100000000,
+    "inclusion": "fdic_insured_institutions_reporting_in_the_quarter"
+  },
+  "computation": {
+    "method": "breach_count",
+    "percentile": null,
+    "threshold_pct": 300
+  },
+  "components": [
+    {
+      "sign": 1,
+      "source": {
+        "unit": "thousands_usd",
+        "frequency": "quarterly",
+        "release_timing": "Call Reports are due 30 days after quarter-end for banks with total assets of USD 1.5 billion or more and 45 days for smaller banks. The FDIC publishes the finalized quarter in the BankFind API about 45 to 55 days after quarter-end (2026 Q3, reported 2026-09-30, appeared in the API index on 2026-11-19). The API serves the current revised RISVIEW panel, not archival initial-filing vintages.",
+        "primary": {
+          "provider": "fdic_bankfind",
+          "dataset": "financials",
+          "fields": [
+            "ASSET",
+            "CERT",
+            "LNATRES",
+            "LNRECONS",
+            "LNREMULT",
+            "LNRENRES",
+            "LNRENROW",
+            "RBC",
+            "RBCT1J",
+            "REPDTE"
+          ],
+          "endpoint": "https://api.fdic.gov/banks/financials",
+          "reference": "https://api.fdic.gov/banks/docs/",
+          "rights": {
+            "holder": "Federal Deposit Insurance Corporation",
+            "label": "U.S. Government work, public domain (17 U.S.C. 105)",
+            "commercial_use": "permitted",
+            "conditions": "FDIC Call Report data are public domain. Credit the FDIC BankFind Suite when redistributing derived values. The endpoint is unauthenticated today; the FDIC has announced that a Data.gov API key may become required, which the client passes as api_key when FDIC_API_KEY is set.",
+            "terms": [
+              "https://www.fdic.gov/about/privacy/policies/",
+              "https://www.usa.gov/publicdomain/label/1.0/"
+            ]
+          }
+        },
+        "crosscheck": null
+      }
+    }
+  ],
+  "caveats": [
+    "The count falls with the number of regional banks through mergers; the share is the survivorship-neutral form."
+  ],
+  "pitfalls": [
+    "Point-in-time lag: REPDTE is the quarter-end report date, not the publication date. Call Reports are filed about 30 days after quarter-end and finalized in FDIC API releases about 45 to 55 days after quarter-end. Backtests keyed on the quarter-end REPDTE commit a 45-day look-ahead error; use available_from (REPDTE + 55 calendar days) as the earliest date an observation may enter a decision.",
+    "Revised panel, not archival vintages: the FDIC BankFind API serves the current revised RISVIEW panel (risview_index in the snapshot), so as_of gates the +55-day bulk publication lag but does not reproduce initial Call Report filings; values may include FDIC corrections and merger restatements.",
+    "Unit scaling: FDIC Call Report dollar fields are reported in thousands of dollars (ASSET = 1,000,000 means USD 1 billion) while FDIC ratio fields such as RBCRWAJ are in percent. Mixing the two shifts results by 1,000x.",
+    "Survivorship: the historical REPDTE cross-section keeps every institution that filed in that quarter, including banks that later failed or merged (ACTIVE = 0 today). Filtering ACTIVE:1 or joining only to the current institutions list drops those banks and understates stress; institution counts fall over time as mergers reduce the number of reporters.",
+    "Unreported Call Report items are unknown, never zero. A bank missing any field of a ratio is excluded from that ratio; excluded counts by cause are visible in the snapshot coverage block.",
+    "Row-level accounting guard: an institution-quarter that fails its balance-sheet, loan-category, deposit or securities identity, or that reports negative balances, non-positive assets or a stub capital denominator, is excluded from the affected indicators; the coverage block records excluded_failed_rows per quarter.",
+    "Merger accounting: prior quarters of an FDIC RISVIEW merger survivor are restated only when the combination is accounted for as a merger. The panel uses as-reported REPDTE rows, so quarter-to-quarter jumps can reflect large combinations rather than organic change.",
+    "CBLR discontinuity: since the Community Bank Leverage Ratio framework took effect in 2020 Q1, qualifying institutions do not file Schedule RC-R Part II and report RBC as 0 (1,716 banks in 2020 Q1, 1,926 in 2026 Q3, including 248 regional banks). Using RBC alone silently drops them; the denominator falls back to Tier 1 capital RBCT1J plus allowance LNATRES for those reporters."
+  ],
+  "revision": "Recomputed from the current FDIC vintage on each refresh.",
+  "capital_denominator": {
+    "primary": "RBC",
+    "cblr_fallback": "RBCT1J + max(LNATRES, 0)",
+    "cblr_effective_repdte": "20200331",
+    "min_capital_thousands_usd": 100,
+    "min_capital_to_assets": 0.005
+  },
+  "display_hint": {
+    "chart_type": "line",
+    "unit_display": {
+      "symbol": "banks",
+      "decimals": 0
+    },
+    "suggested_y_axis": {
+      "scale": "linear",
+      "zero_baseline": true,
+      "axis_group": "count"
+    },
+    "overlay_compatible_with": [],
+    "allow_dual_axis": false,
+    "reference_lines": [],
+    "polarity": "higher_riskier",
+    "compare_hint": "Scale the share: a 20% share of 900 banks is 180 institutions."
+  },
+  "variants": {
+    "system": {
+      "name": "Count of US banks above the 300% CRE concentration threshold, USD 1 billion and above",
+      "definition": "Number of eligible FDIC-insured institutions with total assets of at least USD 1 billion whose non-owner-occupied CRE loans exceed 300% of regulatory capital.",
+      "frequency": "quarterly",
+      "release_timing": "Call Reports are due 30 days after quarter-end for banks with total assets of USD 1.5 billion or more and 45 days for smaller banks. The FDIC publishes the finalized quarter in the BankFind API about 45 to 55 days after quarter-end (2026 Q3, reported 2026-09-30, appeared in the API index on 2026-11-19). The API serves the current revised RISVIEW panel, not archival initial-filing vintages.",
+      "publication_lag": {
+        "filing_deadline_days": 30,
+        "release_days_min": 45,
+        "release_days_max": 55,
+        "available_from_rule": "report_date + 55 calendar days",
+        "vintage_mode": "publication_lag_gated_revised_panel",
+        "vintage_note": "as_of enforces the +55 calendar day Call Report bulk publication lag (available_from = quarter_end + 55 days) over the FDIC revised RISVIEW panel captured on snapshot_captured_at; it does not reconstruct unrevised initial-filing vintages, so values may include FDIC corrections."
+      },
+      "unit": "count",
+      "unit_conversion": "Number of institutions.",
+      "formula": "count((LNRECONS + LNREMULT + LNRENRES - LNRENROW) / K > 3) over banks with ASSET >= 1,000,000, where K = RBC where RBC > 0; for Community Bank Leverage Ratio reporters (REPDTE >= 20200331 with RBC of 0 or blank and RBCT1J > 0) K = RBCT1J + max(LNATRES, 0); capital below 100 (thousands of dollars) or below 0.5% of ASSET leaves the ratio undefined",
+      "alignment": "report_date_with_available_from",
+      "universe": {
+        "id": "large",
+        "description": "FDIC-insured institutions with total assets of at least USD 1 billion.",
+        "min_total_assets_thousands_usd": 1000000,
+        "max_total_assets_thousands_usd": null,
+        "inclusion": "fdic_insured_institutions_reporting_in_the_quarter"
+      },
+      "computation": {
+        "method": "breach_count",
+        "percentile": null,
+        "threshold_pct": 300
+      },
+      "components": [
+        {
+          "sign": 1,
+          "source": {
+            "unit": "thousands_usd",
+            "frequency": "quarterly",
+            "release_timing": "Call Reports are due 30 days after quarter-end for banks with total assets of USD 1.5 billion or more and 45 days for smaller banks. The FDIC publishes the finalized quarter in the BankFind API about 45 to 55 days after quarter-end (2026 Q3, reported 2026-09-30, appeared in the API index on 2026-11-19). The API serves the current revised RISVIEW panel, not archival initial-filing vintages.",
+            "primary": {
+              "provider": "fdic_bankfind",
+              "dataset": "financials",
+              "fields": [
+                "ASSET",
+                "CERT",
+                "LNATRES",
+                "LNRECONS",
+                "LNREMULT",
+                "LNRENRES",
+                "LNRENROW",
+                "RBC",
+                "RBCT1J",
+                "REPDTE"
+              ],
+              "endpoint": "https://api.fdic.gov/banks/financials",
+              "reference": "https://api.fdic.gov/banks/docs/",
+              "rights": {
+                "holder": "Federal Deposit Insurance Corporation",
+                "label": "U.S. Government work, public domain (17 U.S.C. 105)",
+                "commercial_use": "permitted",
+                "conditions": "FDIC Call Report data are public domain. Credit the FDIC BankFind Suite when redistributing derived values. The endpoint is unauthenticated today; the FDIC has announced that a Data.gov API key may become required, which the client passes as api_key when FDIC_API_KEY is set.",
+                "terms": [
+                  "https://www.fdic.gov/about/privacy/policies/",
+                  "https://www.usa.gov/publicdomain/label/1.0/"
+                ]
+              }
+            },
+            "crosscheck": null
+          }
+        }
+      ],
+      "caveats": [
+        "Adds the largest banks to the regional count."
+      ],
+      "pitfalls": [
+        "Point-in-time lag: REPDTE is the quarter-end report date, not the publication date. Call Reports are filed about 30 days after quarter-end and finalized in FDIC API releases about 45 to 55 days after quarter-end. Backtests keyed on the quarter-end REPDTE commit a 45-day look-ahead error; use available_from (REPDTE + 55 calendar days) as the earliest date an observation may enter a decision.",
+        "Revised panel, not archival vintages: the FDIC BankFind API serves the current revised RISVIEW panel (risview_index in the snapshot), so as_of gates the +55-day bulk publication lag but does not reproduce initial Call Report filings; values may include FDIC corrections and merger restatements.",
+        "Unit scaling: FDIC Call Report dollar fields are reported in thousands of dollars (ASSET = 1,000,000 means USD 1 billion) while FDIC ratio fields such as RBCRWAJ are in percent. Mixing the two shifts results by 1,000x.",
+        "Survivorship: the historical REPDTE cross-section keeps every institution that filed in that quarter, including banks that later failed or merged (ACTIVE = 0 today). Filtering ACTIVE:1 or joining only to the current institutions list drops those banks and understates stress; institution counts fall over time as mergers reduce the number of reporters.",
+        "Unreported Call Report items are unknown, never zero. A bank missing any field of a ratio is excluded from that ratio; excluded counts by cause are visible in the snapshot coverage block.",
+        "Row-level accounting guard: an institution-quarter that fails its balance-sheet, loan-category, deposit or securities identity, or that reports negative balances, non-positive assets or a stub capital denominator, is excluded from the affected indicators; the coverage block records excluded_failed_rows per quarter.",
+        "Merger accounting: prior quarters of an FDIC RISVIEW merger survivor are restated only when the combination is accounted for as a merger. The panel uses as-reported REPDTE rows, so quarter-to-quarter jumps can reflect large combinations rather than organic change.",
+        "CBLR discontinuity: since the Community Bank Leverage Ratio framework took effect in 2020 Q1, qualifying institutions do not file Schedule RC-R Part II and report RBC as 0 (1,716 banks in 2020 Q1, 1,926 in 2026 Q3, including 248 regional banks). Using RBC alone silently drops them; the denominator falls back to Tier 1 capital RBCT1J plus allowance LNATRES for those reporters."
+      ],
+      "revision": "Same FDIC vintage as the base indicator.",
+      "capital_denominator": {
+        "primary": "RBC",
+        "cblr_fallback": "RBCT1J + max(LNATRES, 0)",
+        "cblr_effective_repdte": "20200331",
+        "min_capital_thousands_usd": 100,
+        "min_capital_to_assets": 0.005
+      }
+    }
+  }
+}
