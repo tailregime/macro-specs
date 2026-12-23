@@ -8,42 +8,12 @@ from threading import Lock, Thread
 from jsonschema import Draft202012Validator
 from mcp.server.fastmcp import FastMCP
 
-from render_skill import MODULES, ROOT, catalog, units
+from render_skill import MODULES, ROOT, catalog, lineage, units
 from snapshots import finite, latest, load_rows, utc_time
 
 TIMEOUT = 10
 REQUIRED_GATE = {"regime_rules/ust_duration_compass": "available_at",
                  "dealer_plumbing": "available_at", "bank_cre_stress": "available_from"}
-
-
-def lineage(module, spec, specs):
-    urls = set()
-
-    def collect(node):
-        if isinstance(node, dict):
-            for key, value in node.items():
-                if key in ("endpoint", "reference") and isinstance(value, str) and value.startswith("https://"):
-                    urls.add(value)
-                elif key != "variants":
-                    collect(value)
-        elif isinstance(node, list):
-            for item in node:
-                collect(item)
-
-    collect(spec)
-    if spec.get("family") == "treasury_auction":
-        # The workbook defines the issue schedule. Fiscal Data reconciles issue totals.
-        for key in ("treasury_auction_dealer_share", "treasury_auction_bid_to_cover"):
-            collect(specs[key][1]["components"][0]["source"]["primary"])
-    if module == "bank_cre_stress":
-        urls.add("https://cdr.ffiec.gov/public/")
-    timing = spec.get("release_timing") or spec.get("publication_lag")
-    if not timing:
-        timing = {"trade_day": "Shared trade dates only. Publication can lag the print.",
-                  "quote_snapshot": "Timestamped option quote in New York time."}.get(
-                      spec["frequency"], "Original SEC filing date, latest required filing for aggregates.")
-    return {"module": module, "urls": sorted(urls), "release_timing": timing,
-            "publication_lag": spec.get("publication_lag"), "pit_profile": spec.get("pit_profile")}
 
 
 class Readers:

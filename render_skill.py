@@ -31,6 +31,37 @@ def units(spec):
     return spec.get("unit") or ", ".join(spec["units"])
 
 
+def lineage(module, spec, specs):
+    """Return the source metadata used by the MCP server and static catalog."""
+    urls = set()
+
+    def collect(node):
+        if isinstance(node, dict):
+            for key, value in node.items():
+                if key in ("endpoint", "reference") and isinstance(value, str) and value.startswith("https://"):
+                    urls.add(value)
+                elif key != "variants":
+                    collect(value)
+        elif isinstance(node, list):
+            for item in node:
+                collect(item)
+
+    collect(spec)
+    if spec.get("family") == "treasury_auction":
+        # The workbook defines the issue schedule. Fiscal Data reconciles issue totals.
+        for key in ("treasury_auction_dealer_share", "treasury_auction_bid_to_cover"):
+            collect(specs[key][1]["components"][0]["source"]["primary"])
+    if module == "bank_cre_stress":
+        urls.add("https://cdr.ffiec.gov/public/")
+    timing = spec.get("release_timing") or spec.get("publication_lag")
+    if not timing:
+        timing = {"trade_day": "Shared trade dates only. Publication can lag the print.",
+                  "quote_snapshot": "Timestamped option quote in New York time."}.get(
+                      spec["frequency"], "Original SEC filing date, latest required filing for aggregates.")
+    return {"module": module, "urls": sorted(urls), "release_timing": timing,
+            "publication_lag": spec.get("publication_lag"), "pit_profile": spec.get("pit_profile")}
+
+
 def render():
     header, marker, tail = SKILL.read_text(encoding="utf-8").partition(BEGIN)
     if not marker or tail.count(END) != 1 or BEGIN in tail or tail.split(END)[1].strip():
