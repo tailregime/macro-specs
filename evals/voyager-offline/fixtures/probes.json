@@ -1,0 +1,22 @@
+{
+  "same_period_revision": {
+    "as_of": "2026-12-17T16:29:59-05:00",
+    "releases": {
+      "as_of.json": "2026-12-10T16:30:00-05:00",
+      "latest_revised.json": "2026-12-17T16:30:00-05:00"
+    },
+    "status": "ok",
+    "value": 6500,
+    "revised_value": 6550
+  },
+  "missing_original": {
+    "as_of": "2026-12-25",
+    "releases": {
+      "as_of.json": "2026-12-25",
+      "latest_revised.json": "2026-12-26"
+    },
+    "status": "missing",
+    "value": null,
+    "revised_value": 1.002
+  }
+}

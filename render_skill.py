@@ -1,4 +1,5 @@
 """Render the offline catalog from the native JSON specifications."""
+import argparse
 import json
 from pathlib import Path
 
@@ -47,5 +48,18 @@ def render():
     return "\n".join([*lines, "", END, ""]).encode()
 
 
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true", help="Check the rendered skill without writing it")
+    args = parser.parse_args()
+    rendered = render()
+    if args.check:
+        if rendered != SKILL.read_bytes():
+            parser.exit(1, "Rendered skill differs. Run python render_skill.py to update it.\n")
+        print("Rendered skill is up to date.")
+    else:
+        SKILL.write_bytes(rendered)
+
+
 if __name__ == "__main__":
-    SKILL.write_bytes(render())
+    main()

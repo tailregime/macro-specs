@@ -52,6 +52,8 @@ Edit the prose above its marker and run `python render_skill.py` after changing
 native JSON specs. Run `python -m pytest` from the root with module test
 dependencies installed. See [data traps](DATA_GOTCHAS.md) for release rules.
 
+**Research collaboration and verification.** See the [Voyager Track 2 brief](docs/voyager-track2-proposal.md) and [offline verifier](evals/voyager-offline/).
+
 - `list_indicators()` and `get_indicator_spec(indicator_id)` always work offline.
   Every response includes ID-keyed source and comparison URLs in `meta.sources`.
   Release timing governs visibility. Profile lags are indicative calendar days
