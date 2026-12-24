@@ -3,6 +3,7 @@
 import argparse
 from html import escape
 import json
+import os
 from pathlib import Path, PurePosixPath
 import posixpath
 import re
@@ -17,6 +18,18 @@ BASE = "https://tailregime.com"
 REPO = "https://github.com/tailregime/macro-specs"
 GLAMA = "https://glama.ai/mcp/servers/tailregime/macro-specs"
 CONTACT = "research@tailregime.com"
+CF_WEB_ANALYTICS_TOKEN = "c8c1aab28e02483bbf4de92730d8a324"
+OG_CARD = "og-card.png"
+GOTCHAS = "gotchas/index.html"
+NOT_FOUND = "404.html"
+DISCLAIMER = "Public U.S. macro data specifications for research and engineering reference only; not investment advice."
+FAVICON = """\
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <rect width="48" height="48" rx="9" fill="#0F172A"/>
+  <path d="M10 32h9v-8h9v-8h10" fill="none" stroke="#F8FAFC" stroke-width="3"/>
+  <circle cx="38" cy="16" r="4" fill="#1D4ED8"/>
+</svg>
+"""
 DOMAINS = {
     "usd_liquidity": "USD liquidity",
     "ai_capex_credit": "AI capex and credit",
@@ -68,7 +81,11 @@ PIT_CASES = {
     ),
 }
 FEDERAL_HOSTS = ("gov", "federalreserve.org", "newyorkfed.org", "stlouisfed.org")
-CJK = re.compile(r"[\u4e00-\u9fff]")
+CJK = re.compile(
+    r"[\u1100-\u11ff\u2e80-\u2fdf\u3000-\u30ff\u3100-\u318f\u31a0-\u31ff"
+    r"\u3400-\u4dbf\u4e00-\u9fff\ua960-\ua97f\uac00-\ud7ff\uf900-\ufaff\ufe30-\ufe4f\uff65-\uffdc"
+    r"\U0001b000-\U0001b16f\U00020000-\U000323af]"
+)
 INLINE = re.compile(r"(`[^`\n]+`|\*\*[^*\n]+\*\*|\[[^]\n]+\]\([^\s)]+\))")
 FENCE = re.compile(r"^```[^\n]*\n(.*?)^```[ \t]*$", re.MULTILINE | re.DOTALL)
 
@@ -128,6 +145,7 @@ table { border-collapse: collapse; width: 100%; background: var(--card); }
 th, td { text-align: left; border: 1px solid var(--border); padding: .6rem .75rem; }
 thead th { background: var(--paper); }
 footer { border-top: 1px solid var(--border); color: var(--muted); font-size: .94rem; }
+footer small { flex-basis: 100%; font-size: inherit; }
 .skip { position: absolute; left: -100vw; }
 .skip:focus { left: 1rem; top: .5rem; padding: .4rem .7rem; background: var(--card); z-index: 1; }
 @media (max-width: 42rem) {
@@ -137,12 +155,24 @@ footer { border-top: 1px solid var(--border); color: var(--muted); font-size: .9
 """
 
 
-def canonical(page):
-    return BASE + "/" + page.removesuffix("index.html")
+def public_path(path):
+    return path.removesuffix("index.html") if PurePosixPath(path).name == "index.html" else path
+
+
+def canonical(path):
+    return f"{BASE}/{public_path(path)}"
 
 
 def local(page, target):
-    return posixpath.relpath(target, posixpath.dirname(page) or ".")
+    url = urlsplit(target)
+    path = public_path(url.path)
+    if page == NOT_FOUND:
+        # Pages can serve this document at any missing URL, including nested paths.
+        return url._replace(path=f"/{path}").geturl()
+    href = posixpath.relpath(path or ".", posixpath.dirname(page) or ".")
+    if not path or path.endswith("/"):
+        href += "/"
+    return url._replace(path=href).geturl()
 
 
 def anchor(label, href):
@@ -239,14 +269,40 @@ def document(path, name, page):
 
 
 def page(path, title, description, content, *, label=None, article=True):
-    meta = {"@context": "https://schema.org", "@type": "TechArticle" if article else "WebSite",
-            "name": title, "description": description, "url": canonical(path), "inLanguage": "en"}
-    if label:
-        meta["identifier"] = label
-    structured = json.dumps(meta, ensure_ascii=True, sort_keys=True).replace("<", r"\u003c")
+    url = canonical(path)
+    document_title = f"{title} | TailRegime"
+    if path == NOT_FOUND:
+        indexing = '<meta name="robots" content="noindex, nofollow">'
+    else:
+        meta = {"@context": "https://schema.org", "@type": "TechArticle" if article else "WebSite",
+                "name": title, "description": description, "url": url, "inLanguage": "en"}
+        if label:
+            meta["identifier"] = label
+        structured = json.dumps(meta, ensure_ascii=True, sort_keys=True).replace("<", r"\u003c")
+        indexing = (f'<link rel="canonical" href="{url}">\n'
+                    f'<script type="application/ld+json">{structured}</script>')
+    image = f"{BASE}/{OG_CARD}"
+    open_graph = {
+        "title": document_title, "description": description, "url": url,
+        "type": "article" if article else "website", "site_name": "TailRegime",
+        "image": image, "image:width": "1200", "image:height": "630",
+    }
+    twitter = {"card": "summary_large_image", "title": document_title, "description": description, "image": image}
+    social = "\n".join(
+        f'<meta {attribute}="{prefix}:{name}" content="{escape(value)}">'
+        for attribute, prefix, fields in (("property", "og", open_graph), ("name", "twitter", twitter))
+        for name, value in fields.items()
+    )
+    token = os.getenv("TAILREGIME_CF_WEB_ANALYTICS_TOKEN", CF_WEB_ANALYTICS_TOKEN)
+    beacon = ""
+    if token:
+        payload = escape(json.dumps({"token": token}), quote=False).replace("'", "&#x27;")
+        beacon = ("<!-- Cloudflare Web Analytics -->"
+                  "<script type='module' src='https://static.cloudflareinsights.com/beacon.min.js'"
+                  f" data-cf-beacon='{payload}'></script><!-- End Cloudflare Web Analytics -->\n")
     index = local(path, "index.html")
-    menu = [anchor(text, f"{index}#{section}") for text, section in
-            (("Catalog", "catalog"), ("Data gotchas", "pit-diffs"), ("Research", "research"))]
+    menu = [anchor(text, local(path, target)) for text, target in
+            (("Catalog", "index.html#catalog"), ("Data gotchas", GOTCHAS), ("Research", "index.html#research"))]
     links = [anchor("GitHub", REPO), anchor("Glama MCP listing", GLAMA),
              anchor("llms.txt", local(path, "llms.txt")), anchor(CONTACT, f"mailto:{CONTACT}")]
     opening, closing = ("<article>", "</article>") if article else ("", "")
@@ -255,10 +311,11 @@ def page(path, title, description, content, *, label=None, article=True):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{escape(title)} | TailRegime</title>
+<title>{escape(document_title)}</title>
 <meta name="description" content="{escape(description)}">
-<link rel="canonical" href="{canonical(path)}">
-<script type="application/ld+json">{structured}</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+{indexing}
+{social}
 <style>
 {CSS}</style>
 </head>
@@ -272,8 +329,9 @@ def page(path, title, description, content, *, label=None, article=True):
 <h1>{escape(title)}</h1>
 {content}
 {closing}</main>
-<footer><div class="wrap"><nav aria-label="Resources">{''.join(links)}</nav></div></footer>
-</body>
+<footer><div class="wrap"><nav aria-label="Resources">{''.join(links)}</nav>
+<small>{DISCLAIMER}</small></div></footer>
+{beacon}</body>
 </html>
 """
 
@@ -354,9 +412,9 @@ def home(groups):
     description = "Compare exact formulas, source lineage, and when an observation became available."
     cards = []
     for name, group in groups[:-2]:
-        links = link_list(anchor(title, url) for title, url in group)
+        links = link_list(anchor(title, local(path, url)) for title, url in group)
         cards.append(f'<section class="card"><h3>{escape(name)}</h3>{links}</section>')
-    gotchas, research = [link_list(anchor(title, url) for title, url in group) for _, group in groups[-2:]]
+    gotchas, research = [link_list(anchor(title, local(path, url)) for title, url in group) for _, group in groups[-2:]]
     content = f"""<p class="intro">{description}</p>
 <section class="section" id="catalog">
 <h2>Indicator catalog</h2><div class="catalog">{''.join(cards)}</div>
@@ -371,9 +429,19 @@ def home(groups):
     return page(path, "U.S. macro indicator specifications", description, content, article=False)
 
 
+def not_found():
+    description = "The requested page could not be found."
+    links = [("Home", "index.html"), ("Catalog", "index.html#catalog"),
+             ("Data gotchas", GOTCHAS), ("llms.txt", "llms.txt")]
+    content = f'<p class="intro">{description}</p>' + link_list(
+        anchor(title, local(NOT_FOUND, path)) for title, path in links
+    )
+    return page(NOT_FOUND, "Page not found", description, content, article=False)
+
+
 def build():
     specs = catalog()
-    files = {"CNAME": "tailregime.com\n", ".nojekyll": ""}
+    files = {"CNAME": "tailregime.com\n", ".nojekyll": "", "favicon.svg": FAVICON, NOT_FOUND: not_found()}
     groups = {domain: [] for domain in DOMAINS}
     compass_title = "U.S. Treasury duration compass"
     proposal_title = "TailRegime technical collaboration brief"
@@ -389,6 +457,10 @@ def build():
     for path, label, html in pit_pages():
         files[path] = html
         gotchas.append((label, path))
+    description = "Five synthetic replays show how source units and observation timing change macro data results."
+    case_links = link_list(anchor(label, local(GOTCHAS, path)) for label, path in gotchas)
+    files[GOTCHAS] = page(GOTCHAS, "Point-in-time data gotchas", description,
+                         f'<p class="intro">{description}</p>{case_links}', article=False)
 
     rule = document(RULE_DOC, compass_title, COMPASS) + mcp_call("ust_duration_compass")
     files[COMPASS] = page(COMPASS, compass_title, "Vintage-gated duration rule with frozen IS and OOS results.",
@@ -405,14 +477,15 @@ def build():
     files["index.html"] = home(groups)
 
     lines = ["# TailRegime", "", "> U.S. macro specifications, release timing and offline verification.", "",
-             f"- [Catalog]({BASE}/)", f"- [GitHub repository]({REPO})", f"- [Glama MCP listing]({GLAMA})",
+             f"- [Catalog]({BASE}/)", f"- [Data gotchas]({canonical(GOTCHAS)})",
+             f"- [GitHub repository]({REPO})", f"- [Glama MCP listing]({GLAMA})",
              "", "## MCP installation", "", "Install from a local checkout with Python 3.12 or later.", "",
              "```sh", INSTALL, "```", "", "Read a definition with get_indicator_spec and the indicator ID."]
     for name, group in groups:
         lines.extend(("", f"## {name}", ""))
         lines.extend(f"- [{title}]({canonical(url)})" for title, url in group)
     files["llms.txt"] = "\n".join(lines) + "\n"
-    urls = {canonical(path) for path in files if path.endswith(".html")}
+    urls = {canonical(path) for path in files if path.endswith(".html") and path != NOT_FOUND}
     urls.add(f"{BASE}/llms.txt")
     sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     for url in sorted(urls):
@@ -422,8 +495,10 @@ def build():
     files["robots.txt"] = f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n"
     for path, content in files.items():
         if CJK.search(content):
-            raise ValueError(f"Chinese characters in generated page {path}")
-    return files
+            raise ValueError(f"CJK characters in generated file {path}")
+    encoded = {path: content.encode("utf-8") for path, content in files.items()}
+    encoded[OG_CARD] = (ROOT / "docs/assets" / OG_CARD).read_bytes()
+    return encoded
 
 
 def main():
@@ -442,11 +517,11 @@ def main():
     for name, content in files.items():
         path = output / PurePosixPath(name)
         if args.check:
-            if not path.is_file() or path.read_bytes() != content.encode("utf-8"):
+            if not path.is_file() or path.read_bytes() != content:
                 parser.exit(1, f"Missing or stale site file: {name}\n")
         else:
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(content, encoding="utf-8", newline="\n")
+            path.write_bytes(content)
     action = "Verified" if args.check else "Built"
     print(f"{action} {sum(name.endswith('.html') for name in files)} HTML pages.")
 

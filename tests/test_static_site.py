@@ -1,6 +1,6 @@
 """Contracts for the isolated TailRegime Pages artifact."""
 
-from html import escape
+from html import escape, unescape
 from html.parser import HTMLParser
 import json
 import os
@@ -8,11 +8,13 @@ from pathlib import Path
 import re
 import subprocess
 import sys
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree as ET
 
+from PIL import Image
 import pytest
 
+from build_site import CJK
 from render_skill import ROOT, catalog, lineage, units
 
 
@@ -22,7 +24,10 @@ GOTCHAS = ("millions-vs-billions", "liquidity-drain", "rate-spread-and-date-join
 COMPASS = "regime-rules/ust-duration-compass/index.html"
 VOYAGER = "research/voyager-track2/index.html"
 SCRIPT = ROOT / "build_site.py"
-BOOKKEEPING = {"CNAME", ".nojekyll", "robots.txt", "sitemap.xml", "llms.txt"}
+TOKEN_ENV = "TAILREGIME_CF_WEB_ANALYTICS_TOKEN"
+BEACON = "https://static.cloudflareinsights.com/beacon.min.js"
+BOOKKEEPING = {"CNAME", ".nojekyll", "robots.txt", "sitemap.xml", "llms.txt", "favicon.svg", "og-card.png"}
+DISCLAIMER = "Public U.S. macro data specifications for research and engineering reference only; not investment advice."
 
 
 class Page(HTMLParser):
@@ -30,19 +35,30 @@ class Page(HTMLParser):
         super().__init__()
         self.links = []
         self.ids = set()
+        self.metadata = {}
+        self.properties = {}
+        self.icons = []
+        self.canonical = None
         self.h1_count = 0
         self.feed(source)
+        self.title = unescape(re.search(r"<title>(.*?)</title>", source)[1])
         data = re.search(r'<script type="application/ld\+json">(.*?)</script>', source)
-        self.structured = json.loads(data[1])
+        self.structured = json.loads(data[1]) if data else None
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if tag == "html":
             self.language = attrs["lang"]
-        if tag == "link" and attrs.get("rel") == "canonical":
-            self.canonical = attrs["href"]
-        if tag == "meta" and attrs.get("name") == "description":
-            self.description = attrs["content"]
+        if tag == "link":
+            if attrs.get("rel") == "canonical":
+                self.canonical = attrs["href"]
+            if attrs.get("rel") == "icon":
+                self.icons.append((attrs.get("type"), attrs["href"]))
+        if tag == "meta" and "content" in attrs:
+            if "name" in attrs:
+                self.metadata[attrs["name"]] = attrs["content"]
+            if "property" in attrs:
+                self.properties[attrs["property"]] = attrs["content"]
         if tag == "a":
             self.links.append(attrs["href"])
         if "id" in attrs:
@@ -52,9 +68,16 @@ class Page(HTMLParser):
 
 
 @pytest.fixture(scope="module")
-def site(tmp_path_factory):
+def site_env():
+    env = os.environ.copy()
+    env.pop(TOKEN_ENV, None)
+    return env
+
+
+@pytest.fixture(scope="module")
+def site(tmp_path_factory, site_env):
     output = tmp_path_factory.mktemp("tailregime-site")
-    subprocess.run([sys.executable, "-S", str(SCRIPT), "--output", str(output)], check=True, cwd=output)
+    subprocess.run([sys.executable, "-S", str(SCRIPT), "--output", str(output)], cwd=output, env=site_env, check=True)
     return output
 
 
@@ -66,10 +89,10 @@ def html_outputs():
     specs = {f"specs/{module}/{key}/index.html" for key, (module, _) in catalog().items()
              if key != "ust_duration_compass"}
     traps = {f"gotchas/{slug}/index.html" for slug in GOTCHAS}
-    return {"index.html", COMPASS, VOYAGER} | specs | traps
+    return {"index.html", "gotchas/index.html", "404.html", COMPASS, VOYAGER} | specs | traps
 
 
-def test_build_is_offline_and_deterministic(site, tmp_path):
+def test_build_is_offline_and_deterministic(site, site_env, tmp_path):
     # An audit hook fails the build on any socket action, even with a dependency-free interpreter.
     guard = """
 import runpy
@@ -85,15 +108,15 @@ sys.path.insert(0, str(Path(sys.argv[1]).parent))
 sys.argv = sys.argv[1:]
 runpy.run_path(sys.argv[0], run_name="__main__")
 """
-    env = dict(os.environ, PYTHONHASHSEED="47")
+    env = dict(site_env, PYTHONHASHSEED="47")
     subprocess.run([sys.executable, "-S", "-c", guard, str(SCRIPT), "--output", str(tmp_path)],
                    cwd=tmp_path, env=env, check=True)
     assert file_bytes(site) == file_bytes(tmp_path)
 
     check = [sys.executable, "-S", str(SCRIPT), "--output", str(tmp_path), "--check"]
-    subprocess.run(check, check=True)
+    subprocess.run(check, env=site_env, check=True)
     (tmp_path / "robots.txt").write_text("stale", encoding="utf-8")
-    result = subprocess.run(check, capture_output=True, text=True)
+    result = subprocess.run(check, env=site_env, capture_output=True, text=True)
     assert result.returncode == 1
     assert "Missing or stale site file: robots.txt" in result.stderr
     assert (tmp_path / "robots.txt").read_text(encoding="utf-8") == "stale"
@@ -101,28 +124,92 @@ runpy.run_path(sys.argv[0], run_name="__main__")
 
 def test_routes_metadata_and_internal_links(site):
     paths = html_outputs()
-    assert len(paths) == 44
+    assert len(paths) == 46
     assert file_bytes(site).keys() == paths | BOOKKEEPING
     pages = {path: Page((site / path).read_text(encoding="utf-8")) for path in paths}
     home = pages["index.html"]
-    assert paths - {"index.html"} <= set(home.links)
+    assert {path.removesuffix("index.html") for path in paths - {"index.html", "404.html"}} <= set(home.links)
     assert {"https://github.com/tailregime/macro-specs", "https://glama.ai/mcp/servers/tailregime/macro-specs",
             "llms.txt", "mailto:research@tailregime.com"} <= set(home.links)
+    assert {"/", "/#catalog", "/gotchas/", "/llms.txt"} <= set(pages["404.html"].links)
 
     for name, page in pages.items():
-        assert page.language == "en" and page.description and page.h1_count == 1
-        assert page.canonical == BASE + name.removesuffix("index.html") == page.structured["url"]
-        assert page.structured["@type"] == ("WebSite" if name == "index.html" else "TechArticle")
+        assert page.language == "en" and page.metadata["description"] and page.h1_count == 1
+        if name == "404.html":
+            assert page.metadata["robots"] == "noindex, nofollow"
+            assert page.canonical is None and page.structured is None
+            page_url = BASE + "missing/nested/route/"
+        else:
+            page_url = BASE + name.removesuffix("index.html")
+            assert page.canonical == page_url == page.structured["url"]
+            page_type = "WebSite" if name in {"index.html", "gotchas/index.html"} else "TechArticle"
+            assert page.structured["@type"] == page_type
         for href in page.links:
             url = urlsplit(href)
-            if url.scheme:
-                assert url.scheme in {"https", "mailto"}
+            assert not url.path.endswith("index.html"), (name, href)
+            if href.startswith("#"):
+                assert url.fragment in page.ids, (name, href)
                 continue
-            target = (site / name).parent / url.path if url.path else site / name
-            resolved = target.resolve().relative_to(site).as_posix()
+            if url.scheme or url.netloc:
+                assert url.scheme in {"https", "mailto"}
+                if url.netloc != urlsplit(BASE).netloc:
+                    continue
+            destination = urlsplit(urljoin(page_url, href))
+            target = site / destination.path.lstrip("/")
+            if destination.path.endswith("/"):
+                target /= "index.html"
             assert target.is_file(), (name, href)
             if url.fragment:
+                resolved = target.relative_to(site).as_posix()
                 assert url.fragment in pages[resolved].ids, (name, href)
+
+
+def test_social_metadata_favicon_and_footer(site):
+    image = BASE + "og-card.png"
+    for name in html_outputs():
+        html = (site / name).read_text(encoding="utf-8")
+        page = Page(html)
+        description = page.metadata["description"]
+        og = {"title": page.title, "description": description, "url": BASE + name.removesuffix("index.html"),
+              "type": "website" if name in {"index.html", "gotchas/index.html", "404.html"} else "article",
+              "site_name": "TailRegime", "image": image, "image:width": "1200", "image:height": "630"}
+        twitter = {"card": "summary_large_image", "title": page.title, "description": description, "image": image}
+        assert {key: page.properties[f"og:{key}"] for key in og} == og
+        assert {key: page.metadata[f"twitter:{key}"] for key in twitter} == twitter
+        assert page.icons == [("image/svg+xml", "/favicon.svg")]
+        assert re.search(r"<footer>.*?" + re.escape(DISCLAIMER) + r".*?</footer>", html, re.DOTALL)
+
+    card = site / "og-card.png"
+    assert card.stat().st_size > 0
+    assert card.read_bytes() == (ROOT / "docs/assets/og-card.png").read_bytes()
+    with Image.open(card) as png:
+        assert png.format == "PNG" and png.size == (1200, 630)
+        png.load()
+        assert not png.text
+    assert ET.parse(site / "favicon.svg").getroot().tag == "{http://www.w3.org/2000/svg}svg"
+
+
+@pytest.mark.parametrize("token", ["", "example-beacon-token"])
+def test_cloudflare_analytics_token_override(site, site_env, tmp_path, token):
+    env = {**site_env, TOKEN_ENV: token}
+    command = [sys.executable, "-S", str(SCRIPT), "--output", str(tmp_path)]
+    subprocess.run(command, env=env, check=True)
+    subprocess.run([*command, "--check"], env=env, check=True)
+
+    def snippet(value):
+        return ("<!-- Cloudflare Web Analytics -->"
+                f"""<script type='module' src='{BEACON}' data-cf-beacon='{{"token": "{value}"}}'></script>"""
+                "<!-- End Cloudflare Web Analytics -->\n")
+
+    default = snippet("c8c1aab28e02483bbf4de92730d8a324")
+    for name in html_outputs():
+        configured = (site / name).read_text(encoding="utf-8")
+        overridden = (tmp_path / name).read_text(encoding="utf-8")
+        assert configured.count(BEACON) == 1
+        assert f"{default}</body>" in configured
+        assert overridden == configured.replace(default, snippet(token) if token else "")
+        if not token:
+            assert "data-cf-beacon" not in overridden and BEACON not in overridden
 
 
 def test_catalog_formula_units_lineage_and_revision_metadata(site):
@@ -164,9 +251,10 @@ def test_sitemap_machine_index_and_generated_english(site):
     root = ET.fromstring(raw["sitemap.xml"])
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     urls = [loc.text for loc in root.findall("s:url/s:loc", ns)]
-    html_urls = {BASE + path.removesuffix("index.html") for path in html_outputs()}
+    html_urls = {BASE + path.removesuffix("index.html") for path in html_outputs() - {"404.html"}}
     assert len(urls) == len(set(urls))
     assert set(urls) == html_urls | {BASE + "llms.txt"}
+    assert BASE + "404.html" not in urls
     llms = raw["llms.txt"].decode("utf-8")
     assert llms.startswith("# TailRegime\n")
     assert "## MCP installation" in llms and "python -m pip install .\ntailregime-mcp" in llms
@@ -179,4 +267,5 @@ def test_sitemap_machine_index_and_generated_english(site):
                ROOT / "evals/voyager-offline/README.md"]
     sources.extend(ROOT / module / "indicators" / f"{key}.json" for key, (module, _) in catalog().items())
     for name, content in [*raw.items(), *((str(path), path.read_bytes()) for path in sources)]:
-        assert not re.search(r"[\u4e00-\u9fff]", content.decode("utf-8")), name
+        if name != "og-card.png":
+            assert not CJK.search(content.decode("utf-8")), name
