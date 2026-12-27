@@ -14,7 +14,7 @@ from xml.etree import ElementTree as ET
 from PIL import Image
 import pytest
 
-from build_site import CJK
+from build_site import CJK, HOME_DESCRIPTION, HOME_DOCUMENT_TITLE, ORG_ID, SAME_AS, WEBSITE_ID, X_HANDLE
 from render_skill import ROOT, catalog, lineage, units
 
 
@@ -129,8 +129,13 @@ def test_routes_metadata_and_internal_links(site):
     pages = {path: Page((site / path).read_text(encoding="utf-8")) for path in paths}
     home = pages["index.html"]
     assert {path.removesuffix("index.html") for path in paths - {"index.html", "404.html"}} <= set(home.links)
-    assert {"https://github.com/tailregime/macro-specs", "https://glama.ai/mcp/servers/tailregime/macro-specs",
+    assert {"https://github.com/tailregime/macro-specs",
+            "https://github.com/tailregime/macro-specs/blob/main/DATA_GOTCHAS.md",
+            "https://glama.ai/mcp/servers/tailregime/macro-specs",
+            "https://x.com/tailregime",
             "llms.txt", "mailto:research@tailregime.com"} <= set(home.links)
+    assert home.title == HOME_DOCUMENT_TITLE
+    assert home.metadata["description"] == HOME_DESCRIPTION
     assert {"/", "/#catalog", "/gotchas/", "/llms.txt"} <= set(pages["404.html"].links)
 
     for name, page in pages.items():
@@ -139,11 +144,25 @@ def test_routes_metadata_and_internal_links(site):
             assert page.metadata["robots"] == "noindex, nofollow"
             assert page.canonical is None and page.structured is None
             page_url = BASE + "missing/nested/route/"
+        elif name == "index.html":
+            page_url = BASE
+            assert page.canonical == page_url
+            graph = {node["@type"]: node for node in page.structured["@graph"]}
+            assert set(graph) == {"Organization", "WebSite"}
+            org = graph["Organization"]
+            website = graph["WebSite"]
+            assert org["@id"] == ORG_ID and org["name"] == "TailRegime" and org["url"] == page_url
+            assert org["description"] == HOME_DESCRIPTION
+            assert "TailRegime Labs" in org["alternateName"] and X_HANDLE in org["alternateName"]
+            assert org["sameAs"] == list(SAME_AS)
+            assert website["@id"] == WEBSITE_ID and website["name"] == "TailRegime" and website["url"] == page_url
+            assert website["publisher"] == {"@id": ORG_ID}
         else:
             page_url = BASE + name.removesuffix("index.html")
             assert page.canonical == page_url == page.structured["url"]
-            page_type = "WebSite" if name in {"index.html", "gotchas/index.html"} else "TechArticle"
+            page_type = "WebSite" if name == "gotchas/index.html" else "TechArticle"
             assert page.structured["@type"] == page_type
+            assert page.structured["publisher"] == {"@id": ORG_ID}
         for href in page.links:
             url = urlsplit(href)
             assert not url.path.endswith("index.html"), (name, href)
@@ -173,7 +192,8 @@ def test_social_metadata_favicon_and_footer(site):
         og = {"title": page.title, "description": description, "url": BASE + name.removesuffix("index.html"),
               "type": "website" if name in {"index.html", "gotchas/index.html", "404.html"} else "article",
               "site_name": "TailRegime", "image": image, "image:width": "1200", "image:height": "630"}
-        twitter = {"card": "summary_large_image", "title": page.title, "description": description, "image": image}
+        twitter = {"card": "summary_large_image", "site": X_HANDLE,
+                   "title": page.title, "description": description, "image": image}
         assert {key: page.properties[f"og:{key}"] for key in og} == og
         assert {key: page.metadata[f"twitter:{key}"] for key in twitter} == twitter
         assert page.icons == [("image/svg+xml", "/favicon.svg")]

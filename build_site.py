@@ -16,8 +16,34 @@ from render_skill import ROOT, catalog, lineage, units
 
 BASE = "https://tailregime.com"
 REPO = "https://github.com/tailregime/macro-specs"
+GOTCHAS_DOC = f"{REPO}/blob/main/DATA_GOTCHAS.md"
 GLAMA = "https://glama.ai/mcp/servers/tailregime/macro-specs"
+X_HANDLE = "@tailregime"
+X_PROFILE = "https://x.com/tailregime"
 CONTACT = "research@tailregime.com"
+ORG_ID = f"{BASE}/#organization"
+WEBSITE_ID = f"{BASE}/#website"
+SAME_AS = (
+    "https://github.com/tailregime",
+    REPO,
+    X_PROFILE,
+    "https://www.reddit.com/user/tailregime/",
+    "https://news.ycombinator.com/user?id=tailregime",
+    "https://tailregime.substack.com",
+    GLAMA,
+)
+HOME_DOCUMENT_TITLE = "TailRegime | Public U.S. Macro Data Specs, PIT Rules & MCP Tools"
+HOME_HEADING = "TailRegime: U.S. macro specs & PIT rules"
+HOME_DESCRIPTION = (
+    "TailRegime documents public U.S. macro data specs, unit traps, revision lags, "
+    "and PIT rules across Fed, Treasury, FDIC, SEC, and FRED for quants & AI agents."
+)
+HOME_INTRO = (
+    "TailRegime is an open-source reference for quant researchers, developers, and AI coding and macro agents "
+    "working with public U.S. data from the Fed, Treasury, FDIC, SEC EDGAR, and FRED. "
+    "Use 36 indicator spec pages, public data gotchas, point-in-time regime rules, and a 4-tool read-only MCP "
+    "server to stop unit bugs, revision leaks, and silent look-ahead."
+)
 CF_WEB_ANALYTICS_TOKEN = "c8c1aab28e02483bbf4de92730d8a324"
 OG_CARD = "og-card.png"
 GOTCHAS = "gotchas/index.html"
@@ -268,16 +294,45 @@ def document(path, name, page):
     return render_markdown(body, resolve)
 
 
-def page(path, title, description, content, *, label=None, article=True):
+def page(path, title, description, content, *, label=None, article=True, document_title=None):
     url = canonical(path)
-    document_title = f"{title} | TailRegime"
+    document_title = document_title or f"{title} | TailRegime"
     if path == NOT_FOUND:
         indexing = '<meta name="robots" content="noindex, nofollow">'
     else:
-        meta = {"@context": "https://schema.org", "@type": "TechArticle" if article else "WebSite",
-                "name": title, "description": description, "url": url, "inLanguage": "en"}
-        if label:
-            meta["identifier"] = label
+        if path == "index.html":
+            meta = {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@id": ORG_ID,
+                        "@type": "Organization",
+                        "alternateName": ["TailRegime Labs", X_HANDLE],
+                        "description": description,
+                        "email": f"mailto:{CONTACT}",
+                        "logo": f"{BASE}/favicon.svg",
+                        "name": "TailRegime",
+                        "sameAs": list(SAME_AS),
+                        "url": url,
+                    },
+                    {
+                        "@id": WEBSITE_ID,
+                        "@type": "WebSite",
+                        "alternateName": "TailRegime Macro Specs",
+                        "description": description,
+                        "inLanguage": "en",
+                        "name": "TailRegime",
+                        "publisher": {"@id": ORG_ID},
+                        "url": url,
+                    },
+                ],
+            }
+        else:
+            meta = {"@context": "https://schema.org", "@type": "TechArticle" if article else "WebSite",
+                    "name": title, "description": description, "url": url, "inLanguage": "en",
+                    "publisher": {"@id": ORG_ID}}
+            if label:
+                meta["identifier"] = label
         structured = json.dumps(meta, ensure_ascii=True, sort_keys=True).replace("<", r"\u003c")
         indexing = (f'<link rel="canonical" href="{url}">\n'
                     f'<script type="application/ld+json">{structured}</script>')
@@ -287,7 +342,10 @@ def page(path, title, description, content, *, label=None, article=True):
         "type": "article" if article else "website", "site_name": "TailRegime",
         "image": image, "image:width": "1200", "image:height": "630",
     }
-    twitter = {"card": "summary_large_image", "title": document_title, "description": description, "image": image}
+    twitter = {
+        "card": "summary_large_image", "site": X_HANDLE,
+        "title": document_title, "description": description, "image": image,
+    }
     social = "\n".join(
         f'<meta {attribute}="{prefix}:{name}" content="{escape(value)}">'
         for attribute, prefix, fields in (("property", "og", open_graph), ("name", "twitter", twitter))
@@ -303,7 +361,8 @@ def page(path, title, description, content, *, label=None, article=True):
     index = local(path, "index.html")
     menu = [anchor(text, local(path, target)) for text, target in
             (("Catalog", "index.html#catalog"), ("Data gotchas", GOTCHAS), ("Research", "index.html#research"))]
-    links = [anchor("GitHub", REPO), anchor("Glama MCP listing", GLAMA),
+    links = [anchor("GitHub", REPO), anchor("DATA_GOTCHAS.md", GOTCHAS_DOC),
+             anchor("Glama MCP listing", GLAMA), anchor(f"X ({X_HANDLE})", X_PROFILE),
              anchor("llms.txt", local(path, "llms.txt")), anchor(CONTACT, f"mailto:{CONTACT}")]
     opening, closing = ("<article>", "</article>") if article else ("", "")
     return f"""<!doctype html>
@@ -409,24 +468,24 @@ def pit_pages():
 
 def home(groups):
     path = "index.html"
-    description = "Compare exact formulas, source lineage, and when an observation became available."
     cards = []
     for name, group in groups[:-2]:
         links = link_list(anchor(title, local(path, url)) for title, url in group)
         cards.append(f'<section class="card"><h3>{escape(name)}</h3>{links}</section>')
     gotchas, research = [link_list(anchor(title, local(path, url)) for title, url in group) for _, group in groups[-2:]]
-    content = f"""<p class="intro">{description}</p>
+    content = f"""<p class="intro">{escape(HOME_INTRO)}</p>
 <section class="section" id="catalog">
 <h2>Indicator catalog</h2><div class="catalog">{''.join(cards)}</div>
 </section>
 <div class="grid section">
-<section id="pit-diffs" class="card"><h2>Point-in-time failures</h2>{gotchas}</section>
+<section id="pit-diffs" class="card"><h2>Point-in-time failures</h2>
+<p>Five offline fixture diffs plus the full {anchor("DATA_GOTCHAS.md", GOTCHAS_DOC)} reference.</p>{gotchas}</section>
 <section id="research" class="card"><h2>Rules and research</h2>{research}</section>
 </div>
 <section class="section" id="mcp"><h2>Install the read-only MCP server</h2>
-<p>From a local checkout of {anchor("tailregime/macro-specs", REPO)}, use Python 3.12 or later.</p>
+<p>Exposes four read-only tools (<code>list_indicators</code>, <code>get_indicator_spec</code>, <code>get_latest_snapshot</code>, and <code>evaluate_regime</code>) from a local checkout of {anchor("tailregime/macro-specs", REPO)} using Python 3.12 or later.</p>
 {code(INSTALL)}</section>"""
-    return page(path, "U.S. macro indicator specifications", description, content, article=False)
+    return page(path, HOME_HEADING, HOME_DESCRIPTION, content, article=False, document_title=HOME_DOCUMENT_TITLE)
 
 
 def not_found():
@@ -476,9 +535,12 @@ def build():
                ("Research pages", [(compass_title, COMPASS), ("Voyager Track 2 collaboration brief", VOYAGER)])]
     files["index.html"] = home(groups)
 
-    lines = ["# TailRegime", "", "> U.S. macro specifications, release timing and offline verification.", "",
+    lines = ["# TailRegime", "",
+             "> Open-source public U.S. macro indicator specifications, data gotchas, release-timing controls, "
+             "point-in-time regime rules, and a 4-tool read-only MCP server for quant researchers, developers, and AI agents.", "",
              f"- [Catalog]({BASE}/)", f"- [Data gotchas]({canonical(GOTCHAS)})",
-             f"- [GitHub repository]({REPO})", f"- [Glama MCP listing]({GLAMA})",
+             f"- [DATA_GOTCHAS.md]({GOTCHAS_DOC})", f"- [GitHub repository]({REPO})",
+             f"- [Glama MCP listing]({GLAMA})", f"- [X ({X_HANDLE})]({X_PROFILE})",
              "", "## MCP installation", "", "Install from a local checkout with Python 3.12 or later.", "",
              "```sh", INSTALL, "```", "", "Read a definition with get_indicator_spec and the indicator ID."]
     for name, group in groups:
